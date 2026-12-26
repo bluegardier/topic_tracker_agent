@@ -55,6 +55,11 @@ def test_too_large(fake_clock):
     assert res.error == "too_large"
 
 
+def test_nul_bytes_are_removed(fake_clock):
+    res = make_client(lambda r: httpx.Response(200, content=b"<html>a\x00b</html>"), fake_clock).get("https://x.example/a")
+    assert res.text == "<html>ab</html>"
+
+
 def test_robots(fake_clock):
     def handler(request):
         if request.url.host == "proibido.example":

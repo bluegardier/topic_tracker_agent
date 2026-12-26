@@ -1,0 +1,210 @@
+# Artigos sintéticos do golden set do T1 (inventados pelo Claude em 2026-12-26; não são notícias reais).
+# Cobrem casos raros nos dados reais: nomes locais por idioma, números trocados, molde de manchete igual,
+# rumor -> confirmação, edições diferentes do mesmo programa. Os pares estão em pares.toml (stratum = sintetico).
+
+[[article]]
+id = "d01"
+topic = "divinity"
+language = "en"
+published_at = 2027-01-10T14:00:00Z
+source = "sintético"
+title = "Larian confirms Divinity will launch on PS5 and Xbox Series X|S"
+text = "Larian Studios confirmed on Sunday that Divinity will release on PlayStation 5 and Xbox Series X|S alongside PC."
+
+[[article]]
+id = "d02"
+topic = "divinity"
+language = "zh"
+published_at = 2027-01-10T16:00:00Z
+source = "sintético"
+title = "拉瑞安確認《神諭》將登陸 PS5 與 Xbox Series X|S"
+text = "拉瑞安工作室週日證實，新作《神諭》除了 PC 之外也將推出 PS5 與 Xbox Series X|S 版本。"
+
+[[article]]
+id = "d03"
+topic = "divinity"
+language = "ja"
+published_at = 2027-01-11T01:00:00Z
+source = "sintético"
+title = "ラリアン、『ディヴィニティ』のPS5／Xbox Series X|S版を正式発表"
+text = "Larian Studiosは新作RPG『ディヴィニティ』をPC版と同時にPS5とXbox Series X|Sでも発売すると発表した。"
+
+[[article]]
+id = "d04"
+topic = "divinity"
+language = "pt"
+published_at = 2027-01-10T18:00:00Z
+source = "sintético"
+title = "Larian confirma Divinity para PS5 e Xbox Series"
+text = "A Larian Studios confirmou que Divinity chegará ao PS5 e ao Xbox Series X|S junto com a versão de PC."
+
+[[article]]
+id = "d05"
+topic = "divinity"
+language = "en"
+published_at = 2027-02-15T14:00:00Z
+source = "sintético"
+title = "Larian confirms Divinity will launch on Nintendo Switch 2"
+text = "A month after the console announcement, Larian confirmed a Nintendo Switch 2 version of Divinity."
+
+[[article]]
+id = "d06"
+topic = "divinity"
+language = "en"
+published_at = 2027-01-11T10:00:00Z
+source = "sintético"
+title = "Why Divinity coming to consoles on day one matters for Larian"
+text = "Analysis: launching Divinity on PS5 and Xbox at the same time as PC is a change from Baldur's Gate 3's staggered release."
+
+[[article]]
+id = "d07"
+topic = "divinity"
+language = "en"
+published_at = 2027-01-12T09:00:00Z
+source = "sintético"
+title = "Divinity: everything we know about platforms, gameplay and release window"
+text = "A roundup of everything Larian has revealed about Divinity so far."
+
+[[article]]
+id = "d08"
+topic = "divinity"
+language = "zh"
+published_at = 2027-01-10T20:00:00Z
+source = "sintético"
+title = "拉瑞安《神界》新作確認登陸 PS5"
+text = "拉瑞安新作《神界》（Divinity）確定推出 PS5 版本，Xbox 版同步。"
+
+[[article]]
+id = "a01"
+topic = "apex"
+language = "en"
+published_at = 2027-01-05T17:00:00Z
+source = "sintético"
+title = "Apex Legends patch 27.1 nerfs Wraith and buffs the R-99"
+text = "Respawn's patch 27.1 reduces Wraith's tactical duration and increases R-99 damage."
+
+[[article]]
+id = "a02"
+topic = "apex"
+language = "en"
+published_at = 2027-01-07T17:00:00Z
+source = "sintético"
+title = "Apex Legends patch 27.2 nerfs Wraith and buffs the Flatline"
+text = "Two days after 27.1, patch 27.2 nerfs Wraith again and buffs the VK-47 Flatline."
+
+[[article]]
+id = "a03"
+topic = "apex"
+language = "pt"
+published_at = 2027-01-05T20:00:00Z
+source = "sintético"
+title = "Patch 27.1 de Apex Legends enfraquece Wraith e fortalece R-99"
+text = "A atualização 27.1 reduz a duração da tática de Wraith e aumenta o dano da R-99."
+
+[[article]]
+id = "a04"
+topic = "apex"
+language = "ja"
+published_at = 2027-01-06T03:00:00Z
+source = "sintético"
+title = "『エーペックスレジェンズ』パッチ27.1配信、レイスを弱体化しR-99を強化"
+text = "パッチ27.1でレイスの戦術アビリティが短縮され、R-99のダメージが上昇した。"
+
+[[article]]
+id = "a05"
+topic = "apex"
+language = "pt"
+published_at = 2027-01-08T15:00:00Z
+source = "sintético"
+title = "Evento Expresso Invernal de Apex Legends começa hoje"
+text = "O modo Expresso Invernal volta a Apex Legends a partir de hoje, por tempo limitado."
+
+[[article]]
+id = "a06"
+topic = "apex"
+language = "pt"
+published_at = 2027-01-09T15:00:00Z
+source = "sintético"
+title = "Evento Festa Sombria de Apex Legends começa hoje"
+text = "O evento Festa Sombria chega a Apex Legends hoje com novo modo e skins."
+
+[[article]]
+id = "a07"
+topic = "apex"
+language = "zh"
+published_at = 2027-01-08T12:00:00Z
+source = "sintético"
+title = "《Apex英雄》「冬季快車」活動今日開跑"
+text = "《Apex 英雄》限時模式「冬季快車」今日起回歸。"
+
+[[article]]
+id = "t01"
+topic = "traitors"
+language = "pt"
+published_at = 2027-01-03T12:00:00Z
+source = "sintético"
+title = "Luana Piovani é cotada para apresentar The Traitors Brasil"
+text = "Segundo colunistas, Luana Piovani está entre os nomes cotados para comandar a versão brasileira."
+
+[[article]]
+id = "t02"
+topic = "traitors"
+language = "pt"
+published_at = 2027-01-05T12:00:00Z
+source = "sintético"
+title = "Universal+ confirma Luana Piovani como apresentadora de The Traitors Brasil"
+text = "O Universal+ anunciou oficialmente Luana Piovani como apresentadora do reality."
+
+[[article]]
+id = "t03"
+topic = "traitors"
+language = "en"
+published_at = 2027-01-05T15:00:00Z
+source = "sintético"
+title = "Luana Piovani confirmed as host of The Traitors Brazil"
+text = "Universal+ has named actress Luana Piovani as host of the Brazilian adaptation."
+
+[[article]]
+id = "t04"
+topic = "traitors"
+language = "en"
+published_at = 2027-01-02T14:00:00Z
+source = "sintético"
+title = "The Traitors season 5 trailer released"
+text = "The trailer for the fifth US season of The Traitors, hosted by Alan Cumming, is out."
+
+[[article]]
+id = "t05"
+topic = "traitors"
+language = "en"
+published_at = 2027-01-02T16:00:00Z
+source = "sintético"
+title = "The Traitors series 5 trailer released by the BBC"
+text = "The BBC has released the trailer for series 5 of the UK version, hosted by Claudia Winkleman."
+
+[[article]]
+id = "t06"
+topic = "traitors"
+language = "en"
+published_at = 2027-01-02T19:00:00Z
+source = "sintético"
+title = "Peacock drops trailer for The Traitors season 5 with new celebrity cast"
+text = "Peacock's new trailer for season 5 shows Alan Cumming welcoming the celebrity cast."
+
+[[article]]
+id = "t07"
+topic = "traitors"
+language = "pt"
+published_at = 2027-01-04T10:00:00Z
+source = "sintético"
+title = "Seleção para o elenco do reality de traição da Universal+ está aberta"
+text = "Interessados em participar do novo reality do Universal+ já podem se inscrever."
+
+[[article]]
+id = "t08"
+topic = "traitors"
+language = "pt"
+published_at = 2027-01-04T13:00:00Z
+source = "sintético"
+title = "Versão brasileira de The Traitors abre inscrições para participantes"
+text = "As inscrições para o elenco de The Traitors Brasil estão abertas."

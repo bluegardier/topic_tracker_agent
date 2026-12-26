@@ -1,0 +1,91 @@
+import tomllib
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import psycopg
+import pytest
+
+from core.db.settings import DbSettings
+from tracker.golden.items import Item, load_real, load_synthetic
+from tracker.golden.lexical import ngrams, title_similarity
+from tracker.golden.sample import hooks, stratum_of
+from tracker.golden.score import PRF, bcubed, load_blocks, load_pairs
+from tracker.stories.cluster import leader_cluster
+
+EVALS = Path(__file__).parent.parent / "evals" / "t1"
+T0 = datetime(2026, 12, 14, tzinfo=timezone.utc)
+
+
+def item(key, title, lang="en", hours=0, topic="divinity"):
+    return Item(key, topic, title, lang, T0 + timedelta(hours=hours))
+
+
+def test_lexical_latin_and_cjk():
+    assert title_similarity("Larian confirma Divinity", "Larian confirma Divinity!") == 1.0
+    assert title_similarity("Patch 27.1 nerfs Wraith", "Something else entirely") < 0.1
+    # chinês/japonês: 2-gramas de caracteres (sem espaços entre palavras)
+    assert all(len(g) == 2 for g in ngrams("拉瑞安確認《神諭》"))
+    assert title_similarity("拉瑞安確認《神諭》登陸 PS5", "拉瑞安確認《神諭》登陸PS5") > 0.8
+
+
+def test_hooks_and_strata():
+    a = item("a", "Divinity gameplay at PAX East 2027", "en")
+    b = item("b", "『Divinity』PAX East 2027で公開", "ja")
+    c = item("c", "拉瑞安新作《神諭》", "zh")
+    assert {"east", "2027"} <= hooks(a.title) & hooks(b.title)  # gancho: número ou palavra latina com 4+ letras
+    assert stratum_of(0.1, a, b) == "idiomas"
+    assert stratum_of(0.0, a, c) == "idiomas_sem_gancho"
+    assert stratum_of(0.6, a, item("d", "x", "en")) == "alta"
+
+
+def test_leader_cluster_compares_with_leader_and_window():
+    items = [item("a", "a b c d", hours=0), item("b", "a b c d e", hours=1), item("c", "x y z", hours=2),
+             item("d", "a b c d", hours=100)]  # fora da janela de 72 h do líder
+    out = leader_cluster(items, lambda x, y: title_similarity(x.title, y.title), 0.5,
+                         lambda x: x.published_at, lambda x: x.key)
+    assert out == {"a": "a", "b": "a", "c": "c", "d": "d"}
+
+
+def test_bcubed_and_prf():
+    gold = {"a": 1, "b": 1, "c": 2}
+    assert bcubed(gold, {"a": "x", "b": "x", "c": "y"}) == (1.0, 1.0, 1.0)
+    p, r, _ = bcubed(gold, {"a": "x", "b": "y", "c": "z"})
+    assert p == 1.0 and r == pytest.approx((0.5 + 0.5 + 1) / 3)
+    m = PRF()
+    for gold_v, pred in [(True, True), (True, False), (False, True), (False, False)]:
+        m.add(gold_v, pred)
+    assert (m.precision, m.recall) == (0.5, 0.5)
+
+
+def test_golden_files_are_consistent():
+    pairs = load_pairs(EVALS / "pares.toml")
+    assert len({p.id for p in pairs}) == len(pairs)
+    synthetic = load_synthetic(EVALS / "sinteticos.toml")
+    for p in pairs:
+        if p.stratum == "sintetico":
+            assert p.a in synthetic and p.b in synthetic
+    blocks = load_blocks(EVALS / "clusters.toml")
+    for b in blocks:
+        keys = [k for members in b.stories.values() for k in members]
+        assert len(keys) == len(set(keys)), f"artigo em duas histórias no bloco {b.id}"
+    assert any(b.holdout for b in blocks) and any(not b.holdout for b in blocks)
+    # o holdout existe em todo tópico
+    assert {p.topic for p in pairs if p.holdout} == {p.topic for p in pairs}
+
+
+def test_real_keys_resolve_in_db():
+    try:
+        conn = psycopg.connect(DbSettings().conninfo("agent_ro"), connect_timeout=3)
+    except (psycopg.OperationalError, ValueError) as exc:
+        pytest.skip(f"Postgres indisponível: {exc}")
+    with conn:
+        items = load_real(conn)
+    if not items:
+        pytest.skip("banco sem coleta (golden set depende do backfill)")
+    keys = {k for p in load_pairs(EVALS / "pares.toml") if p.stratum != "sintetico" for k in (p.a, p.b)}
+    for b in load_blocks(EVALS / "clusters.toml"):
+        keys |= {k for members in b.stories.values() for k in members}
+    missing = [k for k in keys if k not in items]
+    assert not missing, f"{len(missing)} chave(s) sem artigo, ex.: {missing[:2]}"
+    data = tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))
+    assert sum(len(s["members"]) for b in data["block"] for s in b["story"]) == 256

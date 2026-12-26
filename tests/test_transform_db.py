@@ -41,25 +41,35 @@ def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12,
     return fid
 
 
+def topic_counts(conn, topic_id):
+    """(aparições, aparições ligadas, artigos distintos, artigos com URL) só do tópico do teste.
+
+    O transform processa tudo que está pendente no banco, inclusive dados reais de uma coleta em andamento;
+    por isso o teste olha o estado do próprio tópico, não os contadores globais do transform."""
+    return conn.execute(
+        """
+        SELECT count(*), count(s.article_id), count(DISTINCT s.article_id), count(DISTINCT a.canonical_url)
+        FROM core.article_sighting s LEFT JOIN core.article a USING (article_id) WHERE s.topic_id = %s
+        """,
+        (topic_id,),
+    ).fetchone()
+
+
 def test_flow_dedups_by_canonical_url_and_is_idempotent(conn):
     topic = add_topic(conn, "teste_transform", "Reality Exemplo", [("pt", '"Reality Exemplo"')])
     insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
     insert_fetch(conn, topic.topic_id, "gdelt", (FIXTURES / "gdelt.json").read_text())
 
-    first = transform(conn, commit=False)
-    assert first["sightings"]["sightings"] == 4
-    assert first["link"]["linked"] == 4
-    assert first["link"]["new_article"] == 4  # Google entra pelo gn_id, ainda sem URL
+    transform(conn, commit=False)
+    assert topic_counts(conn, topic.topic_id) == (4, 4, 4, 2)  # Google entra pelo gn_id, ainda sem URL
 
     assert set(pending_ids(conn, 10, topic.topic_id)) == {"CBMiAAA111", "CBMiBBB222"}
     # a matéria do Google é a mesma do GDELT (lá com utm_source e www); a outra resolução falhou
     save(conn, "CBMiAAA111", "https://portalum.example/tv/reality-exemplo-estreia", None, commit=False)
     save(conn, "CBMiBBB222", None, "batchexecute: http 500", commit=False)
 
-    second = transform(conn, commit=False)
-    assert second["sightings"]["sightings"] == 0  # fetches já processados
-    assert second["resolutions"]["merged"] == 1
-    assert second["link"]["linked"] == 0
+    transform(conn, commit=False)
+    assert topic_counts(conn, topic.topic_id) == (4, 4, 3, 2)  # o artigo do Google foi fundido no do GDELT
 
     rows = conn.execute(
         """
@@ -82,11 +92,8 @@ def test_flow_dedups_by_canonical_url_and_is_idempotent(conn):
     # id que falhou continua pendente até o limite de tentativas; o resolvido sai da fila
     assert pending_ids(conn, 10, topic.topic_id) == ["CBMiBBB222"]
 
-    full = transform(conn, full=True, commit=False)
-    assert full["link"]["linked"] == 0
-    assert conn.execute(
-        "SELECT count(*) FROM core.article_sighting WHERE topic_id = %s", (topic.topic_id,)
-    ).fetchone()[0] == 4
+    transform(conn, full=True, commit=False)
+    assert topic_counts(conn, topic.topic_id) == (4, 4, 3, 2)  # reprocessar tudo não duplica
 
 
 def test_resolution_without_other_source_sets_url(conn):
@@ -94,8 +101,7 @@ def test_resolution_without_other_source_sets_url(conn):
     insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
     transform(conn, commit=False)
     save(conn, "CBMiBBB222", "https://www.revistadois.example/elenco?utm_campaign=x", None, commit=False)
-    out = transform(conn, commit=False)
-    assert out["resolutions"]["resolved"] == 1
+    transform(conn, commit=False)
     row = conn.execute("SELECT canonical_url, domain FROM core.article WHERE gn_id = 'CBMiBBB222'").fetchone()
     assert row == ("https://revistadois.example/elenco", "revistadois.example")
 

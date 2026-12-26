@@ -33,9 +33,11 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 - Fase: **T0 em andamento** (2026-12-26), escrito pelo Claude: migrations (`raw`/`core`/`agent`, roles), coletor
   Google News RSS (GDELT opcional: quase vazio e lento no teste), artigo identificado pelo `gn_id` antes da resolução
   do link (opcional, ~2,5 s/link), download de página com robots.txt, transform em Python (URL canônica, trafilatura),
-  relatório de cobertura e CLI `tracker.cli`. 38 testes. Números do teste em `docs/dados/fontes.md`.
-  Falta: usuário escolher os 3 tópicos reais e rodar o backfill de 2–4 semanas (`docs/dados/operacao_t0.md`).
-  Tópico `gta6` criado no teste (1 dia coletado).
+  relatório de cobertura e CLI `tracker.cli`. Números do teste em `docs/dados/fontes.md`.
+  Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
+- **T1 começou**: golden set criado e rotulado pelo Claude (159 pares + Divinity inteiro agrupado) e baseline
+  lexical medido (F1 holdout 0,60), em `docs/dedup/golden_pares.md`. Próximo: embeddings Gemini no pgvector.
+- 49 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -73,6 +75,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dados/fontes.md` | Google News RSS, GDELT, RSS, web search: como acessar, limites, texto completo, datas |
 | `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
+| `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |
 | `docs/estudo/regras.md` | Regra das 3 tentativas e formato das perguntas de estudo |
 | `docs/referencias.md` | Fontes, artigos de dedup/clustering, LangGraph, RAG, projetos irmãos |
 

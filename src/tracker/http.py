@@ -70,7 +70,8 @@ class PoliteClient:
                         if len(body) > self._max_bytes:
                             return HttpResult(url, resp.status_code, None, str(resp.url),
                                               resp.headers.get("content-type"), "too_large")
-                    text = body.decode(resp.encoding or "utf-8", errors="replace")
+                    # NUL (0x00) aparece em páginas mal formadas e o Postgres recusa em campo text.
+                    text = body.decode(resp.encoding or "utf-8", errors="replace").replace("\x00", "")
                     last = HttpResult(url, resp.status_code, text, str(resp.url), resp.headers.get("content-type"))
             except httpx.HTTPError as exc:
                 last = HttpResult(url, None, None, error=f"network: {type(exc).__name__}: {exc}")
