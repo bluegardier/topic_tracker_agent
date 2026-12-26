@@ -30,10 +30,11 @@ Exemplo: "Reality X estreia em março" (PT) e "Reality X premieres in March" (EN
 Cuidado: tópico com muitas histórias parecidas (ex.: dez eliminações num reality) confunde similaridade com
 igualdade. Por isso o golden set do T1 tem pares parecidos que são histórias diferentes.
 
-Medido em 2026-12-26 (só manchete; detalhes em `docs/dedup/golden_pares.md`): no holdout, F1 0,60 com letras, 0,63 com
-embedding e 0,67 com o híbrido. O embedding leva o recall a 1,00, mas a precisão fica em ~0,50, porque ele confunde
-"mesmo assunto" com "mesma história" (partidas do mesmo campeonato). Código: `tracker.embed` (vetores em
-`core.article_embedding`, HNSW por cosseno) e `tracker.stories.cluster.leader_cluster`.
+Implementado no T1 (2026-12-26): vetores em `core.article_embedding` (HNSW por cosseno; manchete e manchete + texto),
+histórias em `core.story` / `core.story_article` por `tracker.stories.assign`. Método padrão `centroid-v2`: o artigo
+novo é comparado com a **média** da história (0,25 letras com a manchete do líder + 0,75 embedding), com janela de
+72 h desde o último artigo e teto de 7 dias desde o primeiro. B-cubed no holdout do Divinity: 0,79 (líder: 0,72).
+Números e lições (deriva, limiar sensível) em `docs/dedup/golden_pares.md`.
 
 ## 4. Novidade
 

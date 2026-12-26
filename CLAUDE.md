@@ -35,11 +35,13 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   do link (opcional, ~2,5 s/link), download de página com robots.txt, transform em Python (URL canônica, trafilatura),
   relatório de cobertura e CLI `tracker.cli`. Números do teste em `docs/dados/fontes.md`.
   Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
-- **T1 em andamento** (Claude): golden set (158 pares + Divinity agrupado), embeddings Gemini no pgvector
-  (`tracker.cli embed`) e lexical × semantic × hybrid medidos. F1 no holdout: 0,60 / 0,63 / 0,67; precisão ~0,50
-  (`docs/dedup/golden_pares.md`). **Só notícias em pt e en** (decisão de 2026-12-26).
+- **T1 construído** (Claude, 2026-12-26): golden set (158 pares + Divinity agrupado), embeddings Gemini (manchete e
+  manchete + texto) no pgvector, histórias gravadas em `core.story` pelo método `centroid-v2` (B-cubed holdout 0,79;
+  pares F1 Traitors 0,85, Apex 0,44, Divinity 0,93), revisão de pares (`tracker.golden.review`). Resultados e lições
+  em `docs/dedup/golden_pares.md`. Falta: validação do usuário e perguntas de estudo (`docs/estudo/t1/`).
+  **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (6, `categories-v1`) definidas, com golden e baseline de regras; classificador no T2.
-- 59 testes.
+- 69 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -81,6 +83,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
 | `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |
 | `docs/estudo/regras.md` | Regra das 3 tentativas e formato das perguntas de estudo |
+| `docs/estudo/t1/q*.md` | Perguntas de estudo do T1 (limiar, líder × centroide, precisão), tentativas e respostas |
 | `docs/referencias.md` | Fontes, artigos de dedup/clustering, LangGraph, RAG, projetos irmãos |
 
 Doc novo: um tópico por arquivo, curto, e sempre adicionado a este índice.

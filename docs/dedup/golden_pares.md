@@ -93,21 +93,61 @@ contradizerem. Estrato `semantica`: pares com embedding ≥ 0,80 e letras < 0,25
 
 ## Resultados (2026-12-26)
 
-Manchete só (sem texto). Embedding `gemini-embedding-2-preview`, 768 dimensões, `SEMANTIC_SIMILARITY`.
-Limiar (e o peso do híbrido) escolhidos no dev; holdout medido uma vez. Comando:
-`uv run python -m tracker.golden.score --method lexical|semantic|hybrid`.
+Embedding `gemini-embedding-2-preview`, 768 dimensões, `SEMANTIC_SIMILARITY`. Limiar (e peso do híbrido)
+escolhidos no dev; holdout medido uma vez. Relatórios em `saida/t1_golden_*` e `saida/t1_historias_golden_*`.
 
-| Método | Limiar | F1 dev | Holdout P / R / F1 | pt × en F1 | Estrato `semantica` P | B-cubed Divinity holdout |
-|---|---|---|---|---|---|---|
-| lexical (letras) | 0,15 | 0,76 | 0,47 / 0,82 / 0,60 | 0,77 | 0,78 | 0,74 |
-| semantic (embedding) | 0,75 | 0,77 | 0,46 / 1,00 / 0,63 | 0,82 | 0,39 | 0,76 |
-| hybrid (0,75 letras + 0,25 embedding) | 0,30 | 0,79 | 0,50 / 1,00 / 0,67 | 0,77 | 0,58 | 0,77 |
+### 1. Pares: "mesma história?" (158 pares, holdout 33)
 
-Leitura:
-- O embedding acha as repetições que as letras perdem: recall 1,00 no holdout e o melhor resultado entre línguas.
-- Ele também junta o que só é do mesmo assunto. No estrato `semantica`, 11 de 18 pares eram histórias diferentes
-  que o embedding achou iguais: partidas diferentes do mesmo campeonato, guias diferentes, trailer dos EUA × UK.
-- O híbrido é o melhor no geral, mas a precisão ainda fica em ~0,50: metade do que ele junta não é a mesma história.
-  Esse é o trabalho da camada 4 (LLM), ou de usar o texto além da manchete.
-- O holdout tem só 33 pares: diferenças de 0,03 a 0,05 entre métodos estão dentro do ruído.
-- Custo: 1.887 manchetes em 19 chamadas (35 s), ~33 mil tokens estimados (4 caracteres por token).
+`uv run python -m tracker.golden.score --method lexical|semantic|hybrid [--input title_text]`
+
+| Método | Entrada | F1 dev | Holdout P / R / F1 |
+|---|---|---|---|
+| lexical (letras) | manchete | 0,76 | 0,47 / 0,82 / 0,60 |
+| semantic (embedding) | manchete | 0,77 | 0,46 / 1,00 / 0,63 |
+| hybrid (0,75 letras) | manchete | 0,79 | 0,50 / 1,00 / 0,67 |
+| hybrid (0,25 letras) | manchete + texto quando os dois têm | 0,81 | 0,55 / 1,00 / **0,71** |
+
+No recorte em que os dois artigos têm texto (100 pares, `--only-text`), o texto é o que mais ajuda:
+semantic vai de 0,50 / 0,67 (precisão / F1 no holdout) para **0,70 / 0,78**. Ele separa "Stage 3 round three" de
+"round four", que têm manchetes quase iguais. Por isso foram resolvidos todos os links do golden (384) e depois
+o resto (T1).
+
+### 2. Histórias: agrupar o período inteiro (bloco Divinity, B-cubed)
+
+`uv run python -m tracker.golden.score --stories <método>`. Limiar pelo bloco dev; o holdout é o bloco de 13/12 a 24/12.
+
+| Método (`tracker.stories.assign`) | Compara com | Limiar | Dev F1 | Holdout P / R / F1 | Mês inteiro F1 (maior história) |
+|---|---|---|---|---|---|
+| `hybrid-v2` | líder (1º artigo), janela fixa de 72 h | 0,61 | 0,71 | 0,81 / 0,65 / 0,72 | — |
+| `centroid-v1` | média da história, janela deslizante | 0,63 | 0,89 | 0,76 / 0,84 / 0,80 | 0,71 (130) |
+| **`centroid-v2`** (padrão) | média + teto de 7 dias desde o líder | 0,63 | 0,88 | 0,76 / 0,81 / **0,79** | **0,83** (85) |
+
+Checagem nos três tópicos com as histórias gravadas no banco, contra os pares rotulados (F1):
+
+| Método | Traitors | Apex | Divinity |
+|---|---|---|---|
+| `hybrid-v2` | 0,64 | 0,35 | 0,81 |
+| `centroid-v2` | **0,85** | **0,44** | **0,93** |
+
+### O que aprendemos
+
+- **Comparar com o líder separa ângulos do mesmo acontecimento.** A entrevista do PC Gaming Show tem 79 artigos
+  sobre lagartos, diálogos e "BG3 parece linear", e cada um parece pouco com o primeiro. A média da história resolve.
+- **A média sem teto deriva.** Uma história coberta todo dia nunca fecha e vira "o tópico inteiro" (Traitors:
+  267 artigos em 4 semanas). Os blocos de 2 semanas não mostravam isso; o B-cubed ainda premia juntar demais
+  quando a história principal do gabarito é enorme. O teto de 7 dias corrigiu (`centroid-v2`).
+- **O limiar é um precipício.** No dev, o recall do centroide cai de 0,78 para 0,37 entre 0,67 e 0,69. Mexer no
+  limiar exige medir de novo.
+- **Apex segue fraco (precisão 0,28):** metade dos artigos não é do tópico (CS2, Halo, guias). Quem resolve é a
+  triagem de relevância do T2, não o agrupamento.
+- **Custo:** 1.887 manchetes = ~33 mil tokens; 537 manchetes + texto = ~243 mil tokens (até 2.000 caracteres de
+  texto). A US$ 0,20 por milhão de tokens (preço do Gemini Embedding 2), dá ~US$ 0,000004 por artigo só com manchete
+  e ~US$ 0,00009 com texto. O caro é o tempo de resolver o link do Google (~4 s por artigo), não o embedding.
+- **Ressalva:** o holdout tem 33 pares e um bloco de 105 artigos de um tópico só. Diferenças menores que ~0,05
+  estão dentro do ruído.
+
+## Revisão contínua
+
+`uv run python -m tracker.golden.review make` sorteia pares novos perto do limiar do método em produção (logo
+abaixo, logo acima e bem acima) e grava em `data/golden/t1_revisao.toml`. Depois de marcar `same_story = "s"`
+ou `"n"`, `review merge` junta os marcados a `pares.toml` (`stratum = "revisao"`).

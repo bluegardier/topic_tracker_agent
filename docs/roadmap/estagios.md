@@ -29,6 +29,9 @@ ponta antes do próximo.
 
 ## T1: Agrupamento de histórias (nível 3, embeddings, sem LLM gerativo)
 
+**Estado (2026-12-26): construído pelo Claude.** Lexical × semântico × híbrido e líder × centroide medidos;
+padrão `centroid-v2` (B-cubed holdout 0,79). Falta a validação do usuário e as perguntas de estudo (`docs/estudo/t1/`).
+
 - **Construir:** baseline lexical (camada 2, ideia do `story-v1` do market); embeddings Gemini no pgvector com
   índice HNSW (camada 3); agrupamento incremental com janela; versão híbrida (lexical + semântica).
   Golden set de ~150 pares "mesma história?" com pares PT × EN e pares parecidos que são histórias diferentes.

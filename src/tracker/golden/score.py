@@ -37,14 +37,20 @@ def lexical(a: Item, b: Item) -> float:
     return title_similarity(a.title, b.title)
 
 
-def variants(method: str, vectors: dict[str, list[float]] | None = None) -> dict[str, Similarity]:
-    """Variantes de um método; a melhor (com o limiar) é escolhida no dev."""
+def variants(method: str, vectors: dict[str, list[float]] | None = None,
+             text_vectors: dict[str, list[float]] | None = None) -> dict[str, Similarity]:
+    """Variantes de um método; a melhor (com o limiar) é escolhida no dev.
+
+    Com `text_vectors` (manchete + texto), o par usa esses vetores quando os dois artigos têm texto; senão, a manchete."""
     if method == "lexical":
         return {"lexical": lexical}
     if vectors is None:
         raise ValueError(f"método {method} precisa de vetores")
+    tv = text_vectors or {}
 
     def semantic(a: Item, b: Item) -> float:
+        if a.key in tv and b.key in tv:
+            return cosine(tv[a.key], tv[b.key])
         return cosine(vectors[a.key], vectors[b.key])
 
     if method == "semantic":
@@ -198,15 +204,79 @@ def evaluate(method: str, items: dict[str, Item], pairs: list[Pair], blocks: lis
     return "\n".join(out)
 
 
+def evaluate_stories(name: str, base, items: dict[str, Item], vectors: dict[str, list[float]],
+                     text_vectors: dict[str, list[float]], blocks: list[Block], thresholds: list[float]) -> str:
+    """Mede um método de história (tracker.stories.assign) nos blocos agrupados: limiar pelo B-cubed do dev,
+    holdout medido uma vez no limiar escolhido."""
+    from dataclasses import replace
+
+    from tracker.stories.assign import Article, assign
+
+    def run(block: Block, m) -> tuple[float, float, float, int]:
+        gold = {k: sid for sid, members in block.stories.items() for k in members if k in items and k in vectors}
+        arts = {k: Article(i, items[k].title, items[k].published_at, vectors[k], text_vectors.get(k))
+                for i, k in enumerate(gold)}
+        by_id = {a.article_id: k for k, a in arts.items()}
+        stories: list = []
+        pred = {by_id[a.article_id]: by_id[st.leader.article_id] for a, st, _ in assign(list(arts.values()), stories, m)}
+        return (*bcubed(gold, pred), len(stories))
+
+    dev = [b for b in blocks if not b.holdout]
+    hold = [b for b in blocks if b.holdout]
+    out = [f"# T1: método de história `{name}` ({base.mode}) — {datetime.now():%Y-%m-%d %H:%M}", "",
+           "## Limiar no bloco dev (B-cubed)"]
+    best = None
+    for t in thresholds:
+        m = replace(base, threshold=t)
+        res = [run(b, m) for b in dev]
+        f = sum(r[2] for r in res) / len(res)
+        out.append(f"limiar {t:.2f}: " + " | ".join(f"P={r[0]:.2f} R={r[1]:.2f} F1={r[2]:.2f} ({r[3]} histórias)" for r in res))
+        if best is None or f > best[1]:
+            best = (t, f)
+    m = replace(base, threshold=best[0])
+    out += ["", f"## Limiar escolhido no dev: {best[0]:.2f} (F1 {best[1]:.2f})"]
+    for b in hold:
+        p, r, f, n = run(b, m)
+        out.append(f"{b.id} (holdout): B-cubed P={p:.2f} R={r:.2f} F1={f:.2f} ({n} histórias; ouro {len(b.stories)})")
+    return "\n".join(out)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--method", choices=METHODS, default="lexical")
+    parser.add_argument("--input", choices=("title", "title_text"), default="title",
+                        help="title_text: usa manchete + texto quando os dois artigos do par têm texto")
+    parser.add_argument("--stories", help="mede um método de tracker.stories.assign nos blocos (ex.: centroid-v1)")
+    parser.add_argument("--only-text", action="store_true",
+                        help="só pares e artigos com texto nos dois lados (compara title × title_text no mesmo recorte)")
     args = parser.parse_args()
     synthetic = load_synthetic()
     pairs, blocks = load_pairs(), load_blocks()
+    if args.stories:
+        from tracker.stories.assign import METHODS as STORY_METHODS
+
+        with psycopg.connect(DbSettings().conninfo("agent_ro")) as conn:
+            items = load_real(conn)
+            vecs, tvecs = load_vectors(conn), load_vectors(conn, kind="title_text")
+        base = STORY_METHODS[args.stories]
+        grid = [round(base.threshold + d, 2) for d in (-0.06, -0.04, -0.02, 0, 0.02, 0.04, 0.06)]
+        report = evaluate_stories(args.stories, base, items, vecs, tvecs if base.use_text else {}, blocks, grid)
+        out = Path("saida") / f"t1_historias_golden_{args.stories}_{datetime.now():%Y%m%d_%H%M%S}.txt"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(report + "\n", encoding="utf-8")
+        print(report + f"\n\n(gravado em {out})")
+        return
     with psycopg.connect(DbSettings().conninfo("agent_ro")) as conn:
         items = load_real(conn)
         vectors = load_vectors(conn) if args.method != "lexical" else None
+        text_vectors = load_vectors(conn, kind="title_text") if (args.input == "title_text" or args.only_text) else None
+    if args.only_text:
+        with_text = set(text_vectors or {})
+        pairs = [p for p in pairs if p.a in with_text and p.b in with_text]
+        blocks = [Block(b.id, b.topic, b.holdout, {sid: [k for k in m if k in with_text] for sid, m in b.stories.items()
+                                                   if any(k in with_text for k in m)}) for b in blocks]
+    if args.input == "title":
+        text_vectors = None
     items.update(synthetic)
     if vectors is not None:
         try:
@@ -217,8 +287,9 @@ def main() -> None:
         missing = sorted(k for k in needed if k in items and k not in vectors)
         if missing:
             raise SystemExit(f"{len(missing)} artigo(s) do golden sem embedding: rode `uv run python -m tracker.cli embed`")
-    report = evaluate(args.method, items, pairs, blocks, variants(args.method, vectors))
-    out = Path("saida") / f"t1_golden_{args.method}_{datetime.now():%Y%m%d_%H%M%S}.txt"
+    label = args.method + ("_texto" if args.input == "title_text" else "") + ("_recorte" if args.only_text else "")
+    report = evaluate(label, items, pairs, blocks, variants(args.method, vectors, text_vectors))
+    out = Path("saida") / f"t1_golden_{label}_{datetime.now():%Y%m%d_%H%M%S}.txt"
     out.parent.mkdir(exist_ok=True)
     out.write_text(report + "\n", encoding="utf-8")
     print(report)

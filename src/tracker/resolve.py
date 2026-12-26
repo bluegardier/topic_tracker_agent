@@ -19,7 +19,8 @@ from tracker.sources.items import SourceError
 log = logging.getLogger(__name__)
 
 
-def pending_ids(conn: psycopg.Connection, limit: int, topic_id: int | None = None, max_attempts: int = 3) -> list[str]:
+def pending_ids(conn: psycopg.Connection, limit: int, topic_id: int | None = None, max_attempts: int = 3,
+                only_gn_ids: list[str] | None = None) -> list[str]:
     """Artigos do Google ainda sem URL, mais recentes primeiro, que não esgotaram as tentativas."""
     rows = conn.execute(
         """
@@ -30,10 +31,11 @@ def pending_ids(conn: psycopg.Connection, limit: int, topic_id: int | None = Non
           AND (g.gn_id IS NULL OR (g.resolved_url IS NULL AND g.attempts < %(max)s))
           AND (%(topic)s::int IS NULL OR EXISTS (
                 SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id AND s.topic_id = %(topic)s))
+          AND (%(only)s::text[] IS NULL OR a.gn_id = ANY(%(only)s))
         ORDER BY a.first_seen_at DESC, a.article_id
         LIMIT %(limit)s
         """,
-        {"max": max_attempts, "topic": topic_id, "limit": limit},
+        {"max": max_attempts, "topic": topic_id, "limit": limit, "only": only_gn_ids},
     ).fetchall()
     return [r[0] for r in rows]
 
@@ -69,10 +71,10 @@ def save(conn: psycopg.Connection, gn_id: str, url: str | None, error: str | Non
 
 
 def resolve(conn: psycopg.Connection, limit: int = 500, topic_id: int | None = None,
-            client: PoliteClient | None = None) -> Counter:
+            client: PoliteClient | None = None, only_gn_ids: list[str] | None = None) -> Counter:
     client = client or google_client()
     stats: Counter = Counter()
-    ids = pending_ids(conn, limit, topic_id)
+    ids = pending_ids(conn, limit, topic_id, only_gn_ids=only_gn_ids)
     log.info("%d link(s) do Google News para resolver", len(ids))
     for i, gn_id in enumerate(ids, 1):
         try:

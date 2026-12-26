@@ -129,3 +129,21 @@ def test_category_cases_resolve_in_db():
         pytest.skip("banco sem coleta")
     cases = load_cases(items, Path(__file__).parent.parent / LABELS, EVALS / "clusters.toml")
     assert cases and all(c.titles for c in cases)
+
+
+def test_review_merge_appends_only_marked(tmp_path):
+    from tracker.golden.review import merge
+
+    pares = tmp_path / "pares.toml"
+    pares.write_text('[[pair]]\nid = "p001"\ntopic = "x"\nstratum = "alta"\na = "gn:A"\nb = "gn:B"\n'
+                     'same_story = true\nholdout = false\ntags = []\n', encoding="utf-8")
+    review = tmp_path / "rev.toml"
+    rows = []
+    for i, (a, b, mark) in enumerate([("gn:A", "gn:B", "s"), ("gn:C", "gn:D", "n"), ("gn:E", "gn:F", "")], 1):
+        rows.append(f'[[pair]]\nid = "r{i:03d}"\ntopic = "x"\nband = "acima"\nsimilarity = 0.3\na = "{a}"\nb = "{b}"\n'
+                    f'a_title = "t"\nb_title = "t"\na_meta = "pt 2026-12-01 00:00 X"\nb_meta = "en 2026-12-01 00:00 Y"\n'
+                    f'same_story = "{mark}"\nnotes = ""\n')
+    review.write_text("\n".join(rows), encoding="utf-8")
+    assert merge(review, pares) == 1  # A-B já existe; E-F não foi marcado
+    pairs = load_pairs(pares)
+    assert [(p.a, p.b, p.same_story, p.stratum, p.tags) for p in pairs[1:]] == [("gn:C", "gn:D", False, "revisao", ("cross_lang",))]

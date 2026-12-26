@@ -13,6 +13,8 @@ Exemplos:
   uv run python -m tracker.cli report apex
   uv run python -m tracker.cli embed --check                 # T1: testa o modelo de embedding (GOOGLE_API_KEY)
   uv run python -m tracker.cli embed [--topic apex] [--limit 500]
+  uv run python -m tracker.cli stories [--topic apex] [--rebuild]   # T1: agrupa em histórias (core.story)
+  uv run python -m tracker.cli stories-report apex
 """
 
 import argparse
@@ -24,6 +26,7 @@ import psycopg
 
 from core.db.settings import DbSettings
 from tracker.collect import DEFAULT_SOURCES, SOURCES, collect
+from tracker.golden.items import golden_gn_ids
 from tracker.pages import fetch_pages
 from tracker.report import coverage_report
 from tracker.resolve import resolve
@@ -79,14 +82,17 @@ def main() -> None:
         if name == "run":
             p.add_argument("--resolve-limit", type=int, default=100, help="máximo de links do Google a resolver (~2,3 s cada)")
             p.add_argument("--pages-limit", type=int, default=500, help="máximo de páginas a baixar")
+            p.add_argument("--no-embed", action="store_true", help="não gera embeddings nem histórias (sem GOOGLE_API_KEY)")
 
     p = sub.add_parser("resolve", help="resolve links do Google News (opcional, ~2,3 s por link)")
     p.add_argument("--limit", type=int, default=100)
     p.add_argument("--topic", help="só artigos deste tópico")
+    p.add_argument("--golden", action="store_true", help="só artigos citados nos golden sets")
 
     p = sub.add_parser("pages", help="baixa o HTML dos artigos pendentes")
     p.add_argument("--limit", type=int, default=500)
     p.add_argument("--topic", help="só artigos deste tópico")
+    p.add_argument("--golden", action="store_true", help="só artigos citados nos golden sets")
 
     p = sub.add_parser("transform", help="raw -> core")
     p.add_argument("--full", action="store_true", help="reprocessa tudo a partir de raw")
@@ -96,6 +102,17 @@ def main() -> None:
     p.add_argument("--limit", type=int)
     p.add_argument("--model", default=None, help="modelo de embedding (padrão em tracker.embed.MODEL)")
     p.add_argument("--check", action="store_true", help="só testa o modelo com um texto e mostra a dimensão")
+    p.add_argument("--kind", choices=("title", "title_text"), default="title",
+                   help="entrada: só manchete ou manchete + texto (só artigos com texto extraído)")
+
+    p = sub.add_parser("stories", help="T1: agrupa artigos com embedding em histórias (incremental)")
+    p.add_argument("--topic", help="só este tópico; padrão todos")
+    p.add_argument("--method", default=None, help="método de tracker.stories.assign.METHODS")
+    p.add_argument("--rebuild", action="store_true", help="apaga as histórias do método e refaz")
+
+    p = sub.add_parser("stories-report", help="T1: resumo das histórias de um tópico (grava em saida/)")
+    p.add_argument("slug")
+    p.add_argument("--method", default=None)
 
     p = sub.add_parser("report", help="relatório de cobertura (grava em saida/)")
     p.add_argument("slug")
@@ -138,10 +155,12 @@ def main() -> None:
                                                 args.source or DEFAULT_SOURCES, force=args.force)))
         elif args.cmd == "resolve":
             topic_id = get_topic(conn, args.topic).topic_id if args.topic else None
-            log.info("resolve: %s", dict(resolve(conn, args.limit, topic_id)))
+            only = golden_gn_ids() if args.golden else None
+            log.info("resolve: %s", dict(resolve(conn, args.limit, topic_id, only_gn_ids=only)))
         elif args.cmd == "pages":
             topic_id = get_topic(conn, args.topic).topic_id if args.topic else None
-            log.info("pages: %s", dict(fetch_pages(conn, args.limit, topic_id)))
+            only = golden_gn_ids() if args.golden else None
+            log.info("pages: %s", dict(fetch_pages(conn, args.limit, topic_id, only_gn_ids=only)))
         elif args.cmd == "transform":
             log.info("transform: %s", transform(conn, args.full))
         elif args.cmd == "embed":
@@ -156,8 +175,23 @@ def main() -> None:
                 return
             topic_id = get_topic(conn, args.topic).topic_id if args.topic else None
             limiter = MultiWindowRateLimiter([(1, 1.0), (50, 60)])
-            log.info("embed: %s", dict(embed.embed_articles(conn, embedder, model, topic_id=topic_id,
+            log.info("embed: %s", dict(embed.embed_articles(conn, embedder, model, kind=args.kind, topic_id=topic_id,
                                                              limit=args.limit, limiter=limiter)))
+        elif args.cmd == "stories":
+            from tracker.stories.assign import DEFAULT_METHOD, assign_topic
+
+            topics = [get_topic(conn, args.topic)] if args.topic else list_topics(conn)
+            for t in topics:
+                log.info("stories %s: %s", t.slug, dict(assign_topic(conn, t.topic_id, args.method or DEFAULT_METHOD,
+                                                                     args.rebuild)))
+        elif args.cmd == "stories-report":
+            from tracker.stories.assign import DEFAULT_METHOD, story_report
+
+            text = story_report(conn, get_topic(conn, args.slug).topic_id, args.slug, args.method or DEFAULT_METHOD)
+            out = Path("saida") / f"t1_historias_{args.slug}_{datetime.now():%Y%m%d_%H%M%S}.txt"
+            out.parent.mkdir(exist_ok=True)
+            out.write_text(text + "\n", encoding="utf-8")
+            print(text + f"\n\n(gravado em {out})")
         elif args.cmd == "report":
             _report(conn, args.slug)
         elif args.cmd == "run":
@@ -169,6 +203,17 @@ def main() -> None:
             log.info("transform: %s", transform(conn))
             log.info("pages: %s", dict(fetch_pages(conn, args.pages_limit, topic.topic_id)))
             log.info("transform: %s", transform(conn))
+            if not args.no_embed:
+                from core.http.ratelimit import MultiWindowRateLimiter
+                from tracker import embed
+                from tracker.stories.assign import assign_topic
+
+                limiter = MultiWindowRateLimiter([(1, 1.0), (50, 60)])
+                embedder = embed.gemini_embedder()
+                for kind in ("title", "title_text"):
+                    log.info("embed %s: %s", kind, dict(embed.embed_articles(conn, embedder, kind=kind,
+                                                                             topic_id=topic.topic_id, limiter=limiter)))
+                log.info("stories: %s", dict(assign_topic(conn, topic.topic_id)))
             _report(conn, args.slug)
 
 

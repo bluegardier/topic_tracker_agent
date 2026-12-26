@@ -17,12 +17,14 @@ Uma decisão por linha, com data e motivo. Decisões em aberto ficam no fim até
 | 2026-12-26 | Extração de texto: trafilatura, guardando o HTML em `raw.page` | Reprocessar com outra biblioteca sem baixar de novo |
 | 2026-12-26 | Janela de coleta diária (UTC) | Google News só filtra por dia; mesma granularidade nas duas fontes |
 | 2026-12-26 | Link do Google News resolvido via `batchexecute` e guardado em `raw.gnews_link` | Sem a URL do veículo não há camada 1 nem texto; endpoint frágil, então o resultado fica em cache |
+| 2026-12-26 | Embedding `gemini-embedding-2-preview`, 768 dimensões, `SEMANTIC_SIMILARITY`, vetor normalizado | Funciona em pt e en no mesmo espaço; 768 cabe no HNSW e custa pouco. Outras dimensões não foram comparadas (dívida aceita: o erro hoje é de produto, não de dimensão) |
+| 2026-12-26 | Histórias por centroide com teto de 7 dias (`centroid-v2`), métodos versionados | Melhor B-cubed e pares nos 3 tópicos; versão nova não apaga a antiga |
+| 2026-12-26 | Só notícias em pt e en | O usuário lê só essas línguas |
 
 ## Em aberto
 
 | Tema | Opções | Quando decidir |
 |---|---|---|
-| Modelo de embedding | versão do embedding Gemini e dimensão (768 × 1536 × 3072) | T1, pelo F1 no golden set |
 | Front web | Jinja + HTMX × SPA | T3 |
 | Fila e agendador | Redis + worker (arq/RQ) × Postgres como fila (`SKIP LOCKED`) × APScheduler | T4 |
 | Envio de e-mail | SMTP do Gmail × API do Gmail × serviço transacional | T4 |

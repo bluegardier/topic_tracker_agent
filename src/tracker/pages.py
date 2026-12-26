@@ -68,7 +68,8 @@ class DomainSpacer:
         self._last[domain] = self._clock()
 
 
-def pending_articles(conn: psycopg.Connection, limit: int, topic_id: int | None = None) -> list[tuple[int, str]]:
+def pending_articles(conn: psycopg.Connection, limit: int, topic_id: int | None = None,
+                     only_gn_ids: list[str] | None = None) -> list[tuple[int, str]]:
     return conn.execute(
         """
         SELECT a.article_id, a.url
@@ -77,10 +78,11 @@ def pending_articles(conn: psycopg.Connection, limit: int, topic_id: int | None 
           AND NOT EXISTS (SELECT 1 FROM raw.page p WHERE p.url = a.url)
           AND (%(topic)s::int IS NULL OR EXISTS (
                 SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id AND s.topic_id = %(topic)s))
+          AND (%(only)s::text[] IS NULL OR a.gn_id = ANY(%(only)s))
         ORDER BY a.first_seen_at DESC
         LIMIT %(limit)s
         """,
-        {"topic": topic_id, "limit": limit},
+        {"topic": topic_id, "limit": limit, "only": only_gn_ids},
     ).fetchall()
 
 
@@ -90,12 +92,13 @@ def fetch_pages(
     topic_id: int | None = None,
     client: PoliteClient | None = None,
     per_domain_seconds: float = 3.0,
+    only_gn_ids: list[str] | None = None,
 ) -> Counter:
     client = client or pages_client()
     robots = RobotsCache(client)
     spacer = DomainSpacer(per_domain_seconds)
     stats: Counter = Counter()
-    todo = pending_articles(conn, limit, topic_id)
+    todo = pending_articles(conn, limit, topic_id, only_gn_ids)
     log.info("%d página(s) para baixar", len(todo))
     for i, (_, url) in enumerate(todo, 1):
         spacer.wait(domain_of(url))

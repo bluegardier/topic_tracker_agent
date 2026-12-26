@@ -29,6 +29,24 @@ class Item:
     text: str | None = None
 
 
+def golden_gn_ids(evals: Path = Path("evals")) -> list[str]:
+    """gn_id de todos os artigos reais citados nos golden sets (pares, blocos e categorias)."""
+    keys = set()
+    pares = evals / "t1" / "pares.toml"
+    if pares.exists():
+        for p in tomllib.loads(pares.read_text(encoding="utf-8")).get("pair", []):
+            keys |= {p["a"], p["b"]}
+    blocks = evals / "t1" / "clusters.toml"
+    if blocks.exists():
+        for b in tomllib.loads(blocks.read_text(encoding="utf-8")).get("block", []):
+            for s in b["story"]:
+                keys |= set(s["members"])
+    cats = evals / "t2" / "categorias.toml"
+    if cats.exists():
+        keys |= {a["key"] for a in tomllib.loads(cats.read_text(encoding="utf-8")).get("article", [])}
+    return sorted(k.removeprefix("gn:") for k in keys if k.startswith("gn:"))
+
+
 def article_key(gn_id: str | None, canonical_url: str | None) -> str:
     return f"gn:{gn_id}" if gn_id else f"url:{canonical_url}"
 

@@ -179,3 +179,19 @@ def test_embed_articles_is_incremental(conn):
     # manchete mudou: o embedding fica velho e volta para a fila
     conn.execute("UPDATE core.article SET title = 'Outra manchete' WHERE gn_id = 'CBMiAAA111'")
     assert len(pending(conn, "fake", "title", topic.topic_id, None)) == 1
+
+
+def test_assign_topic_is_idempotent(conn):
+    from tracker.stories.assign import assign_topic
+
+    topic = add_topic(conn, "teste_historias", "Reality Exemplo", [("pt", '"Reality Exemplo"')])
+    insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
+    transform(conn, commit=False)
+    embed_articles(conn, fake_embedder, topic_id=topic.topic_id, commit=False)  # modelo padrão: o método usa ele
+    first = assign_topic(conn, topic.topic_id, commit=False)
+    assert first["new_story"] + first["joined"] == 2
+    assert assign_topic(conn, topic.topic_id, commit=False)["new_story"] == 0  # nada novo
+    total = conn.execute("SELECT sum(n_articles) FROM core.story WHERE topic_id = %s", (topic.topic_id,)).fetchone()[0]
+    assert total == 2
+    again = assign_topic(conn, topic.topic_id, rebuild=True, commit=False)
+    assert again["new_story"] == first["new_story"]
