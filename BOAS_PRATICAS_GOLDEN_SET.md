@@ -46,7 +46,7 @@ A coleta cresce todo dia. O gabarito guarda ids de artigos e rótulos humanos, n
 |---|---|---|
 | T0 | consultas de cobertura (artigos/dia, fontes, idiomas) por tópico | executa e bate com contagem manual de 1 dia |
 | T1 | ~150 pares "mesma história?" (inclui PT×EN e pares difíceis) | precisão/recall/F1 de pares; B-cubed dos clusters |
-| T2 | histórias rotuladas: relevante?, `new/update/repeat`, fatos novos | acurácia de novidade; grounding dos fatos; bateria de injection; com × sem reflection |
+| T2 | histórias rotuladas: relevante?, categoria (`evals/t2/categorias.toml`), `new/update/repeat`, fatos novos | F1 macro de categoria e precisão do misc; acurácia de novidade; grounding dos fatos; bateria de injection; com × sem reflection |
 | T3 | feedback "repetido"/"irrelevante" vindo da web | casos novos entram no T1/T2 |
 | T4 | cenários de operação (fonte fora, execução repetida, falha no meio) | idempotência, zero duplicata, retomada |
 | T5 | perguntas sobre o tópico com trechos esperados; falhas reais para Reflexion | recall@k, MRR, fidelidade; holdout antes × depois de cada lição |

@@ -1,0 +1,935 @@
+# Golden de categoria do T2 (categories-v1; regras em docs/agente/categorias.md). Rotulado pelo Claude em
+# 2026-12-26 pela manchete. Artigos avulsos do The Traitors e do Apex; as histórias do Divinity estão em
+# evals/t1/clusters.toml (campo category). sampled: aleatorio (mede a distribuição real) ou dirigido (busca
+# por palavras de rumor/polêmica, para ter casos raros). relevant = false: fora do tópico, sem categoria.
+# holdout = 20% de cada (tópico, sampled), semente fixa. Manchetes em data/golden/t2_categorias_candidatos.toml.
+
+[[article]]
+key = "gn:CBMiyAFBVV95cUxQT2p5VnU3czNGbVlDRzdWcV8zLWp2czhlSlF5SEZTOFBvU3ZCRkpteVpUdFhIclc0eWlkTTZCVEkyNHpQaFNfODN6VC1fV0ZQODJwemVNc2lqUHcwVnFrcERkVkhQTEx2UVFYQU1JX2ZoNkdNVFRYQnNWOHBsdGJPN0hsc25nOXYzRDhOZ0ljRjNHN3ZmbFFPUzBocUJQRU1GNEg5ZXljQ21RSXFpbXFSS3R1R3VOTGhidmgwZm1hZWhMZDBsS21vZw"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "trailer novo"
+
+[[article]]
+key = "gn:CBMiZEFVX3lxTE5LMFNzY1lMZUxIZlFZc1NFejljb3kweGN4MndOSC1OZU5MR2lnbVV1REs0Yno3SnY1QWdSSzVGckRQb0s4MzRMNkUxa0NGZC1GOE1tNm8tMHpKbDRKZy0xeGFSNDk"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMingFBVV95cUxNTVZTR05JRkY3VjNoYWVMQS1tVnZ4amVkZXlfNWV3dy13dFdTQVNBMDNsbnJ6NkV5MnJEcVhhb09ybHJaZ2FrUkVxLU1LdDZtUjZrUllXc1p6MEhsMHVfS1FJbUJFbldBeEZHRlhHVnpBMUYwSmZpOEVyc3lxUkZiWGtYSGt4UUJackZrVVkyNWxfMlBiVkhkRmNzRjBiZw"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiogFBVV95cUxOQWlLM3Y3ZWlwSUMzcTdMUlRpc0x6TzluRG5VZ0JYNGQzelJOV0RqQjE0b0Q4M0N3UkNydW1aU3FnbjNvRlNGZHFQUVhjSWxLeUNmM0FfRmRNb1JkLWFoUFo5Y0V0djVndXZVSVFxdDN4RTBtXzVhTzRIM2xXTUw3a3k5M0JzaktzVUV2cW9GbXlfLUVqdk1GTFVFQm9HUFFuS0E"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMisAFBVV95cUxQNFZZWXFLNm53R2xmQUxrclpWZ0l2dUdpeHZsVVc1aTE4dC1NZndoeXBTNzFheDJoLVd2WEZrOWFRNG03cEhvUWtVVnVielhlZ0NoQkw0UUhTejcwNVlPdGtCYlp4d3A2VzVGT0lVektJazhCbktPcUR2Y19YUmdVOUVVdGFNZ2RKcDRIWnJKZUt1cmhUSngwNjlja1l3Y1llWlB4UzR6elA0T0VYYS15WA"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMiqAFBVV95cUxOV01pRkJHLU5zOU9QelVhbTB4QWNVVE82Rmw1SkI3c0tpSHpqbnRhQkNsaXkxQUVkcnN0R2NoM2dpTzNkY0RrSnJTb283M2tjdl9zeVJZdHJYel9ScEdGNGZZM1BwS0RoQ1BfNmVnelI2M1FFN0lVcVg4X1d6SU1KWEpTU2FGOFNCR3loaWNORWhRZkI5V3FUVTc2OFJuajlwc2Z4Q0NvVHU"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiqwFBVV95cUxNNDVDcFZIU3dQRTkxenJVTkZVQnd1aHA5OGUzcUIxSjBKcUZUMlFTQ20xbC1henJuMjZad2VkTzd1czNlcFpJUWlrWW5RZWtHQmpjdDU1aTFLeVJ4Wko0SGlIM3cyZ2psb3A5S3lLWm5jSGVBRGcySFRaZmVpcmxSZTVudVhRaWEyTlJ3NGs2SVRjTVAtWWdGQnVPWnFsNUFuVEM5ZzdLNkMtOU0"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+
+[[article]]
+key = "gn:CBMiWEFVX3lxTFBIT3V0QWRScmNxNEN5RWl5Sy1NRF9iVDI2S094NlVzY2NRLVE5WVp5WUhRbF9uZGI4cTBFeGhXZm4tUHNhY21XUXZwLVRaR09LZkJ5dXU4elI"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMiiAFBVV95cUxPUld5Rl9JSFl2R056NGVhSTZuYXhWQWFZWFhDYk9iWEtSYjhhdnhvaEZ4T0JGSVhJcnZWWXNJV0ZZNHJZdVF0Z0JxY3NYYk01OU5RM1VCS295NkFQaG5BZTBud2g5VzdUdTNZT2EzX1Vua1ZqaFhmalBfWXA4a1RpZDVDaGd0dEFJ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMif0FVX3lxTE0yWWZhampWNDFLbGx1b2wweDFDUHAtUTZ5ZXRiaTNMbmwxSW5QN2E1d1hfNmkwRjZTalFYVU1pX2VrVDViNEl2RDhWZVR4MnpZd3J5U3VKMnFoeXg5c0xLUkxLX0x1MXNuRG5HdnFLaVlIdzRzM2dCbVJFZmZSMzg"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "trailer"
+
+[[article]]
+key = "gn:CBMiqgFBVV95cUxPVEdsR3RTWVVfWEZ0QnpXcHczcDJobkVqeXRaWGlWMEs0b19aSlRnMlJZLXlBVkhkREhoOTJKdURwWTlmQkNtZ29hdmlGblF3SkFvcWlLOUpKU0xOa24xNHN0Tko1Qm1HQ1ZtYzE3Vnl2b1ZKN29jYmUwY3A0MkwtRHl6XzhmdUVNZmdPal9ZSzRtUG1IaWdSMG5XNFl4dlpfVmIyck9zRzA2dw"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = true
+notes = "guia da semana que cita o programa na manchete"
+
+[[article]]
+key = "gn:CBMikAFBVV95cUxQZ3UtMEx2bWVMQnRRN24xeXA0OTZYLXVXUDZaRklhcWY1eXRuWjRYNHdnX1AwaElVUjZPdWdDMWVLZ1pGYkxSVFVQYzBtZXlUWFBKMENuczlHOWpmRmEtMS1GZWdYWW9SbjEtc0t2S00xTnBEeXRpZFhwWWlBcUNXb25DcngzX3U3V210aklTSGY"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMixgFBVV95cUxQdFExNFQzMzJ3aUE5V3l6X1dqNHN6UTl5aDQ4SGpnVU5qTjc5R1FHclRPTlhLN2J6blkzaFJZVmVPSHBDcjBwRDRrMnpuTHhwbkFlcTJ3WVo4LXZRZFp4WWppSkR1cERHNnpCMFhyYjZ5T001RFZTd1ZnemtWeGdOZWotaUtxUFZvWm1DeW53b3gyTUJEZkI1T3Brcjdwal9ieElTbnJlNjdUWGJRay12SjB2S3FhY3NnU2Y1Y21UWTJJYWpRc0E"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "ex-participante em outro programa"
+
+[[article]]
+key = "gn:CBMinAFBVV95cUxQWkM1NWdab0JMYnhZOUlId1ItQTdXTkNveE5meGVtQWZDQlhicHBQdnlWNGpwQjR0TGk5SFd0Mzl1dnN2YTY5U2ZIeUg3MDR3UEdOZTJUTkxMdVotRlY2MFV5ZGluRlQ3bkhRcTJjX3ZHdUhsdi0xNUVmSXRVdjlPcXdabnZORmU5NkUxZkxZZTJuMlFYYWNQQ1dBVjc"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = true
+notes = "trailer"
+
+[[article]]
+key = "gn:CBMihgFBVV95cUxPeGlpYXBUVEpsa1E2WWJFcDFfUUtvUlZLMV9zMTJYUXhqUnJGVGs5U1QxYzdMU3FhSTAtN2szampLdVF5RWJ2S282ZkN1b04tQVdEeTFRVmg3cVI0WTRCRHBxclA5dU9ZdFllWFcyc0IyUU5zVjFrb3lkX0h3czB2dFREVEYzQQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "carreira da apresentadora, não o programa"
+
+[[article]]
+key = "gn:CBMiSEFVX3lxTE54SVJsZElMYVRLZFRyV09abHpLRGttSDhHMGNKS0ZRd0h0LXhTZ0J4N1NQbVJyVFV1d1NHSkJfTHozVzNOX2V3ZQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "página de tag do site"
+
+[[article]]
+key = "gn:CBMib0FVX3lxTE1scmRGeWlENF9LWlBYaGhROXFReWRQOEdLRVNVNnk1bnI4X0lBdnBSVHE3bnhSTmI4RF9wZmNFcnhyc1d4UFNFVFRTZ1g0UXF1b3JOV0hnaUtqdHdsemdmbm1qUGlhVVZDMnpfQjljTQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiW0FVX3lxTE53NHEyalluY3F3Tm1WUUxkcGJoM0ZaQU9YLWxqQW1lWlFpNlNubkdhT2trcTZHc0hwT0ZoNS03cFZhS3JFUVY2VjZYY1JjTGc5bE1BLUdlbVdMUzA"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+
+[[article]]
+key = "gn:CBMigwJBVV95cUxPUGR0UTBCNXMwam51ZERBT3VUWFQ4M0FQa2J0Z0gwLWFZeEdhc21PNmxrOUFjNjVjYWRmd3pxNTgtQm9WNDVob0N0X2N0RllmWVpRdGN3R2dkU2hCMXBHMmpWUUF2cmJJT3RBVDhuRHFoT20zYktMTEJiWVdyZElfV09oOGl3WFJfQ2xwb0YwLW5uV0pzTW8wZmw4V3k1RjV3eEIzNjU1VGF3TEJQdk5mbjRqWldCNEIyclc0UTRpN001Z1ozdnptSWxzeHY3cEZ6OWprN0R1azR0M3ZJSVdHOElVWEh4VkdGV0swM0lMYWxTRGVCay1HeXRTZjNaSThFNzdN"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "promoção de assinatura"
+
+[[article]]
+key = "gn:CBMitgFBVV95cUxNaUxkUDBnZU9OR20xSm1fRVg0eWtyU3ZfWWpYYnRCbXdPMlVWWkNRQW5uZnNoWlJVMEZPcjRHX1hmRG9udjVpNzV6VGNEWmIxZGVxWVhSZDFnZm1QU2ZEUnZGcTliV2w5QjF5ZGlZR0xCUVc0ZGZKcHZRUk1oYjhfbkNndnBrcndzOW5wLXB5UGc5S2g4RmRobnN6S2tIdEZjVTNzRTZDemFRVXNfRDBvU3A5WEZfQQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "rumor"
+holdout = true
+notes = "Record é parceira do Traitors Brasil; 'na mira' = rumor"
+
+[[article]]
+key = "gn:CBMisgFBVV95cUxPaTFCV2FLUGljcDFRWC0zZkI5VERUWWc0V3JreGRqWW56bWJsWU1UUHluSVNlMjJXRnAxczJpU3BxQUFudW9kN0xpVU1pRGFVYjFweU4weUxMNzZuOFVhS3ZNb1o1My1YalZkSzIxTzJqN19LbmZLTERpbVk0LW80UGZLNGlNWUxFMXQ4MW01ZlRKMlVkVWNCNktvZGNEMm9VenZ6YnJScERkbkM5OFdfVmlR"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "prêmio pessoal do apresentador"
+
+[[article]]
+key = "gn:CBMitgFBVV95cUxOdzMwenNOMHJTRmxxX3ZIU2FFTDVyWHBFNUNoOXUzaGxxS2QwQ2R2MGtqVjM5OW54aEpzSDlscjlCM3RWZkstQW9LZXpnR0Q3LUZXVXhaX3pkUF9vNGpFZnpqbVA2MlVZb21XUWRWX1ZLQmthY2puNVhGWlZibU9OOGM3YVdJbEJIRzd6QUdSLXNSeFd2SlhUX0R6cFZlNldWOWZoMmsxUmtiamlKT2wta1BTVzBCUQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMimAFBVV95cUxQMVlTZEdfTmZpUmhTWl9SQjRDaGp2eXlNaHgzVFVhWlYyZWRuZ1hfZE8yMWwtajZ1dUNTX1dBekY3cDlNZGVfclpYVEhFNXVDaUFyS3ZPZzBxbk9xU0xORmp5Y0ZOdHlQZmlJQWR5T01mTmx4bW1UZ1Q3ZUFDSTNCUEN3aThfSFd5TjVQQWFodGs1ZkRmY29ZYdIBngFBVV95cUxPZWE3YXpmaVdCZHgtV29FYlctZklSOXhVaFhTYzNsTjd4REtSZzdGaUhVZWlwOXR1ZU1nYUxrTFY3Y2MxNkdzWWxkWmdSUm1qZVVLeU5tUUFsa0tWTkREekd2YklkS2RlQXNORUpxU0RmR01lQlFKamUybUN0V2gwSlhXbWxRZzI0TE5XVVkwSzlYTHpxcm5RNXd4MjJ2dw"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "ex-participante em outro programa"
+
+[[article]]
+key = "gn:CBMiugFBVV95cUxQdE92NXdOU1plMENmVHpnU3ZvSzkzdG9aaHJBWFVhVDBTOTdWaTJJQjRZT2FXbE12eGp3UldXblBLdEUyZ3hReENBUC1GSUh2aU9HOTk0VzAybzdCQnhLNFJpQ3hRNUlyV2ljWXN0bk1JaHdQZ09zT3J6T0dvRVVTUHVSaGc3TExzTVdackpKeS1qYmN6QjZWeko1YWdXTGxzMFFkeGxFZm9MU0FsODNGUWg4TGVRakpnVnc"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiuwJBVV95cUxPdTlxejBMdUNNYk42T2hBQmRpU3AtUFFiRGpkcVlRaHVVVmFUaV9VRm5tcld3ekhyMk45MXRNUEVQUjdrbEpaNlJJdWdxU0FwdUMxT0w0SWg2VXRRTHdvSlBCZDN3eUc4REJBWDBzTVpOQlJIVmV6ZEc2cnlFTG4tZzlWcDNFbWZJUi03TXM3NmxXcFB1Qy1yVHR6OE0zS1NCZmQ1cnNjWDd0WkdUT2FwNC1pY1dOcHJMUUlCQVJkdllkWHNXXzVCQlpoN2hjczdwT053VjBiSEpxa0pfbWhzb21hSEJDRy1YNGJXYUl6VzFPc1N3eUhKWDQxbUR6STRLeWtmY0xzYUZLOG1taE1LNFlmTlBpdlVqNWZTc2s3MWlUT1Q3NXhFd0pTRWd6aXZhTHpwN0N2SGY1Yms"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "resumo de várias notícias de TV"
+
+[[article]]
+key = "gn:CBMiqAFBVV95cUxPNWNLRW1SYU54N0tmRGZ0eGFJRl85bmNKbjFaVUladlZ2R3d5YlBmSjBqQ19odEl6OHh1WHlNLXZLaW94aHNlNnNGR0hDRXVteXUtSFlaU3prdkpfQ29xSDJLOW40d1BwTG13a2FYLTRhVTQxbkItYVVxcXdoaENMUDE0Q3JjNHFtMm9qbjBKcU5fRzQ1cVFOU3cycktQNC1fZHBfUjdwRzc"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = true
+notes = "prêmio ganho pelo programa conta como resultado"
+
+[[article]]
+key = "gn:CBMiwgFBVV95cUxQTTBROVRCVEZIS3hFQ3pCR29vdGJFVUFvOVpUWmlGeWpmeU5fVUNnelpvMlhuNzBWOUdpUnMyRmp2TE52Ukx0ajRZZjdCNmlHNGNXTlp3QzNLOW5sMDk1ZWRWTnZtQ3JhUGVVNklpWjFQVk1GUmY0Wk82aUlaZkJNUXFUT0JvUUlzY01lY2JMUGs1a09yTG9DMzcyZm9PaUhQVzlTYnJBbHQwZHBzUnpUa2k4TXFBeGpSR3BqWklEQnRMUQ"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMi3AFBVV95cUxOME1OTktlS0ZVUWVMVFpfYldTaVFIbldsT1hyRFg5Q3A2ZGM4RGFzWmJkUWNXQnlGdFRkTlhKckRFZ1JacWNENnpXSC1QTGxfVU5GNHBjRFNCOVZ5N2ZmV2xDekJMWmEyMDViUjhqdlo0YTBGbFExM2loZHBWUDFQdEtpckZudEZneUlHeEJXdXRDdnRFbW1CejhDa2Vha1d5ekF2cVlzNDNxTno2SUFrM0hfdUowaUZmSEJNRUtDZUJ2X2dwTmtaWWZwNjBoLVNzbTdCSXdCa2tlU3NU"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMimAFBVV95cUxPV1RCY1FscGZkNHNWc1pBdDBoRGRZbmR5OE1KaHUwZVBFLVR6ZnFYTlZkM3ZiY3ptU3VGQ2dUZTR1ZHJtOVloUTBLeWI1RDFDVWlUWVBEYU81ZWpIWmZvN3dZdjVWRjdLRFE2X2lFOTA3RDl0TWJGSUpJZjJ2cGxBSEZ6TlF2aFlTc2lfMDJlNGQ1RnVpUmFxSA"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "bastidores"
+holdout = false
+notes = "vencedora conta planos"
+
+[[article]]
+key = "gn:CBMiiwFBVV95cUxQdFFKbXVKTy1qaVRNbHVNTjQyUzRiVVAyZS1DbGNCSVpycHFXUEdRN0N0bVhieVBjMUZnR2VpNFU2QjVfc1JfRS10dl93U1dvTC1XWWl0THJFdXhSTldwdS1HS1NqdVFoV0ZWV1Q3dkpBX1E3QlR4RXpSXzBkeUNSSl9SdVBmOTl4LURB"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMirAFBVV95cUxPRGdSVVRHWXhMTjNxVGV5eUg2Y2tpTUwwamZDbFdSbjJsSEFwNWY2LTZSd1FqeWsxcUwxWjdlX3FGbF93NktlaTJ1TnY2OEwxOVZRck9LdHRRdXNaTlVOZEJ6SEV1NnJIWldXZ19DdkItei04dnQyZFlIWU5hbFhldE5OZ3V2MWstbmgyeFVIdmZMYXo2YjVsbVpyWXNZc1VzUE04M3FubTFBb1B5"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMihwFBVV95cUxNd3g3UWl0c1o0N2htem9hN2I3SmVkTDlBNVVTOWlmRzJXMmxCYnZmT0dCWDQ3Wmpma1ZLMnltb21COHJjemRIbTNubVBuel9GVjBOb05jMnRJNGxtWldnaXNGZ3Q4TG9CVWRMdFVYVy13R25zMDlSOE5xeC1ZSnhxUERVTFFmOU0"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "bastidores"
+holdout = false
+notes = "apresentador conta bastidores"
+
+[[article]]
+key = "gn:CBMiuAFBVV95cUxPdFA5X0tZeU5raHd4REluQTV3ZFRPQ1gxdDVHb09hTWlJcy1pX2szdjVNcXZNejU3UVE0ZHdFc0l2ZENEZUtRUzJuRk1JTnkxeUItVkdWd1hUb1FXc1VPbG5DN0Jtc2ltTDlrR2VkcGg0WUFQeUsyZFRVbDdYb2h4TGkyLTg5cVpJRzFpNkdIZlNLX2gzNF9senVjbkJQdzdaQ1A1RXBFQ1YzQ0lUN3lkTWh2V196eVNf"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMirwFBVV95cUxOeDI5bVhXMnMxanYtczE4cUVaWGU2dXhBczllYmZsekFxMmY2T1dOMTkyenh4Nk1mSVVuTVRkRnpFblBxZlpkZ3RCOU5DUmV5dnlvczdpZlZnbGZndGZucXNBZ09kQ1lTSm50OEdTUkhwczBoWGxza2xGUFBkU2laZWdGRmd6WlpDWm5jSW9Ea1k0Z2poN1FEVy1xY3V0SjRFalBBVGFMM3JiZnY1d2VR"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = true
+notes = "a BBC confirma a grade"
+
+[[article]]
+key = "gn:CBMiogFBVV95cUxOODFaUzVUUG1VLTZsdURuR3hzdkd4QUxUQnpEczlEYlpwTWRRNThJcnF0bWRRWnlFU1U4UFRWeDRKOC1Yd2ljc0NXcy1QLUx5eHNqTVRkYjFXdGZQUTduQWJoTDFvRTNfanNlOEN6UU9lQmZ1RTdKeDVtMHgwWjd4Y19jYUl0R3dURUo0SFhfbHNaelZZeE1uc3V2Y0dCX2c0NXc"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "adaptação brasileira anunciada"
+
+[[article]]
+key = "gn:CBMiigFBVV95cUxOQ2pOTHJIenlTMEJtdEJBcVg2a29qWHUwMXpzZWNiMDZEazVYZXdTRlg2WVBEWVo1aEJkb1ZkWDY0aGYxZmlYUjR6UGo5MEE0VnNaQ1JlMy1HY0t2cWV1dlRZR1QtZmRHVlRGR1d5a0NCZE1vd0xkWDVYRzgyQUxVdG82YnBpSHA0NUE"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMi0AFBVV95cUxNYUhhRWYxUEg4NjBPVzIyN3lHdlczTGhaS1VzWGF3akpOcWR4dFdCbzJGcFJtWk9HVk5UN0FQV09jWERIeGtBLXMxMklCRmR6Ul9qWDNzeVVObkVfZkstOXJlS3kxMDZFV1ZDQ04wbk1ONS1FUUU0TThDendWWVJBUUtHUDhNd29YRWMwMFlFbkViZTNQWGxkNkNtemJOZ0VfM09tcWFkY3k0YU1mVk11ZG80cnNnMGNvdkpYV0RqQllqaHlCSTh4S1lMSVp3cm1P"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMitAFBVV95cUxNVWt6YXRYY2hNcDVlem1oc29JczBlaHhYYjgzcWZzS0l3U05hX2R4cWtHbGRsRFJZTUd5UkUyNFUxOUU2SkhKRl9Qb0ZhaTZPVThGbmZJam1MLWwyRDA5U1M1VDBoVWthTFh3cXkyUWJ4SGU3ZFltdnF2aGprODFERFA3dkhCaUhSX01GNUdYWGZrdDdPQlBkTVBmcjY5ZkNRZHdMYlRESFBpSTFoZGxCZ3Z4a00"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "guia de 'quando estreia e como assistir'"
+
+[[article]]
+key = "gn:CBMiiAFBVV95cUxNNnJQNUgyXzZoaDlkNFVLSHZaTk5wSUJDV2ZuekM2UWRoa1dISTZrV0VNRm04VWp5ZUFCM09iajNnYjBZZWRybGdVejJoekpZTkZGLVkzdlp0WVFIbWU3OUM3dkoyWVNFajVrWGJtOG51d0NKdlJXRFpXNjUxZzRvTnppdVUteDFD"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMivAFBVV95cUxPbUZpaHN5ZkNkaE1qYVhvUVNpWEYtM0lhMm90TTVINDZabFd2NkIzbkgtMGJsMVFsdVNNNmN1T2tpNkhrTGFINmhHOTZub2lMbUk4NzYyQzZTRTlYUV9oWnowS1JTaGRYODJJenlaeXFNWGRrN1RaTW1KMGR1V3puR3ZqWXh1ZWRhR2MzVzVnYUhHb3FJSlN1ck1hNk0zWnVKN19md1I3OXpsVUpRLVpRTjhEME5WdFhWR3R3dw"
+topic = "traitors"
+sampled = "aleatorio"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "trailer novo"
+
+[[article]]
+key = "gn:CBMioAFBVV95cUxNVTJMYmRVblI4ckpiVTY2U1ZQaHpQazdFd0FlX1dQaERESWF5Yi0xSEpsbmdsTG1kUmpaSW9EandNOWpHQmhGLXBxVjVXTWhGOUlQdkprckFxVDluaWxxc0NMZmZKZ1VzT1k5RDJySFo4UUVPN1FJQVp1aE94R0xMNEFxQW80S0tFaUNzOFRhYUJzQTNBZFFJOG9jWDNLT0o2"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMinAFBVV95cUxOUUtjcFpjaTVmUmFLcUxjSUlCQ3R6RGhrUzA5NE1oOUd3MHZTLWVZS0FQdXBrX0sxWTJTTU1iUlhlMFlGbWpJWWFrTHNzQ25EMTc5cTViY01teGJZZ2tXWVJaTzAwRGhxbVpGX05ZTWR3VjZqcjFzek13VGFTUGJaM1BkcTRmc3hYQkhxWkxTTG52OFA2MGdTSzhzM2g"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMidEFVX3lxTFAyZGtsdl9QUHU2RzJLYm9YdkgtNjlNeGROSlV0UWNubFdqSS16WTl5aF9tUEd0Vm5NclNtNnZoc0lmdnpGMkJvRWZNOEdaUG9oSE5RSkhXZTlyZi1FWkxnRkZOVm5hT1FRTXl3bVBpSkpQdFV0"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiuAFBVV95cUxNOVVURXR2dTAtb1NNWEtVanRjTFJSUldlbG1xdXdvODQyVTZuOWVzVnBfUjhraHdkblVCRlBGS2ZubjhJN1RWZlVjTmM2ZlZuc0VIWWs2UzkwRDRzR3M0d1JtQjh0dktVaWM4TElOd1dYbzR1b1R6Y05nNFV4R3NSbEZ0OVA3bjU3U2ZUMmtQNGpDdHN4YlFkR0VzMEVBcTc3eGJQNkhLeWlzWlpzUEN5UUg5bGhoazFN"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = true
+
+[[article]]
+key = "gn:CBMiSkFVX3lxTE9BWXVTVmdzdkhvTE5Ja2hYY3owTWdlRW9WZG1MWWFuVi1nTHZ0UlZTTTBudGxxVzc4QUN5NDJQZTRxeFpVMDU2amxn"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMimwFBVV95cUxPQUhYb0Z4V2hzUGNHWHZnY3NuY1hpcGtiUmV1bHRQUmF1aXBvT1VwSlZLSXgwc3lrYzN5YmNlLU1jYTJvYlEzeFI5a2FqWGlHYlpybUU0dFUyNk5WSEpIQm9OdlIwZFNXNVdMcVd2R2d3b0MtT2lTRkNjeEkxamhESFFHWWE3NFFhM3BnbmItRHRXWU1GTWR6Wnl4OA"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "misc"
+holdout = false
+notes = "especulação/análise sobre vantagem de participantes, sem fato"
+
+[[article]]
+key = "gn:CBMifEFVX3lxTE1mOTdyRTdHMm5YNEZCZFZmcmlFWkthX0hfZTB6aDhQdGZ5RXl1T1FoaG5LM3lpYThpWDA3cFV1ZHJPYjlTQ3A0VWVKUUlsV2dDenNJWWNkdGVDbkVEOVBKb1psR08xMGY3dmdzQU5PQW9ydjEyWXpYUzViS04"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+notes = "apresentador comenta rumor sobre o elenco"
+
+[[article]]
+key = "gn:CBMiX0FVX3lxTE9sejFNbmNhYVV2Y0t1ekdBNTFZZEdOUU9jXzJoRjd0bVB1aWFSSlFKUU5Zb3VPdEhFUF9Nelh2YTBCa3FwUFk4WUlkd1BQOTd6N1F6TW9ZRUt0dkZzbjdB"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMimAFBVV95cUxNMUhkcWpKQ001MGUyV3dydlBqREVLeUlXcmRkb3pBMEs1VHcxUnZOVGZyNE45Z2NHdkZfZV9BMG1MbHVFdERsT0JiU1kxYmdOMTlOQTZxWHlwcW1UaXpTVUlfMTlQWkZ1TEl5dnBYWUVSQUwyZjFXYUJnUG5aNmgxb0MxcVhEX0IwRTNsbFYwaFJYeXc5bl9iMw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+notes = "ex-participante em outro programa"
+
+[[article]]
+key = "gn:CBMitgFBVV95cUxOX3o1QlJvOHpuUFJIN0FLalE0ZlFXRlhleHFWZkxEdU1tYmdWQnBCV3pOa3hjdUUwN2lUNGxmdkhxQl9BYTdmSDlLaVBoLWxiVXVRS1RudHhYS05YOWhJTlNBT3V5U1dNdG50MGQwUXB6THYtUS10TFJiUTJuYTgxaklUbVQ3SUhBVFIwT0k1MkI0OWFmdmxOeFc1R2pKdHY1UWhjUDFPR0hhNWxXR3lTcFgtYUExdw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMifkFVX3lxTFB2TlkxZnZHbFl3dEUxczQzdTQ5Q01LU0ZqTHdCYWNNYkU5bU1ieXF5ZllZREtra19FVUN4UGFJYTZoejJSRktvQy16Y0dRS3Y3VGJCVTZRM2hjWVlIWHdEUXNBaFM4MkRETm5VR0ZLNjBxMnNvaVhua0hOVVN2Z9IBgwFBVV95cUxQVTYwRHo1TjZIUzdmVVJwekw2blVtbDdFX0ZKVzNPUm81VjZNQ2FfX2hCbk02eVB6VldjUEtYMHRCWC14dHppTlk5c0VvZ2hqUDJFcFFtdjR5YmdZRTJGUnZYOHB3Tzc3SW9kUGFybHhVUmR1WVVUTy03WkxfS2xncWJzbw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "trailer"
+
+[[article]]
+key = "gn:CBMimwFBVV95cUxOZFBIZi0xTmpwTm9YSTRyY3NBN05oeklNUWFXX0VwNjA3Z0NhOGR3bEFMOXJGTG1oOWdmc1ZrZ0RKR2Zsc2hWR19NbURpeFVkT1lnVG1wb1BVX2QwcjRiaDg2QUxYSG5YR1ZvUVRyOC1VMTBrVDNyZi1DMHFmMFNuX3k4NS1UQkRUOERmRHl0TXlrelJwSFNYeE82aw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+
+[[article]]
+key = "gn:CBMimgFBVV95cUxPeHFXYXZZd3VPeTF0SUtUcDhIYThmNnlaZTVLcTV3VmJ2bTRrdk9GS3l5QW55dGRaTFQyLVJqbzhYLTA1bGJHaEV6aGQtZlRLNy1HTWhKaGowTlhLRndMaXhVOW1UVWVaR3dBenhMcGFRaG84UFEwZHMxVmVOSjI4NDQ3UjVOaWdTWnpoY21vbmRUYk16ZmdSR0VB"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = true
+notes = "fofoca de ex-participantes"
+
+[[article]]
+key = "gn:CBMipgFBVV95cUxNb0F2YVUwRnZpZ0Zuc0VLT0JwRzNtVmZMSThuLWhZRTk4TnBMMGFSUDFuMVp2YnBaUUJnUm15STV2UUFZUXIyZlVWVFZ3WTdrUVpQZ2NpY05rcWRwQ0hzVkN5VWJHendmbTN4cUJzb0JzOHhjcTVRNWhXWGFOTTRlM2p2MjQtSkxWMFBtanh4TG5SMXR5eDVZeFlrajc3bzFxdE9vOThR"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMioAFBVV95cUxQMkJqM3p5VXJRajNva1I0bzJGY2ItWDl3QVFDajZoVTRzOTI4TVBJLW1OVG54aElJUFlDejFLSURFVXlhNVJrSTV2QmRRQWNQamRFUUNKdThEVDVUQVZocEdxVFNRWi15aWVqSGJqa2FqMU5OV0JIaTRoVTljRThaWDg3UUxHUXRJSXNPUEFSTk1oaExoUkFUeHc3bjdiblQ5"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "oficial"
+holdout = true
+notes = "spin-offs anunciados"
+
+[[article]]
+key = "gn:CBMizgFBVV95cUxPLXF2ZzYxd1k1MEgxLVhvUzlPeWI1dF9jMGVNejVkMXM5QWFHdmdUR1VrMlc0TEttc0l6WFEzU0NaVHBXSnppWGFCWUVha1Y1VkE0cmR1M1gwQjA2NFlTaDFIalE2MXJPLThEUXlETzVuV2FyeHZOT0pmbFBuUHcxWGRsWTVpdGpUc29QVjg0SGtwYlJVOHpDNUpTM2xCMllzUDZIWEVGd2l4VEtkbl9Cd2xRbm56cFNpMXVESGNKR3hxN1pYbzVhVjg2RnhTdw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+notes = "retrospectiva sem o programa na manchete"
+
+[[article]]
+key = "gn:CBMie0FVX3lxTFB1YkpVS3h6YVRJTkhVWTE0a3k4REFDa0lLTVp4Q0tOaWFJaW1MZkpmaHp0NE1WX0JfUVY4V2E2Ul8tMWhubHRmVmEzU0dnbzUwUHdMTFdiTnJSSGs1T3NUbi1jMGZsbFJSb1RvZzhFalFoV01tMG9kZzVsdw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = true
+category = "oficial"
+holdout = false
+notes = "emissora descarta o nome: decisão oficial que encerra o rumor"
+
+[[article]]
+key = "gn:CBMingFBVV95cUxQTnZxVGpiR2xRTF80OURwam1fSHB6eHdqS05YV0VWZ1hwazZMa29sS18ydTRMT1VoVjF6ZUlZc2ZPWmF5cC1XcWh6RGstNDR4Z2l2TWFIWXlBSGJ3ME5WbktQTXpCc2s4TXZ1TWU4SjBiWUM1WTRMVUxMYWl2ZDNXcVJPSjJKYUFuX3VYVlE5YnhucG85SzQzX3owVU9FZw"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+notes = "fofoca de ex-participantes"
+
+[[article]]
+key = "gn:CBMidkFVX3lxTE9kSGxvdWJ1aUtpTzc1Zk9GSWdiblgyYXlGLVFuSGhJOVIxYW10bVh6Z2gzTEl6bzdYZGRnLS1uMzJuYWRrd05BMXN2R1ExZ2dhVkJtcnlyeXlfSmc5SHNlTzFNQmNvaHVrUEF1cjRmOTJGejVMUUE"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMigwFBVV95cUxOWWdTWDMtRkRfd2RyRkxCbi11N01uV19lcTdYU1BWbXN2NG5KOFhhWldTaGlaZmJmc0xGSmZ0aElOMTZKRWMwV1VHVXNSYmxNUllWR1JXNUVCX1FmY3pqaVVhMXhtaHBRVjJRcXpUVWdwcnZwVGNXMjlZVnpTajRwejFOQQ"
+topic = "traitors"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMibkFVX3lxTE15OWNEc3Z6SkdjUldTQXloeXBlTEpDcHRrVnpWaHpxbl9nVEpYSXNoR3hPVC1wWW00NldBcHpJTnIxODVNYl9IY0ZPWFQ2TTJ6N25EMDRySmh4RkVhUnNQNC1KY0J6TWZFRzRaTlFB"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = true
+notes = "calendário e vencedores do circuito"
+
+[[article]]
+key = "gn:CBMiYkFVX3lxTE81bDYyVnB6NzlacHFRb1pIcllGSjJlWmNYOFE2Q291eHZMZjBWYV9lUTJJZ2lRTnU3clRhcnQxeXpDR2lmMDlPbFNCLVRkR3kzbTJZa2dQN2IzMHM4LU5kaFhB"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMigwFBVV95cUxPT0JKMTljUHFGNEtYUF9pYkpYd2M3Ty00dmt0ZUUxY0J4M3h5SU1uYVE3eUVHMFdaeVlnTFpjZGNWTnpHa09KRmFGN3RaLURaMFBoTURseWk4T0MyWHZMMDZraFJRQW5CNFAxd0tBM0YwRDNYaFB1RXYxNnpENURIaDAzTQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = false
+notes = "patch"
+
+[[article]]
+key = "gn:CBMiekFVX3lxTE4wekY2SW9zeFZrMFlQTEF3blF2dHlYendnMUpoYXMtcUNRckp4eFJYUEVaOVNHNEhhaTNnZWdrNzdwLTVSUjlYdVE3WldrYlgybUo4d1RKLWIzcTVYZ0dVaXhRaDREWnVKaVZlcUw5ZXczTnVnV1ZjQktB"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMi5gFBVV95cUxQTHJ1eVNSOHVTUDdMakVuX1pHR21OZHhGRl91RUVLcXpvSXhCdGhjcFdqeXdZam1Vb1J5NWZpaWxLdDBLcmNKS0UxNVZhNTk0RFhsYTJDRXJrLVBiUzBzMXo0WnpnUDduelFlZElvUGFLRjRhRG5ScXFmOU9UMDZaclNhRTJFTTR0QmJhT0d4RlB0SE9PS3UwbXl2NGJGbHQya1BZeF9kbndWSldNSjFmTVdfVWhkZ2VkSl9id3E0bEh5VkVSYkxtdEJEZDFYRVY5RXJ2bUxYMGViT2VoV2FPdldMOFJDZw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMiP0FVX3lxTE14ajliUndualB1TmhMcDZpVWcwdk5Bd2FLaUdqRVlpOHFtcXI4WXZpcEpUYXJHOUNIU29sWXQ1aw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMi0gFBVV95cUxNX0h6Z0I2ajlXYl9SNUk5dFJZZkJseGlRdTFWT1ctYUJYSG9xRkNwVkVVWktMOXQwNG4zSV8wZ3VIYkVBd2ZPMnp1RGtodkZVZ1c0WVFQQzJfNnhuMFdrS3YtWFBYQnZJZ2d1S054dnd3MjhQcnFObkRFbjlIMXdpajQ4aHJlSUUxeDhOUndsTnJjUlBnRGpkOE5FM2RkQXZfZjNvSE4wYzhrU3FjX0dwbVpDRWVBVE03WUlFbDlNZHJ2VFN4dkNaVlJycmJicmRNZHc"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "rumor"
+holdout = true
+notes = "vaga de emprego indica plano, sem anúncio"
+
+[[article]]
+key = "gn:CBMipgFBVV95cUxNS3hpRTVUd2pNTWVLRGFuU3lhX3Y5UThNOHU2cmVJTEc4aHIweGFtRHZpZXpLRktTTDZ3ZW9YejJBNVBjeFY2ME93RUtlc0dId0R3bWc3Wlo4alhlS29aWFo5Qno4eG5EVDFGSWlrcXJmajRTczRWeV9jOEoxRmkxeEMxU2MzOW9zNmVNUzRaN1pqNGZ2OFNvQlF5V3pZT1AxeHNObU5B"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiekFVX3lxTFBkd01oOVduNVZzZ3RPd1lHV0VxZ1BUbGhIUW1xSHBrMFdSejFaRHo0NGVBXzlFRzUxSkpkVjdIN3drdV9kaUxTbFczbHRrNkZhZEZQbWlRbHJXZjA3MWN4aGtfOFlUVkRXb1RUQ09VYzJRMi0yaDNvTFJR"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMibEFVX3lxTE4tdkhMMzBHTXlVWG5QUjIybGp1cXVFaEIwOUJEX1Z6RUpUZFYxUTlsUEFmUlhuTW5OYTVFb1BPRkVuRGV4SDcxUzdDWDJPdVc5blNmRU5VZmdpVTZTTjZHVlVTa2RkRFNhWUgwMg"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMigAFBVV95cUxPcDRCZmprQWJGM0J6MnpLb0ZqZUV6TmxRX1NKNVBaQnZHVzM1b1BoaDY0Q3RKSGFuS0YxR0t1UUJPbFRxQkhHeFpTb3YxZjlUck5vdmVmdERULVJKRGp6SGJTam9feTdtTkNRcm1sTl80bkJFZDV4VXl4cll5WXRoQQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMif0FVX3lxTFBrSjRRcVBRcWlBX1A0aXVOY1VTdVljbExtOWdTUDZKNl9yVEdYTmJVcXNrcElqTUV2TWdMRXNkSDVUaGtpSkxXNkhYREZENnRQYjBFaXZzSkFXLXVxY21TZ1FxaXU2WUNhOUc2cUp6c0dob191MGVqNkl5QmJycGc"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiWkFVX3lxTE1XeTBVTm9NWmFESUVLNlA2NXBZOEFxeEloWC1sV052UzdoSkhaVkRvcklneC0wYlZBSmtyTEpCUWFlZEFjam1uamdNNi1CQkdlNzVoVWFqaUd0QQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMilwFBVV95cUxPQWZ4eWNSS2JxdlJvR2tqLUc3bGpNTzh6VVo4d3RTeklvWm5zbzRMRUVIWWFhalVhS1pCdFhVS1M1OWk3QmFKZTh3QTZtVDdTUWd1Z2NsX1JXVXlOZW9hUmJkendNLXg5cFNIMVFJT3JkOGpKT3NNWmYwMXdQbUJ5MHZMdmx5ek5qdDJkTFF6dzRJUHBNMjk0"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiggFBVV95cUxPWm0wVXdkdDRNUlBXR0RRZEFKcEZOLTRiaFB5YlZ3ckk5MXNOQk1wdmxTMUV1dlByeUVfOFFUS2ZnNjJWbVU4UHJjZUgwa05ISWg1QUx4SWlPaEYzLWp6aDJSWi1Wa3l5ZUJyekFlTFZ2U2ZWSlY1eWFtWFU2R1FaS0l3"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiwAFBVV95cUxOUGtMdHVEU3VjbThYN24ya0d2V3pGbmd0bXBSNWlwS0Z0ZnREQk4tQ09WelBnMnQzT1J1WTg3VUFWSUFnS1JpN1pMNlJGWHNfQUtsMDJjbWxfWWQwdUM4SE90ZnZZZVg0Q2NBeXJSQ0xXX0hsMEFJeHNJeWRqR1AwT00tRzRVellQdzlRZWR5N2lqTVFwbWNreFd4b09IcGE0VU5pelVHbnFnc2JMTm1qcXYzU3lVQzRnN0pPZG01RXrSAcYBQVVfeXFMTzlGT1Fnak5JZHpKWmc4RE1pMXpqd0poRGs1RmVIcVR4WV9DTm5jY2J2dTRvY2drNS04LUhvQTVyc1ZyZGlRd01mWWVheHFHelB1QVBFX3FlTE4wVFJsS0RndXZVeGl3c1JUaGM1QTZTeHRocjFvaXdEdTJIRThkYzhtWTZaSDhIdjhqMzhQb0FOemJmT0MxdVZ4bXhza1dzaVFqTVhMRE5IZEZXbjJmelduWmwxeXpnTFhRR25YR0ZPbFdQaTl3"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMisAFBVV95cUxOMFZnOUZNRkQ5X1U3N2FTTEFHU1EwNFlsMzE3RHUwRXJ6cWxtdzVEc3RZT2FCRzVVd1kxMzZfOEYzYU1oQUhTMzY4UlRXdlQ4N2ZJWWtJazBybkI1aFEyWF9CZ0tRenJVbmJBZTdGVERUSTM4WVQyNC1mWDctekFoYVFhcjBYQU01djlpZEU4ek5CaUhwM1BZYl85cVhyNjNpRDdfdXFhOW5GTGZqMTJrZg"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMieEFVX3lxTFBST08wTFZKQVpBN0VLTmZGT25PSnpOa1lFMEpPUWZ0R09TMXRFMDlaM0NteVhmbGstTmdjR3N1V056S1BsVFNuM2xXRklDSl9uUGl2SzUyZkZ3MFM5eF9FY25QN1M5TjlLYVZYM1V3QlY0dTZBR2NXcw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = false
+notes = "notas de patch"
+
+[[article]]
+key = "gn:CBMirwFBVV95cUxOSmJER2ExdTJEUkR5cXNEaVpiRGZ5VFg1OXJya3dncTVDMXJmZ2hlREY1WndxZXZxc2dxVVZiTS0xMzN5Zmttb1lVLWY4MWdQcVJWN2J3ZWRqaldIbnpncm1NZ0hPalNQMDFJM1RjNUlodGhOdlRCaktkSE1idExIbWFEUlJTemlEeE1kaUtVLXdQWjg2R2FUQzFfa0UyREpObHQwaUl5NnhHcWRZRzk4"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "lista de recompensas do passe"
+
+[[article]]
+key = "gn:CBMib0FVX3lxTE1Cd1BLRVExa2ZBXzhjV09JUXE0eEJlN0k2aERJQWhtNVdONDFoVHl4LWpWSEZQZUJtTFFVMWt4eTBQQUx4Nm1GS0IzdzU5Q0Y3U1hncWNSME44d0tneE9wXzRlQWctWHQzT2oxMnNYaw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMioAFBVV95cUxQbmZySW10REk0MTVLMWFoVEdITVlGYVFwaUduQXBnNnZtWThKRWFLRlQ0X3lia3lPZUF1dS1meXdrUEFLNWlBdnlXdEpmN0lmaWQyRVdBWWdrU2psQTRjVjVuX0JqRXUwREVLNjIxcHlHdHBHajBDLTRxcDBXN2I0LU9IaUMtdW9PM2l6aFlHcnNranFXcjRxdjdQbGZzeDJ1"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMingFBVV95cUxNZFQxY3FNbE5HRktUcjVjZFgxSGtCVThvMTdCUDZGc0tNbmFTLWVmQjAtbTY4eF9vemhXVHZaUzJfRENCLURtOWVMaGYxeWw3dXhtbXp4aHVVaENZTUYxT1EwV2NiYjR2elZibW5jV29ZWHBhVWZxcGdGMDE3VjhDVFdRQkktOHpJbDZpSmFaQmVuZ0ZySm1ONDIzak9DUdIBowFBVV95cUxNdjBjSTR6TGdkTm5raXVPV0YzTGlkNUppRWJLdm5GZWtaaGRnbDFVcHh6ZHR5eWU2Tm9mU2NrOW9ZazI1YWJSeUJyOUdrUjR5WjF1YkdLWXBKNVYxZDN5ekVWaGFlMGZ2bE9kSnpHUTVhNWdXV1BKTGJqN1VXYm50Y3laOG9hd3RCbmt5bHlmeTlCanBla1l6WnNTZ25Wd21peW9F"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "anti-cheat da EA sem Apex na manchete"
+
+[[article]]
+key = "gn:CBMiVkFVX3lxTE9rWmFkMEw3ZVdfNmpTRDF5blkxZ3l3RXFZSkF1WWk3S1VGWWpHZG1wYXlCR1ltUWZkbTdDRHFRaHJydGYxZEFHTjlQcGt2QmtHY1RkOWp3"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMingFBVV95cUxNX05jZEE3MnhJdk1IZEhKX3k2NWRER0NFU1hiYWJramp5cHlqdVVSN2N4cG5PQzZYdHlNRG1nNmVpZE0xUzhUREFtZlZneU1SckFPd3pnWVlfdzAtb25XenFKQndEaS1uMF84elBDVGVQX2J0ZlRRMlFWUmJVWGk5NkVjMGhwTjloSWVDcEM5MmtuT2pIbUxqRjJ3N0RpZw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "tier list"
+
+[[article]]
+key = "gn:CBMiowFBVV95cUxOZnh0Vk1WTzlIUldyM1YyOERUOFhMczZQWjBWcFVKMFRWX3RPY0hOcDhtYU9JNldnSkFlZkVlLVBoSnMtRjRSY1FOajluMkRySlVQdVpZV0JEU2syVVNlaTZSVTZXQTVvUmN2NVA1a2dlYXRKTU9xek4wdVVwSXdGTjVBaDFYWDM3aEdmcjB3S0V6dW10b0tvVWM1WEFlT3REV2xz"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "misc"
+holdout = false
+notes = "guia de hitbox"
+
+[[article]]
+key = "gn:CBMiqAFBVV95cUxNakxmMkQzQ0Z2eEhpVldvTU02aXVVTEpYS0lkUDJSOEVpaFdGYkFQVTc5bk1FZHdicWJncV9jMXo4elpzR3k2LVZxV3ZPTU1QbWZzVW9RQXo3U0kzd3BnRWJxd2loU1p5ZGlIZkJodnd4eHhBNXNUMVRIWnFmeFhodFhPa3JucUFERTdUNkhEZ3ltcjVkV002U2hzMjF1SzQyeHBnV1gyUTI"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = false
+notes = "evento no jogo"
+
+[[article]]
+key = "gn:CBMigwFBVV95cUxQQkhNNV96ZDh4bE55S1U4SFZxdXJSMUw2VlRqYXozbEdHR3BCb1VYWnFDUXBvbkFVSGtKQ21oRF9kVGt3UzRGcGZfQnhrdGJRVUgwdmhrUndIeFJRc0ZlQXRJSlZ5dEdieDFNYWpYNGRVcTloMTVHckdkUGdGSTNOMkRRcw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMifkFVX3lxTE1oTDJYcXd0cGZyNE5BdDdBcFlJQ1dZa0ItcmdJVzNfRlRzdWkyMFNwc3hNLWVLb0U5bEFZLUNPYUZLU2htNG5TUFZSdi14emdWSVJVV2ZNY01pRE5qeVppUEVfQ29fS0YzdHFZTDhFamlFV0xCUm1SUnhYZWtLUQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMilwFBVV95cUxQY09EZW51VWs5OFpkZnF6dE1VZFpHdU5VS2ZxSXNNLV9vQ29QblhnVFk3RU83Q1RxekVLTFp0dDBGWVNzdC1OTFRUTTVLUFRyUWZlRFhtLXoyRlpvbFlfSmFiOWw2bVRVcGFfU2dkZFZJQ2NYY0pBNHJORUxTa2NmY0oyNldadkt5SGQ1eHd0UmEyUTd6dVow0gGSAUFVX3lxTE9VYTlWZFVoTkN3VHAtOXEydHlyZG44amRaSDZrdUJITkdBMXBQSWpnVEp6am9McWo3eVhnSkhCOW1BSG9RSVNHdktEYzZRM081a2x0MkNObkdrRS1IeTA2eTAwcFBZZFVxLTVHTWZwWEZfU1lZTHdRQUEzZVQxNXkxWTRUeGNvUXo2dVY2RDd5UDRR"
+topic = "apex"
+sampled = "aleatorio"
+relevant = true
+category = "andamento"
+holdout = true
+notes = "evento no jogo"
+
+[[article]]
+key = "gn:CBMigwFBVV95cUxOV2JMQTQxaFJkREJwcEZEWXBObEVockFGdmFNU0VwVUhwN3NlRnpJX2VUZ2pnUTRIcVBoSFdfbU9tX2JOTmVDYWx0UWhLX2FPRmkzem5fa293UndRZ2hkX1pSS1NGWnJ3dlhHTzJiTmprLVQ2Y1k5Q05JUDJPUWV3MHJhZw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiqAFBVV95cUxOQjhwdGQ3WDdoV1p5QjVRRUFCY1E4SllxYnNiY0V1WFlfbTNCemRkTm5Lck8zUlZ6ZU9VUG9IS3V4cGpWY1FyY1pWcXhtMGo3VkFxN3N0SVNsMlY2cHZNMmRHN1EwWXQ5dWJGcjR2Y0treHdSeGRGanFhNzF4NmxkbDF2bnlXVm1RTVRISUZYRGtYY3pyYzlVWHF2eDdaVWcyRTd3aW5Eb0I"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiakFVX3lxTFBNSi1ZSlUyMEd6bmZXOVp4d1lraV8zWHJabGZMY1JMQWFSVEtPNEFOdGtyOWFmRWdtVm80cHVyQnJoal9OYzZXTG9fZEUzVjlVWUUzRHROdzhXNnBSRk51VGVrd0RXOWo1SlE"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "lista de FPS sem Apex na manchete"
+
+[[article]]
+key = "gn:CBMif0FVX3lxTE9TMURjWmxVSDFlcWM2aWJaaEU1cDhBZVMxa3M3V2RmZUh3Z2JoMUo0ZFRZUWZEVTQxUlpXcndWWWt3ZHJ3ZXd1ZkdTUkk2Q3hqajdUTlBOcVc5ZEZJYmE4RHpZNjEyVUljOVl5b19Ka1NLZjIwd1k2VWJKU3lZeFk"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMihgFBVV95cUxNWlUtWTFQcUNSNjdPVzRyell5MXZHTGVnaUJtc2tpZlBGNUdUTGFDUHYzT1I3Q1lqTWUxdFR2aGRpb2Nob1Zmb1lzWUhKbC0xVG5CSFpMRHk1V0EwdmhGakdscTdSQi1zRS1fbnptOVQ0OGU5Z1AwVlo4YWVQa3RmMGhsblhIQQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMitgFBVV95cUxPMWVLTXVfaTNjeGFYdUl1N3J6V2IzVmRMMmFXX2ZtT19tSHFtVS1oNl84LWlEYW1ScHAtSTN0YndYUTlhY3FZdTdvS0R0NzlkRy1wa1ZvRlBQSkFzR21OWC1JaVNSN3p2TFNmdTlTaVlvcjFsNWFkVHl0MTRjeWdSbFdIc0dGcFpWMXpCd2FBNlJpb1ZubGc5T2FwSmFKaS1nWVNaUlBuTlBaUU5NZTZiRkl2eWQxUQ"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+notes = "é de League of Legends"
+
+[[article]]
+key = "gn:CBMiZEFVX3lxTE5vbW05SG5zUEV0NG9GZzFXcDBvRTg2ZC1UTVJvQzFqckQwQXdwNThMX0NQU1VjbGJKX3NTUE9rOTV3WXF4UjBBRG5BX1FUZEZQOGxEMkVDaHRzeWNQTVg0T2tKVjk"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMihgFBVV95cUxNRXMxOURTczAxa0o3Z3VScE1scC12N2Qza3VtSW1XWklETlM3cXVMMW1qSWxiWV9xWEJUX1prcm8xczByU01XVGhHbTN3UlFqeE1rWGg1ZEs3Q0lDQzJ4Y2xCVFVLWkNJQW05U3RfV2RVMEZZMFdkZ2RveW43WWR0MnIwY0pxdw"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMi_AFBVV95cUxOTVdoRXNWQ3NZN01FWV9EMTFDN0h1ckE5Um1nZW0tendVRzhjekNOd2p0TlE2Z1JpcUtyMVhYdzRmWXM2Q3RST2NvbkFDd0h4Qm9saEZaVkl6QXRvdlE1b0s3cE1MREtoR1FFRUdhak1INF9RTnI0d09IbHZJUjNmeXNtYl9ETG5mNnNUQWluYjlFVkpzNkt2VnVRVTYxODNzTlJHQjZ2RTJqekxHU2EwTUFaVzJ1UWdYQm1CcXFnUk42blEydHdCLXBMbGQ3REFXODExVU52OHA5eUt4cjZMV2g1YWpsTnJfX1NzeUtETUlicjVsanBoYzN4OWs"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMihgJBVV95cUxQLUtGYWNwYzJQOWZYXzJySmZCTlJKaW9lb3UtRnNzZHpVeVVvdkE0eUJFR01YVjhONHAzM1l0SGVNa2JhdURjUUR3eExlWktsUUxHWnFDOGQwSlE1UTZUU2lIUWtLNlpiRlBTQ01ibjlnanNEbE9EMzFxVjFIUDM5Vk10TjRNbEpiWjNGdllPc3FQSzA3ZjllN3pKTllfaWZvbjd5TVN4ZUhyMU1rbER6ZjIwdS1MSi1mV2Q2NEEtUDBKOXl2OEFWUzYzanFIMFFOaDlHZTFWNzFVdkpNV0FHUkZac3hvd2xCY2FZYUNZTUZseWNHTkZxZm5rU3VCeU5VOW9aLU1n"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiiwFBVV95cUxPcXkwaG56YWtOZTRSaUxTSFEwRDBOZmliVDQtQ183Q25FSTJ2TUZmSjZmTmJPb24tWkRaMFNYQ05vTTlzNFl4LUZXeWEwVmpCNFdMb0UxUVNkU2U1eUtpaWk5OThlSko3OFlRT0pFQnkwMldXWllqbHRkSklPcWw2QzROcmgzWjIzY0JR"
+topic = "apex"
+sampled = "aleatorio"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMie0FVX3lxTFBBeWJxRXB2alNPRmFKX0RWWklvaXd1a2ZKU0dBVFYtVmY1eG9ySkVjZmRuaDVxX2hpcmdMck5YMXpwejRxQ0lzOWg3WWxYZ3pjWmRhMFlIc2lzN0FnbFZ3b0xiMDJYTzBLNlg1WjRNeEdvLXdtOFc4bEJUcw"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "polemica"
+holdout = false
+notes = "reclamação de trapaça"
+
+[[article]]
+key = "gn:CBMiqAFBVV95cUxQdWhkYm1teGg2QU05aDNEck5pSXpjbW1ld0pnazZ4WVczWk16X0QtYnVrRzBHcC0yZXJ2czdXYWFJQ19NZ200MGFhUmd6N0ZIQk1FMzNtbkxMRTJEUzd2VlJmeVJZVzdlOXlVaWVnMDRkdzQ5OGNYSXVXS2dpS0FFajh0blJlY2Y4UzNzZXlaWUZZN2Z1ODBQamphTkh3NmQydDFhWTZNRlU"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "misc"
+holdout = false
+notes = "retrospectiva"
+
+[[article]]
+key = "gn:CBMimgFBVV95cUxNMk9wQnpiTGhXZmViYWVkRGRhN29VYVRmZ0t3dGMtYkVveDUwZ3RXY1M1T3lZdW96bWxaN1ZCYk8tdWxqWGlJXzVQVEwzVkRFeVBtZ201dnFXd1l3TTFkTjU4dlhBR1gzUHpwYXc2RngxZVpucHNNQzlTYUFPVDlBU2oyYnJFOEVUbkpWQmRUYTZDLTkySHhiRGJn"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMickFVX3lxTFAtVHAyRERfRndDbjFzQjNjMW5uOVJEUjFkZWZNTm5qbmVidlBOWEhBZXNqakhIUmFsNWVNeFJZTnktb0c3QW5BbDgtRmVyVDA0NkxwZFRGUjJLRm1UaGRwNHBkT19UekNaUm14azladkstZw"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMihAFBVV95cUxOelotQngxa1VIRVcyUGIxdnhBUUNTYlFRbVZFSm1sNGZoYnFCMVlJa2hjczNfdS1MZWFqVUVKTE5NbzR2Yl9OeU0wOFdxRVBvTGpEdzA0NF92TF95cDRfR0M2NnVYQ3ZJbGtlaERqdU5vV3ZaRk1uOXY3enlFeVAxYjVORjA"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMingFBVV95cUxNV3ROX0FOYjlVR3BQaDlKcWg3UXRYa2lxOWtnNzZhX1RXWllJMXYzdmoySTRoOGNsWDA2SW5EcjROaDJ1eUEtbjE5ZmtqOHQ1TW9YUUw1WGpUTHVDY2twNVhzSU1CZS1YY29UOTkzc01icmNaSm1EMVY5VHJ4eUtiTy1MUEpiZ0JmOXJEZ0FQa3FhajJsa044cE5LMm9tQQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "misc"
+holdout = true
+notes = "compilado permanente de vazamentos"
+
+[[article]]
+key = "gn:CBMirgFBVV95cUxQREUxbldpeUlDS1VjX1o5M1llVUxsOTZxczBpZXhUeGFFOEVoRHU2MUNBSHJITjZsNEJDZUNfUTJFUllhSUZRSzBXMVN2NV9nSm5iX0RRU29oMlpDdzhBaU1IamxONHRLWkhDNm54MkplWmZ4M19SM0FhUnBiVnhoNmt5MGExUEdHb0xGM2YzS0NLcExjbXNKaXhRWjdsNmdHYTlXaXI2MHlET0xyemc"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+notes = "vazamento de um evento específico"
+
+[[article]]
+key = "gn:CBMipgFBVV95cUxQWnl0TmdvVzU0X19XS2staFkyaXd2QnpZbXhIcWQtanFRbl9EU1NVdWRScFNhcERmYkNBMFJfNUpHeW01VFB4X284Ui0xenN4Ukk1Z1ZWNFhHLThhLW1qWWVRNXpaWEZQNDBabWhYdTdmaWtNQjF4LVc1WDl6SVNTYVN6T19LaDBOWk1KcHpITTlpX0p0VTR6aVVRZzhnVm84SG1RTVFn"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+
+[[article]]
+key = "gn:CBMifkFVX3lxTE5IQ2U3T1FXTWhCLUw0a2NBOHc0Y0NURDkxSHlZODFTbV9nQ0Eta0NzWWlvOXZHMFNFUWdmUmw3TlNid29zeC1QOS1jd01DeGo2MDN3a1h5TnpieHo5LVhkX0EwOUZSd0xDVVhlZ2QybWVVcWpiZVRjN0Y4X1lDUQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMinwFBVV95cUxPREZvbDEzeUpIbHZsQWJRb0lCa2FMWEo4dmxPbFV6ZWJpUGI0MWo0NExWVW84UDdJUzd2XzFlNzRoTnVlMDhFZUNLM284RUVhMTdWSnpKelZfTUcxQ1hlbHc5VEVHTmdNS1BKUzJPdERtM1Fzd3pCYUJqZExjS1A4bEdsS1lnVnVkeWJGQkZnMW9NRVBRaURWS3AtZGpqdkU"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+
+[[article]]
+key = "gn:CBMitgFBVV95cUxOc2pGdWRmcGJMNkJ2NW9RWjFFdm5EYTFEeFIxbHB3OFBMWkdOckRCbUliMWxDdTlsZnlsUTJRTlNKUy16a0pYbjFQbXFITmFlVGo5TDV6cmt0R3lnTFBPWW5KTDFHUG5qVmVFbHl3d255WFJEMGlUdV96T1dXdWRNaVpsMVlLcHFOTDlFYVhWU3ZIYll0MUl5SHZrSTdQWFhteU1QSDJvVGRyeVhHU25zT2RySXBIUQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMivwFBVV95cUxQd21nWk5IdWg1N0ZpRXN0czB5dm40bjdVMnVvWEtqa00xM1NoX2xCb3hqZmxkejA1Rk1TMTdrMnM4dGFBekdtdVd5MGRubUFtbWlBejZoMUFTX1ZRNVl4Q3Rud0J5bmtTeEFwOUE1RjlQOTVsWHA2R2JZUGFnV2s2Nmh0dzlWUFQwS2NVQmV6aXRDVmpJUnM5X2Z1blpmcjM1eTBOb3NlRThtNlVHN3FQczVqdmMtQjgtUzZLWDN3bw"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "polemica"
+holdout = false
+
+[[article]]
+key = "gn:CBMiuwFBVV95cUxPQTg4bmVUVXZtRVA5dlNWVnJEUVpPQ25hSjVPYWltckVRd1FSUGJhd3NMekZNRWlkU2VKS3FwdW5qcnFNZXpwaHptSUdTR29UN3c3WVJ3Rnl3M1JHd3BNcU04R0hGd2xqX0E1UTl5Q3h2S1FtekRDMGJKd1NEWXhBMUoybkc1Uzd5bE9uczBma3QxbEI5TVFsT05USFJLeUk3dXozUEJtdUtBVnA3VkotQzRGV0RPeG54TUNB"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "polemica"
+holdout = false
+
+[[article]]
+key = "gn:CBMimAFBVV95cUxObmRsRU13WS1GYnN2QVRVMzVMY0xTOEszcjlmRFlEUkgzcFh4WmdIRU9BckE2T1RLdm5VamdNRWtKS1o5XzNYbG9vWEgyOWk3Ml9RaHJRLTNCRTA3Q1hFSlVJdXBnU1R5NGpSejV6eVEyOXlPTjUyQkduM0YtVmMtSENxVFdyeDEyLXlmOGRnODhUWUFWelhrYQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMisAFBVV95cUxPVHVnUjVtVFFtU3dGdGZSX2pfSU9tWFdBLUE2SnVULV94MWlFVG9VSldtN2tqeXV1YnRScTdRU09LTElTcWNxU1EtNFV2S3NXcktpM0dmQUN2ZFlMQVRBb251TlNmdi1EUEcyeGdJcVNMVUZPOGFuQ1h2X2IzT0VwZDhwN0Z4d3hKS0pKWFduYnlvTWJKZHB1clVtVjdQTEFPNDlmTTRvb1otNGxiemVCVA"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+
+[[article]]
+key = "gn:CBMinwFBVV95cUxNTnpnSTJyVjgwTFY0S0Z5UU9wWW1sR3JQUTZJaVdvR0RRYlAwQlRVWmdzUUJxb2xNSXU2VllUQmN4d1J0SDl0Q01hQUxtTU1uejdfcl84ZnIwWGxTTXlIUWZkOTFYbjF0WlZHeUJEWVZ0UlA3UmFuM2NRM1pLU1RlYXJvM3kyUnRDNkU4WDR2NVpWd19MUDI1Tjl4NGw3bDQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = true
+
+[[article]]
+key = "gn:CBMingFBVV95cUxOZFkxbFZ6Wk05MUhZbzliMmMxNUczNl9iR1VpMDE2aXVfaV94QXZkUmF5dXlWRkEyN1hDTXh3TmJ2SWZEQ3ZGeFVEYW10RkhucG9SSHFYNWp4NUNlcW5RNUFQTnAweXdId3NkNmM4cWZ4TE9kU1J4S091bVpzbXhuRzNNbHdzZW9VSlExMUN1WnpkeG9SWVdlYU9jTGt0UQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = true
+
+[[article]]
+key = "gn:CBMipAFBVV95cUxPVDdOWWUyRV9JdmFsbVRYM2owX3NTUW52UnZHcDVyVGtLT2s1WUx4TUFlbG1HdzFEZVpqQVJBdGpHZVBtOTFPUEx0RUNJMDlBdWZMYkZKX0drdkFiVzBJQWJZa1VSU2NzX2t6Qm0xTGZkSUpaTElYaFRqUlVpS1RTSmpoVXlYZ0N3UXFLLXkwUW9Yb19TR1NOcXFGSlhuaGRBZnE0Rg"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = true
+
+[[article]]
+key = "gn:CBMilwFBVV95cUxOQjZiTmN4MEZEeWhkUjA1eFdfX3AxX0s2WkU1TmtabHByTHZSbFJsOGpUdzhhY1ZjZUhzd18tVXFXX3N5eDlfTmdMOFdTMFozVlh3Y1NpaWlFXzRxYXllT3FRZGhncHYzdzFNcVN3aUI0b0ZQNC1iTlh4YnBxZy1zRVFPNEkzSGdGTVhMSWhQclhYNDdFMl9j"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false
+
+[[article]]
+key = "gn:CBMikAFBVV95cUxQNXE0eWY4Z1ZPcm8yenhTUHBKMWF4elJVbXpZajBWVjhNRnJKa0daamFxanUwSE9qWUVPM2ZTSHpUWDdyYTVLRzNtQVZXX1hzdGF3eGl6c3ltbkRCOHhHQkRkNmRFNVl0OVBFWm9ITHZQMy1SWnZVUWZSQWdNbVVZWm1la1RjYmlDQ1FFRWRjQW8"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "rumor"
+holdout = false

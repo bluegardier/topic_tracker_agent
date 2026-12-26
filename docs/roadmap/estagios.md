@@ -44,7 +44,8 @@ ponta antes do próximo.
 
 - **Construir:**
   1. Pedido livre → `TopicSpec` Pydantic (entidades, termos por edição, exclusões, o que interessa) com confirmação humana.
-  2. Triagem de relevância por história (modelo barato).
+  2. Triagem por história (modelo barato): relevância ao tópico + categoria `categories-v1` (oficial, rumor,
+     bastidores, andamento, polemica, misc), em `docs/agente/categorias.md`. Misc sai do resumo com contagem.
   3. Novidade contra a timeline do tópico: `new | update | repeat` e os fatos novos (camada 4).
   4. Resumo `StoryUpdate{headline, summary, new_facts[], sources[], novelty, importance, confidence}`.
   5. Grounding: todo fato novo aponta um trecho de artigo; conferência em código.
@@ -56,14 +57,15 @@ ponta antes do próximo.
   8. Tracing no LangSmith.
 - **Estudar:** structured output, extração × resumo, novelty detection, prompt injection indireta, LLM-as-judge,
   Self-Refine e os limites da autocorreção sem sinal externo.
-- **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; bateria de injection sem efeito;
+- **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; F1 macro de categoria e
+  precisão do misc acima do baseline `regras` (misc errado esconde notícia boa); bateria de injection sem efeito;
   **com × sem reflection** comparados (grounding, acurácia de novidade, custo e latência) para decidir se fica ligado.
 - **req:** prompt engineering, structured output, function calling, LangGraph, guardrails, observabilidade.
 
 ## T3: Web/API (nível 3)
 
 - **Construir:** FastAPI com `POST /topics` (pedido → `TopicSpec` para confirmar), `GET /topics/{id}/timeline`,
-  `GET /digest`, `POST /feedback` (útil / repetido / irrelevante); páginas simples (lista de tópicos, timeline,
+  `GET /digest`, `POST /feedback` (útil / repetido / irrelevante / categoria errada); páginas simples (lista de tópicos, timeline,
   digest); autenticação por chave. Feedback "repetido" e "irrelevante" vira caso nos golden sets do T1/T2.
 - **Estudar:** design de API para IA (síncrono × job assíncrono, streaming), Pydantic na borda, versionamento de API.
 - **Pronto quando:** criar um tópico, confirmar o `TopicSpec`, ver a timeline e dar feedback pela web, tudo rastreado.
@@ -73,7 +75,7 @@ ponta antes do próximo.
 
 - **Construir:** agendador por tópico; fila + workers (coleta → agrupamento → agente → entrega); idempotência por
   execução; rate limit por fonte; retry com backoff e DLQ; checkpointer do LangGraph para retomar após queda;
-  **digest por e-mail** (frequência por tópico); alerta imediato só para `importance` alta, com aprovação humana
+  **digest por e-mail** (frequência por tópico; misc oculto com contagem); alerta imediato só para `importance` alta, com aprovação humana
   (`interrupt`) no começo.
 - **Estudar:** mensageria, at-least-once, backpressure, interrupts e checkpointer, HITL.
 - **Pronto quando:** 2 semanas rodando sozinho com e-mail diário; taxa de "repetido" medida e abaixo de um alvo

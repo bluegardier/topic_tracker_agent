@@ -6,6 +6,7 @@ import psycopg
 import pytest
 
 from core.db.settings import DbSettings
+from tracker.golden.categories import CATEGORIES, LABELS, evaluate, load_cases, rules
 from tracker.golden.items import Item, load_real, load_synthetic
 from tracker.golden.lexical import ngrams, title_similarity
 from tracker.golden.sample import hooks, stratum_of
@@ -89,3 +90,42 @@ def test_real_keys_resolve_in_db():
     assert not missing, f"{len(missing)} chave(s) sem artigo, ex.: {missing[:2]}"
     data = tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))
     assert sum(len(s["members"]) for b in data["block"] for s in b["story"]) == 212  # só pt e en
+
+
+def test_category_rules_and_metrics():
+    assert rules(["10 best Fuse skins in Apex Legends"]) == "misc"
+    assert rules(["Leak suggests 3rd person mode coming to Apex Legends"]) == "rumor"
+    assert rules(["Larian confirma Divinity para PS5"]) == "oficial"  # sem regra: FALLBACK
+    assert rules(["Apex patch notes", "Apex patch is live", "10 best skins"]) == "andamento"  # voto da maioria
+    s = evaluate(["misc", "misc", "rumor"], ["misc", "rumor", "rumor"])
+    assert s.accuracy == 2 / 3
+    assert s.per_class["misc"][:2] == (1.0, 0.5) and s.per_class["rumor"][:2] == (0.5, 1.0)
+    assert s.macro_f1 == (2 / 3 + 2 / 3) / 2  # só categorias presentes no ouro entram na média
+
+
+def test_category_labels_are_consistent():
+    data = tomllib.loads((EVALS.parent / "t2" / "categorias.toml").read_text(encoding="utf-8"))["article"]
+    assert len({a["key"] for a in data}) == len(data)
+    for a in data:
+        assert a["relevant"] == ("category" in a), a["key"]
+        assert a.get("category", "oficial") in CATEGORIES
+        assert a["sampled"] in ("aleatorio", "dirigido")
+    stories = tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))["block"]
+    for b in stories:
+        for st in b["story"]:
+            assert st.get("category", "oficial") in CATEGORIES
+            if not st["relevant"]:
+                assert "category" not in st
+
+
+def test_category_cases_resolve_in_db():
+    try:
+        conn = psycopg.connect(DbSettings().conninfo("agent_ro"), connect_timeout=3)
+    except (psycopg.OperationalError, ValueError) as exc:
+        pytest.skip(f"Postgres indisponível: {exc}")
+    with conn:
+        items = load_real(conn)
+    if not items:
+        pytest.skip("banco sem coleta")
+    cases = load_cases(items, Path(__file__).parent.parent / LABELS, EVALS / "clusters.toml")
+    assert cases and all(c.titles for c in cases)

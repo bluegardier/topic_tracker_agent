@@ -1,0 +1,55 @@
+# Categorias de notícia (`categories-v1`)
+
+Decisão do usuário em 2026-12-26. Começa com 6 categorias, que vão sendo refinadas conforme o projeto amadurece.
+Cada **história** recebe uma categoria. O classificador entra no T2, junto com a triagem de relevância.
+
+| Categoria | O que é | Exemplos reais |
+|---|---|---|
+| `oficial` | Anúncio confirmado: data, trailer, plataforma, elenco, temporada, decisão da empresa | "Larian anuncia gameplay de Divinity na PAX East"; "BBC confirma a grade da série 5"; "Record descarta Luana Piovani" |
+| `rumor` | Vazamento, especulação, "pode aparecer", cotado | "Leak suggests 3rd person mode coming to Apex"; "Luana Piovani é cotada para apresentar The Traitors Brasil"; fãs acham companheiro no vídeo |
+| `bastidores` | Entrevista, produção, declaração de criador, apresentador ou participante | entrevista da Larian no PC Gaming Show; "Alan Cumming quis sair do personagem com participante" |
+| `andamento` | O que acontece no jogo ou no programa: patch, evento, episódio, eliminação, resultado, prêmio | notas do patch; "Evento Winter Express disponível"; "Celebrity Traitors ganha prêmio" |
+| `polemica` | Briga, crítica pesada, processo, demissão, cancelamento, banimento, trapaça | "Jogadores relatam trapaça mesmo após banimentos"; "streamer de Apex banido" |
+| `misc` | Conteúdo sem fato novo: guia, lista, tier list, códigos, "tudo que sabemos", "como assistir", retrospectiva, promoção | "10 best Fuse skins"; "Apex tier list"; "Traitors: quando estreia e como assistir" |
+
+Antes da categoria vem outra pergunta: **o artigo é do tópico?** Se não for, recebe `relevant = false` e fica sem
+categoria. Exemplos de fora do tópico: ex-participante em outro programa, carreira pessoal da apresentadora, outro
+jogo da mesma empresa.
+
+## Regras de desempate
+
+- Vale o **fato principal** da história, não o tom da manchete.
+- Matéria-resumo ou lista é `misc`, mesmo que cite um anúncio. Exceção: lista de vazamentos de um evento específico
+  e próximo é `rumor`; um compilado permanente de vazamentos é `misc`.
+- Uma análise ou opinião leva a categoria do acontecimento analisado. Especulação sem acontecimento é `misc`.
+- Rumor confirmado ou negado pela empresa vira `oficial`. Na camada 4 ele entra como `update` da história do rumor.
+- Um resultado de esports ou um prêmio é `andamento`. O calendário oficial de um torneio também.
+
+## No resumo
+
+- `misc` não entra no resumo. No lugar dele aparece uma linha "N notícias misc ocultas", que pode ser aberta.
+  Assim dá para notar quando o classificador está escondendo coisa demais.
+- **O erro caro é o `misc` errado**, porque esconde notícia boa. Por isso a métrica principal do misc é a precisão.
+
+## Golden e medição
+
+- **Golden:** `evals/t2/categorias.toml` tem 120 artigos do The Traitors e do Apex, rotulados pela manchete:
+  - 80 sorteados ao acaso (40 por tópico), que medem a distribuição real das categorias;
+  - 40 dirigidos (20 por tópico), buscados por palavras de rumor e polêmica para ter casos raros;
+  - as 7 histórias relevantes do Divinity ficam em `evals/t1/clusters.toml` (campo `category`).
+- **Corretor:** `uv run python -m tracker.golden.categories score --method regras`. Mostra acurácia, F1 macro,
+  matriz de confusão e P/R por categoria, com dev e holdout separados.
+- **Baseline `regras`** (palavras-chave, 2026-12-26): acurácia 0,59 no dev e 0,61 no holdout; F1 macro 0,54 e 0,64.
+  - Acerta bem rumor e polêmica.
+  - Erra bastidores (recall 0) e acha poucos misc (recall 0,30 no dev).
+  - O holdout tem só 18 casos: a nota oscila muito.
+- **Achado:** no sorteio aleatório, só 17 de 40 artigos do Traitors e 9 de 40 do Apex são do tópico. A busca do
+  Google traz muito ruído (CS2, Halo, outros realities), então a triagem de relevância vale tanto quanto a categoria.
+
+## Como refinar (versões seguintes)
+
+- Uma categoria que concentra a matriz de confusão com outra é candidata a junção. Uma categoria com mais de 40%
+  dos casos é candidata a divisão (ex.: `oficial` virar `anuncio` e `data_estreia`).
+- O feedback "categoria errada" (T3) vira caso novo no golden.
+- Toda mudança cria uma versão nova (`categories-v2`) e é medida de novo. Rótulos antigos são convertidos por
+  tabela de/para, nunca apagados.

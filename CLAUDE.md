@@ -37,7 +37,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
 - **T1 começou**: golden set criado e rotulado pelo Claude (159 pares + Divinity inteiro agrupado) e baseline
   lexical medido (F1 holdout 0,62). **Só notícias em pt e en** (decisão de 2026-12-26), em `docs/dedup/golden_pares.md`. Próximo: embeddings Gemini no pgvector.
-- 49 testes.
+- Categorias de notícia (6, `categories-v1`) definidas, com golden e baseline de regras; classificador no T2.
+- 53 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -73,6 +74,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dados/schema_postgres.md` | Schemas, tabelas do T0, roles e onde fica a transformação |
 | `docs/dados/operacao_t0.md` | Subir o banco, migrar, criar tópico, coletar, relatório, problemas conhecidos |
 | `docs/dados/fontes.md` | Google News RSS, GDELT, RSS, web search: como acessar, limites, texto completo, datas |
+| `docs/agente/categorias.md` | Categorias de notícia (`categories-v1`), regras de desempate, golden e baseline |
 | `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
 | `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |

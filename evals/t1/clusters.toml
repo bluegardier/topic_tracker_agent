@@ -1,6 +1,7 @@
 # Golden set do T1: blocos com TODOS os artigos de um tópico agrupados em histórias (sem sorteio).
 # Rotulado pelo Claude em 2026-12-26 pela manchete; só artigos em pt e en (decisão de 2026-12-26). Regras: docs/dedup/golden_pares.md.
 # Chave: gn:<gn_id> (estável; nunca article_id). Uma história pode aparecer nos dois blocos (mesmo id).
+# category: categoria da história (categories-v1, docs/agente/categorias.md), só nas relevantes.
 # relevant = false: fora do tópico "novo Divinity da Larian" (serve ao T2; aqui só o agrupamento conta).
 
 [[block]]
@@ -11,6 +12,7 @@ holdout = false
 [[block.story]]
 id = "most_wanted_entrevista"
 relevant = true
+category = "bastidores"
 label = "PC Gaming Show: Most Wanted (3/12): Divinity em 1º e entrevista/vídeo de bastidores da Larian (escolhas que fazem BG3 parecer linear, combate elemental, criação de personagem, diálogos, captura de movimento, mudanças no mundo em co-op). Ângulos diferentes do mesmo anúncio = mesma história."
 members = [
   "gn:CBMijgFBVV95cUxQbGVvZmlMczhVSWY1ZmRjUm43TUdLU0hXOFVEcU5nOUhUTGNWMmwteW9meGttc0xESUJIVUNaTks1SU8xSE1scWQySGRfQmRJMDdMSlFESWNrTTJMSXpSQlYzbE1XTE9EYXlTT1FLWXpxZzFHc0NTSnZYd1djQUlYVTN0Wmk4SVdiUkpTWm5B",
@@ -95,6 +97,7 @@ members = [
 [[block.story]]
 id = "tudo_sobre_divinity"
 relevant = true
+category = "misc"
 label = "Matérias-resumo 'tudo que sabemos sobre Divinity' (recorte: o jogo inteiro)."
 members = [
   "gn:CBMiXkFVX3lxTFByc3VITlhLMi1xSW1uWThZQ290RGV3cWQ0dDBpZHBHUGMxc1ZtYmFLZXN3U1l6cEpJNXlGQUllS1ZVT0x6dUIwVktwbU5wcV9RVkdJSm00dUZBZ2tndmc",
@@ -104,6 +107,7 @@ members = [
 [[block.story]]
 id = "swen_algo_especial"
 relevant = true
+category = "bastidores"
 label = "Swen Vincke promete fazer de Divinity 'algo especial' (declaração de 7/12, separada da entrevista)."
 members = [
   "gn:CBMi3AFBVV95cUxPS1gwcmVyUnN4ZzM4TGo4QmNwdnZ5WEo3MjI0YXQ2bWd3Ni00X2xwWGFrcEtqTndfV2tpeUZRQ0xRcXlKYTBKeElSRzctS0s2cmRMb1BLWjRyVjNqbzlRVjB2VWZCUUs4LWlYX0U4akFfbXh0WldleFhLeWRXTmotSkZEZjAzYjBrVVFOUjA5RG1ndncta19mMXBFVU9qNkJDZUpZcUJoZ2ItdGF2UzF5aUhjaTZTNjVOdmFmUmh2Vm1nY1FIM1BERnJjTkJIRW1CR0tlU1JJYXgzeUVm",
@@ -115,6 +119,7 @@ members = [
 [[block.story]]
 id = "rumor_tga"
 relevant = true
+category = "rumor"
 label = "Rumor/tease: Divinity pode aparecer no The Game Awards 2026 / novo trailer em breve."
 members = [
   "gn:CBMijwFBVV95cUxOS3ZpVkVGZUdLcTlUVkJjLWVBdUQwYTZES3NTM0NqR1dPMlZYR0N0WExqU1RrUExvcTNrRUlqLUl2eVUxNmg2SWZTTkpTZXFPRjJPemxhLUF4QVpyR3BNZ0xYWTlmMHI0MHdKZDM4RXJxd0xoQm9NU0NnSndnU2tFdnBqME9rbkMtSzFSTHgyVQ",
@@ -242,6 +247,7 @@ holdout = true
 [[block.story]]
 id = "most_wanted_entrevista"
 relevant = true
+category = "bastidores"
 label = "PC Gaming Show: Most Wanted (3/12): Divinity em 1º e entrevista/vídeo de bastidores da Larian (escolhas que fazem BG3 parecer linear, combate elemental, criação de personagem, diálogos, captura de movimento, mudanças no mundo em co-op). Ângulos diferentes do mesmo anúncio = mesma história."
 members = [
   "gn:CBMi0AFBVV95cUxPLVpOLURJNjJGOXNDN3RjeHB0NzBfS0had25Ic3RBdU5Ha2J5dW91U29NQnhDTFBYczdwMVJlamxIY08zeXZ0bXY3elBOekdKeFpJOElIcGVzT2dUaUx0QjhUa0dVUWVPY3hyUHdJdGVaZXFTaF9PSUpnZkJHQ0Y1Y1VQTTFNdkhQclFpcEt1eGxqM2drQUNKSk05WDN4cWZUZHJsSi0taGdmZjBRLXdTSG5USkRwS2xlMThqc1N6bUtRTTlLTHlkZFhqVDN5VHJi",
@@ -251,6 +257,7 @@ members = [
 [[block.story]]
 id = "tudo_sobre_divinity"
 relevant = true
+category = "misc"
 label = "Matérias-resumo 'tudo que sabemos sobre Divinity' (recorte: o jogo inteiro)."
 members = [
   "gn:CBMi0AFBVV95cUxNRVVnYXNDQnMwbEdBUE84VjZyQW8wd21pcnphMHA2MF9IVE1kdElYRlhiVnFGMUlJLWVWcU5Bbm1GMzVaSGMwcTVjU2ZwSVQyQVJIWXpkQ2RCQ0lxNE5BT0hoVHZGUWwtRzJRUExCOXRudWpUUlpQbXY5S3BublQxck5WS0dMcGlxdGNPeDhJOUtjNG90OW56RXNuZXEzREpEZnhUNGpUYUkxVHNKQnQ3cEtFLVh2OHVXM0Y1NWgxMWM0RUNBSU5OS05DenpNYm84",
@@ -261,6 +268,7 @@ members = [
 [[block.story]]
 id = "pax_east_gameplay"
 relevant = true
+category = "oficial"
 label = "Larian anuncia 90 min de gameplay ao vivo de Divinity na PAX East 2027 (22/4), com vídeo curto e frase 'vai ofuscar BG3 em tudo'."
 members = [
   "gn:CBMijwFBVV95cUxNUHRzbnQ2RkprOEdVbDAzNktSdDF2TklGaUZUWEs4RmtYT21fTGxkSlVSTVcwMmdDT3l4LVkwd1pPSzd0ZXFBaGJCcFNLenFWSUxlanc4QXhzc2NUaVJLMVc4Q3YtNWYwQ2tiRmlacE03OHFaSXNzNXM2MEdKZ1VyRjlFWTJ1REpsMm5sUDVXRQ",
@@ -321,6 +329,7 @@ members = [
 [[block.story]]
 id = "primeiro_companheiro"
 relevant = true
+category = "rumor"
 label = "Fãs identificam no vídeo da Larian um possível primeiro companheiro de Divinity."
 members = [
   "gn:CBMi6wFBVV95cUxQM1VGVVIzVnMtMGU5VXNPRjRBb3lyb2hnRWRUVU5NNzVhcFYyU1hqOElERnU1YWZwZ3pDc29CaWU5R2RKUnV1ejFfZllRQzhZVEk1RXVqSV9uZ1p4VWRoc21oN2NkZTlyVWc5WTVzWTRBNmVZUXQzLV9oQzFCWTM4dVJja2dTSGVOX2ptRnFlX08yaWhVUHFHa1B1MVBuM0tkWllrcVgtejdBc0FmNGNMTndMLWU3Um9KWXg4TWZ1QlJtVWg4Q0ZmRWhtcVprckNfRkdHbmUxaERqQ1M0ZWdlX29DY2VyWmU4RVVj",
@@ -334,6 +343,7 @@ members = [
 [[block.story]]
 id = "swen_perfil"
 relevant = true
+category = "bastidores"
 label = "Perfil/entrevista: por que Swen Vincke escolheu Divinity em vez de uma sequência de BG3 (mesma matéria em en e ja)."
 members = [
   "gn:CBMiWEFVX3lxTE0xQ0IxcjIyWnl1bGJOWkFtbG1qRXFmVGV0X0VaMUlHMFR3OFpwa2daV0xkUzJ1MjFPVGJqeml3c3hSMG5HSklNOE50aEVTTUhMVjhkZm5xMG8",
