@@ -69,6 +69,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/visao/objetivo.md` | Problema, casos de uso, escopo e fora de escopo |
 | `docs/visao/mapa_req.md` | Qual item do req.txt cada estágio cobre e o que só este projeto cobre |
 | `docs/roadmap/estagios.md` | Estágios T0–T8: o que construir e estudar, critério de pronto |
+| `docs/arquitetura/assincrono.md` | Onde assincronia rende (agente, API, páginas) e onde não (Google), cuidados |
 | `docs/arquitetura/visao_geral.md` | Fluxo de dados, componentes, quem escreve cada parte, schemas e roles |
 | `docs/arquitetura/stack.md` | Decisões tomadas (data e motivo) e decisões em aberto |
 | `docs/arquitetura/core_copiado.md` | O que foi copiado para `src/core/` e o que mudou |

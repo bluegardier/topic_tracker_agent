@@ -15,7 +15,7 @@ Fonte: `../projects/agentic_ai/req.txt`. Estágios T* = este projeto. L* = `../l
 | **Reflection / Reflexion** | autocrítica antes da entrega; lições por feedback com gate no holdout | T2, T5 | N5 (reflexão) |
 | Human-in-the-Loop | confirmação do `TopicSpec`; aprovação de alerta | T2, T4 | L5, N5 |
 | **FastAPI, APIs REST para IA** | API e web desde o T3 (primeiro produto com usuário) | T3 | L8 |
-| Mensageria, assíncrono, distribuído | fila + workers + agendador | T4 | L5, N5 |
+| Mensageria, assíncrono, distribuído | `asyncio` no agente (histórias em paralelo) e na API; coletores assíncronos; fila + workers + agendador | T2, T3, T4 | L5, N5 |
 | Observabilidade (LangSmith) | tracing desde o T2 | T2 | L1, N1 |
 | Avaliação de agentes | pares de dedup, novidade, grounding, feedback real | T1–T5 | todos |
 | Segurança: prompt injection, menor privilégio | texto web como dado; roles separados | T2, T8 | L8, N1 |

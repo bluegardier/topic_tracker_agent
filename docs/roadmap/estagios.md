@@ -55,11 +55,14 @@ ponta antes do próximo.
      máximo N rodadas. O crítico usa sinais externos primeiro (a conferência de grounding em código), não só a
      opinião do próprio LLM. Ver `docs/agente/reflexao.md`.
   8. Tracing no LangSmith.
+  9. **Execução assíncrona por história:** as histórias do dia rodam em paralelo (`Send` do LangGraph, nós
+     `async` com `ainvoke`), com teto de concorrência (semáforo) e limitador de taxa do provedor (`docs/arquitetura/assincrono.md`).
 - **Estudar:** structured output, extração × resumo, novelty detection, prompt injection indireta, LLM-as-judge,
-  Self-Refine e os limites da autocorreção sem sinal externo.
+  Self-Refine e os limites da autocorreção sem sinal externo; `asyncio` (concorrência × paralelismo), map-reduce com `Send`.
 - **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; F1 macro de categoria e
   precisão do misc acima do baseline `regras` (misc errado esconde notícia boa); bateria de injection sem efeito;
-  **com × sem reflection** comparados (grounding, acurácia de novidade, custo e latência) para decidir se fica ligado.
+  **com × sem reflection** comparados (grounding, acurácia de novidade, custo e latência) para decidir se fica ligado;
+  latência do lote de um dia medida sequencial × assíncrona, sem 429.
 - **req:** prompt engineering, structured output, function calling, LangGraph, guardrails, observabilidade.
 
 ## T3: Web/API (nível 3)
@@ -67,19 +70,25 @@ ponta antes do próximo.
 - **Construir:** FastAPI com `POST /topics` (pedido → `TopicSpec` para confirmar), `GET /topics/{id}/timeline`,
   `GET /digest`, `POST /feedback` (útil / repetido / irrelevante / categoria errada); páginas simples (lista de tópicos, timeline,
   digest); autenticação por chave. Feedback "repetido" e "irrelevante" vira caso nos golden sets do T1/T2.
+  Endpoints `async` com pool `psycopg` assíncrono; operação longa (coletar um tópico novo) responde `202` com id de
+  tarefa e status consultável, em vez de segurar a requisição.
 - **Estudar:** design de API para IA (síncrono × job assíncrono, streaming), Pydantic na borda, versionamento de API.
 - **Pronto quando:** criar um tópico, confirmar o `TopicSpec`, ver a timeline e dar feedback pela web, tudo rastreado.
 - **req:** FastAPI, APIs REST, design de serviços para consumo de IA.
 
 ## T4: Operação contínua (nível 4)
 
-- **Construir:** agendador por tópico; fila + workers (coleta → agrupamento → agente → entrega); idempotência por
+- **Construir:** coletores assíncronos: `AsyncPoliteClient` (`httpx.AsyncClient`) e limitador `async` em `src/core/`;
+  páginas de sites diferentes baixadas ao mesmo tempo, mantendo o intervalo por site e o robots.txt (Google segue
+  sequencial: a fonte limita a taxa). Agendador por tópico; fila + workers (coleta → agrupamento → agente → entrega); idempotência por
   execução; rate limit por fonte; retry com backoff e DLQ; checkpointer do LangGraph para retomar após queda;
   **digest por e-mail** (frequência por tópico; misc oculto com contagem); alerta imediato só para `importance` alta, com aprovação humana
   (`interrupt`) no começo.
-- **Estudar:** mensageria, at-least-once, backpressure, interrupts e checkpointer, HITL.
+- **Estudar:** mensageria, at-least-once, backpressure, interrupts e checkpointer, HITL; I/O assíncrono com limite
+  de taxa, semáforos, pools de conexão assíncronos.
 - **Pronto quando:** 2 semanas rodando sozinho com e-mail diário; taxa de "repetido" medida e abaixo de um alvo
-  definido antes; uma queda simulada retomada sem duplicar entrega.
+  definido antes; uma queda simulada retomada sem duplicar entrega; páginas por minuto medidas antes × depois
+  dos coletores assíncronos (hoje ~27/min).
 - **req:** mensageria, assíncrono, distribuído, HITL, recuperação de falhas.
 
 ## T5: Memória, Reflexion e perguntas sobre o tópico (nível 4)
