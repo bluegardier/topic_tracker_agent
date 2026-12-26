@@ -82,27 +82,32 @@ e o relatório mostra a nota separada (`stratum = "sintetico"`): sintético mede
 
 | Arquivo | Conteúdo |
 |---|---|
-| `evals/t1/pares.toml` | 140 pares (68 positivos, 34 pt × en, 30 no holdout): 116 reais sorteados + 24 sintéticos |
+| `evals/t1/pares.toml` | 158 pares (75 positivos, 35 pt × en, 33 no holdout): 116 sorteados por faixa de letras + 18 do estrato `semantica` + 24 sintéticos |
 | `evals/t1/clusters.toml` | Divinity pt/en inteiro: 212 artigos; dev 107 artigos/17 histórias, holdout 105/27 |
 | `evals/t1/sinteticos.toml` | 23 artigos inventados (pt, en) |
-| `data/golden/t1_candidatos.toml` | Pares com manchetes, para leitura humana (fora do git) |
+| `data/golden/t1_candidatos*.toml` | Pares com manchetes, para leitura humana (fora do git) |
 
 Pares do Divinity herdam o rótulo dos blocos (mesma história no bloco = par positivo), para as duas peças não se
-contradizerem. Gerar de novo: `uv run python -m tracker.golden.sample` (semente fixa); medir:
-`uv run python -m tracker.golden.score --method lexical`.
+contradizerem. Estrato `semantica`: pares com embedding ≥ 0,80 e letras < 0,25, sorteados depois do primeiro
+`embed` (`uv run python -m tracker.golden.sample --semantic`). Ele corrige o viés de sortear só pela régua de letras.
 
-## Baseline lexical (2026-12-26)
+## Resultados (2026-12-26)
 
-Limiar escolhido no dev: 0,15 (Jaccard de 3-gramas de caracteres da manchete).
+Manchete só (sem texto). Embedding `gemini-embedding-2-preview`, 768 dimensões, `SEMANTIC_SIMILARITY`.
+Limiar (e o peso do híbrido) escolhidos no dev; holdout medido uma vez. Comando:
+`uv run python -m tracker.golden.score --method lexical|semantic|hybrid`.
 
-| Recorte | Precisão | Recall | F1 |
-|---|---|---|---|
-| Pares, dev | 0,68 | 0,81 | 0,74 |
-| Pares, holdout | 0,50 | 0,82 | 0,62 |
-| pt × en (`cross_lang`) | 0,85 | 0,69 | 0,76 |
-| Sintéticos | 0,62 | 0,53 | 0,57 |
-| Bloco Divinity holdout, B-cubed | 0,87 | 0,65 | 0,74 |
+| Método | Limiar | F1 dev | Holdout P / R / F1 | pt × en F1 | Estrato `semantica` P | B-cubed Divinity holdout |
+|---|---|---|---|---|---|---|
+| lexical (letras) | 0,15 | 0,76 | 0,47 / 0,82 / 0,60 | 0,77 | 0,78 | 0,74 |
+| semantic (embedding) | 0,75 | 0,77 | 0,46 / 1,00 / 0,63 | 0,82 | 0,39 | 0,76 |
+| hybrid (0,75 letras + 0,25 embedding) | 0,30 | 0,79 | 0,50 / 1,00 / 0,67 | 0,77 | 0,58 | 0,77 |
 
-Leitura: o lexical acerta cópias e erra em dois lados. Junta moldes de manchete iguais ("10 best Fuse skins" ×
-"10 best Wattson skins"). Separa a mesma história escrita de outro jeito ou em outro idioma. No bloco ele cria
-histórias demais (recall de B-cubed 0,65). É a meta que os embeddings do T1 têm de bater.
+Leitura:
+- O embedding acha as repetições que as letras perdem: recall 1,00 no holdout e o melhor resultado entre línguas.
+- Ele também junta o que só é do mesmo assunto. No estrato `semantica`, 11 de 18 pares eram histórias diferentes
+  que o embedding achou iguais: partidas diferentes do mesmo campeonato, guias diferentes, trailer dos EUA × UK.
+- O híbrido é o melhor no geral, mas a precisão ainda fica em ~0,50: metade do que ele junta não é a mesma história.
+  Esse é o trabalho da camada 4 (LLM), ou de usar o texto além da manchete.
+- O holdout tem só 33 pares: diferenças de 0,03 a 0,05 entre métodos estão dentro do ruído.
+- Custo: 1.887 manchetes em 19 chamadas (35 s), ~33 mil tokens estimados (4 caracteres por token).

@@ -11,6 +11,8 @@ Exemplos:
   uv run python -m tracker.cli pages --limit 200
   uv run python -m tracker.cli transform [--full]
   uv run python -m tracker.cli report apex
+  uv run python -m tracker.cli embed --check                 # T1: testa o modelo de embedding (GOOGLE_API_KEY)
+  uv run python -m tracker.cli embed [--topic apex] [--limit 500]
 """
 
 import argparse
@@ -89,6 +91,12 @@ def main() -> None:
     p = sub.add_parser("transform", help="raw -> core")
     p.add_argument("--full", action="store_true", help="reprocessa tudo a partir de raw")
 
+    p = sub.add_parser("embed", help="T1: embeddings das manchetes (Gemini; precisa GOOGLE_API_KEY)")
+    p.add_argument("--topic", help="só artigos deste tópico")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--model", default=None, help="modelo de embedding (padrão em tracker.embed.MODEL)")
+    p.add_argument("--check", action="store_true", help="só testa o modelo com um texto e mostra a dimensão")
+
     p = sub.add_parser("report", help="relatório de cobertura (grava em saida/)")
     p.add_argument("slug")
 
@@ -136,6 +144,20 @@ def main() -> None:
             log.info("pages: %s", dict(fetch_pages(conn, args.limit, topic_id)))
         elif args.cmd == "transform":
             log.info("transform: %s", transform(conn, args.full))
+        elif args.cmd == "embed":
+            from core.http.ratelimit import MultiWindowRateLimiter
+            from tracker import embed
+
+            model = args.model or embed.MODEL
+            embedder = embed.gemini_embedder(model)
+            if args.check:
+                (vec,) = embed.call_with_retry(embedder, ["Larian anuncia gameplay de Divinity na PAX East"], None, attempts=1)
+                print(f"ok: modelo {model}, dimensão {len(vec)}")
+                return
+            topic_id = get_topic(conn, args.topic).topic_id if args.topic else None
+            limiter = MultiWindowRateLimiter([(1, 1.0), (50, 60)])
+            log.info("embed: %s", dict(embed.embed_articles(conn, embedder, model, topic_id=topic_id,
+                                                             limit=args.limit, limiter=limiter)))
         elif args.cmd == "report":
             _report(conn, args.slug)
         elif args.cmd == "run":

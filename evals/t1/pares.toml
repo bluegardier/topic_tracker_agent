@@ -1542,3 +1542,203 @@ same_story = true
 holdout = true
 tags = []
 notes = "mesmo patch em pt, manchetes diferentes"
+
+# Estrato semantica (2026-12-26): embedding >= 0,80 e letras < 0,25, sorteado depois do primeiro embed.
+
+[[pair]]
+id = "q001"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMitwFBVV95cUxNRkxYeUdETDNJaklrdDZUeGNpeWMtYjRtV1FHRFhYM21pdFhEeHFFR2RZdEo3NFlObXIwbWg0M3JweENWUEJuNU1zaWtPOG9QbERuVm03T3F2Mnc1cng5R295ZEpBT3hVakJNaXdFeDlUQVZQT1JWQ3BVOWxENEV4OVpoaVl1Y2lRbzJqZUxoWjU0WDhpWjI4bFV2RHQwQ2hwdS1INmJFSk9laUhLWW1uV1lUSnZrbGM"
+b = "gn:CBMirAFBVV95cUxNLU9TNjZmaUpuZ3E0YTVzYmpnX2NqS3hMQ1VBM0FaLUt3YUZTU3ppOVpDSW9sRHI5bkZvcXFWa3NkaUVQS2tzTFVSRWw5b2NpRG1ZMTdiSlBzclI1dGNDa1h2dlFuekU2QXVQcWhNZVNLd0FSWk5mUDJielhOVTVQN3c3U1U3djBTOFdfRW5lVnhSUUwwUDNVOUVxWll6dTYwcW8xaWNINXprLXB2"
+same_story = true
+holdout = false
+tags = []
+notes = "Methodical Games assume Halo (a manchete A erra quem comprou, mas é a mesma história)"
+
+[[pair]]
+id = "q002"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMiX0FVX3lxTE9wTGFROXZ6bkJ2VGxKQlo0aDEyRjZVZFFVYUxaZHVHUFV0LXJTaTJJQUNUMzVjdEFkQVMtZmhUbFNiSk9VNmlvT29xejF6cnR3enFtMENUVHRWMFBVWHk0"
+b = "gn:CBMibEFVX3lxTE51ZlFFTlIwOFh2SzNmMjJfTTR4cW9pOWgzUGIweEpZRUVfUDg5WGVoWDZOdGdQdEE2NDlwSFlBbC1yNnRTOV9XT1RneU9qaWlvNFZBbEZ1MkNHUFhUZ1VXd1U4N0ZTYXhGb244aw"
+same_story = false
+holdout = true
+tags = []
+notes = "partidas diferentes do mesmo campeonato"
+
+[[pair]]
+id = "q003"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMiigFBVV95cUxON2Ftd3E5a2IzZXRydHdYMVJyMTFERS1rdE9NQUI2UXVpWUVBUElKSjE4Y2ljMTRMNjZkY1dORzZwWnBOaGhmVHJTTEdwX2VUNHFteVVnQzN5cUttZm5FNHVSRFhYS21mLVF5ODE5QThZZ2xBOTVRSTdCWXh3alpRakpEeVhWUFRxcFE"
+b = "gn:CBMiogFBVV95cUxQX2tsNEE3bEYxOUZoZXBfMHQ5alJ3RXRjQy03Z0tYQm1TZTF2U0wtb19xVkdqYmhRSHZ2ekZmZU1Ram9iQi13NFgxNWxYelM1QVRmdzh1ZWRIblR4a082RFJyaXJDQjVCbzk4RUxKZGVWbGU4NkxBcktYYkFCZkRqR3JEZThlTlZxQ3dqQ3NZeVQzUDNCX2VtcHpFSDNjYm54clE"
+same_story = false
+holdout = false
+tags = []
+notes = "guias diferentes"
+
+[[pair]]
+id = "q004"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMif0FVX3lxTE9TMURjWmxVSDFlcWM2aWJaaEU1cDhBZVMxa3M3V2RmZUh3Z2JoMUo0ZFRZUWZEVTQxUlpXcndWWWt3ZHJ3ZXd1ZkdTUkk2Q3hqajdUTlBOcVc5ZEZJYmE4RHpZNjEyVUljOVl5b19Ka1NLZjIwd1k2VWJKU3lZeFk"
+b = "gn:CBMickFVX3lxTFBhWElMUGhyNWhJc0E1enJkRWNPdU5VNVZnak1KVWRTSkVVVnlHYm1aSXgtYkNHR19KQ2s2NjhXYnJFeFZzMVc5b3JOTVNMMlFMSWRPNUp0T2hBb0tONnRUVWpRZE4yRF96V2RnWlQtZEN6Zw"
+same_story = false
+holdout = false
+tags = []
+notes = "partidas diferentes do Major"
+
+[[pair]]
+id = "q005"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMiowFBVV95cUxNNHVpVExuczBwZjV4Z1kxSTZvbzZQVTFLaVZJTU1yS0FPZURoZ2pBYktBYXBSU2VrTm1ac05kbzdWOVJqV1Zmam5SdEJEV0Q3UndfM3dXX3FkNU9qTlVXdXZicHpLc1Q3VDY2Z3dyc245bE9KUkN2M1pVdGt0aHpiZjlTRVZqbXA2R2hvWEk0cW85MEREXzZtalBWM3lORnJfeTRB"
+b = "gn:CBMiekFVX3lxTE14bkwzWkJzWjVwOGFPTFRsSlFxbG9rVG1uaXdsRmhmdnJaUF9XUGM5ZklTSEstYThjYWN0OHQ5NVZqTy1zMlotVUs0TjlVSUNaMUFLNjJvbHR5OWtvYmRod28wZUJaMC1kSEtJaTllaUNZR0FpTDZJcDRn"
+same_story = false
+holdout = false
+tags = []
+notes = "bug de skin × promoção de fim de ano"
+
+[[pair]]
+id = "q006"
+topic = "apex"
+stratum = "semantica"
+a = "gn:CBMiakFVX3lxTE1QVTdLeWxTbTBfbkYtX1I2UmdHVEFUWGhhWDM3VG9SUFpMaHlYaUNZTXYtb1lBLUhSUXV2N2kxcVpnZThzNEU0V1g2eENRY2tmbmNhTkpIVmpuZjl2d3JQT25jVW1xVmo1bHc"
+b = "gn:CBMiogFBVV95cUxOQnZmVWthck55Z1VUVFQ2Qm41Z19zS3JCV18xRFJnSWVyWWJUelJfdWtMVmdTYU1IbDhiamwzcWg1NV9JWkxrd1dzNVNkc2Y4dVRnTXBrQW1yY0JjREZ0WUd1eW1nQ2t0LVJtVGloTng5NEFoT1BsRTAzclJ1OUs1cGhJMmJvZlBKQVVrOGREU3Bra1k5U2ZHUzVxX1RJUnFxZ0E"
+same_story = false
+holdout = false
+tags = []
+notes = "contagem de jogadores × lendas mais usadas"
+
+[[pair]]
+id = "q007"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMi5AFBVV95cUxPMHBON25NcHd3VXNqaGJHUjJQa1Z6MTlCR1Y2MnFyV08tUkNVSF9wbjV4TVdnX1RZcDYzM1ZXT1huM283bDExckp2aDl2TFpQYkdKSGtHekh4WWZETl92RmtnOUc0VTc3eUJiZTV5LXBGeGJFS09DamRHVFZvLWRtZGxoU2U4V3Q5d0M1aWtvUlN0V1dzMnZzQ1ZGLXFoQlN4ZS0zNnJpUUR5dnZmVlZyRDhDY2k4ZWRaX0pkQy02MmFvMUZxOVM1LTduU0lac1Njb2oxRlVtLXNiU2tMS0ZodWdjRjQ"
+b = "gn:CBMinAFBVV95cUxNVGFFem1WZTUzVDMtY1BZSDNIazFPaHo3cndvdlMwOVFwQW9XR3ViOGo3MjR5akl0eUY0czg1M0NDbUFOR1JieEowcHk4RS1Tb0NGYmlVajB0VEpPU1l2YUR0SU1oeHI0OUV2bk15UEwxSUpBb1JpVms4N2RSODV5LUZvVVRSeDVaUG9sQWNnbzBRV3dzeDI1bE1EZjE"
+same_story = true
+holdout = false
+tags = ["cross_lang"]
+notes = "mesma história nos blocos: most_wanted_entrevista"
+
+[[pair]]
+id = "q008"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMi6gFBVV95cUxPMjZoNC1ZWF92bnRJODdkazBLTk1OMHRJaER1S2VfYmRmaG41blB2WndzTF9GUDRtVmE1UjJSbFNwb041bUVER0dVNDNjZ083eENyS2FCdmY3NmtVUGpNaEFrSUtWNlFWREc3djdzelBFa0F4T01Pc0hfaEN5NF82dy1WcHJhd0FZcWJSanNiV3pvbl9QS3BJZ3lsTXJ2T0ZLQmFvel9ZeDJOZW5SOEFDUmxPUGRkTmdMZGFxWUtBeG5RSTlHdzhMc2pXaUhubFhyUjVObXc5aEFidXlQNEllNlhDR0dBaEFsbmc"
+b = "gn:CBMimwFBVV95cUxNTTNQTkpNcHpQODY2UUlWOHNZQWIxbG5RcEJEZDVkN2YybkcwRnc4dm1Ybzd3WktIQWhNUF9kSHRVRDA3NXdjRjZiZXhBbnZxdlkwMGtvVW0tS0F2UzNFdVNaT3lfWUZhZnJ0QXdNMG80bkp4QnNzb3RaRk5iNVo4T3hUTHpXNFhnT29nY2JaeUU4NzBvX3RtYUg1QQ"
+same_story = true
+holdout = false
+tags = []
+notes = "mesma história nos blocos: most_wanted_entrevista"
+
+[[pair]]
+id = "q009"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMixwJBVV95cUxNaDBUSzVJN2lvM2dHaHdmSEJzcGZGSzdjdnBDZng4OTRSUFpicVJSbzRpcjUwYk94RW9HSmFXRlF3bldVYkQyQXNXWmJmWWo3NDVwUGFqX0RjX0E5NzFrLWFkMng5UTVRVU84cnphUjUwanJ5MmNseEVzbnFWbkFhSXRfdjRVd0NwN3VjUVAwWWVVTXZUeWFjTlU5Y3JHSHdHNUdpT0U5RzB3cVd3dTBvbnhqeFI3NXpGSW0xZTdCUlVKQ0t3MVFjckZNWEFXaGlwbXgzTXBCQUNfVUcwSzV2eUtvdnlzeUowRjhVMTRpeFRyNzVtTjVqcGFTZGxRZXVhWVRfRjROTEtST3FaT1BPejAtSHotT1NveTVKTC1jS0ZlYlp4RDBtWTV4R3JxTHFUWlF2VlpWelZ4VDJjQmdtd3UwUGxXNFk"
+b = "gn:CBMivgFBVV95cUxPczhFb3VmYkxaaGRXaXd3X3IwemhlOHFDWU1QTk5sN012cGdYYWY1dXh3Ykxta0RHVGp6Zmx0TjEzWkd4eE9sQ3lkTXdPWHVDT3BoVmE1ekF6OUtoVUxoZ1JWMzdRc1pxSkMwa0pncmxJbnhVdVFnY0ZhV2ZNbjVEcHlyc1VBOWdKLXBWYTl6NHZLRERsUUVZWEg5LS05Wnl6ZEZEb1lsM09raDRjTy00OV83SnYtcnkyM0NOSmxR"
+same_story = true
+holdout = false
+tags = []
+notes = "mesma história nos blocos: most_wanted_entrevista"
+
+[[pair]]
+id = "q010"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMimgFBVV95cUxNb1ctS2wwQk1OVm9vUnJnVGliQ0RsdlB2LS1mWFNRR3dCQU8zTlJ6andtNF9RcWRmenpXSXJKLTN0TGpuXy1pT3VFUDM5d3hab3lPYjFrb25lUG8yUWpXSDlfbzdiZVFoeDdDUE01aWpicm5vZEdjZkduV3FVZUtNb2RzdFEyVDhEYnNoOVVhaEpNTTFseWt6LUFB"
+b = "gn:CBMinAJBVV95cUxQNXZkS2hTQy05R1ZuUDJGMjI3anZmdDczWnE0alhTeXNJcXBvcjJvLVZGREdkX01UQWNkemNUSDlUYWl5VVBYVFExcGtKVHZMclZsVWd5cERhQ1ljNDMyTjdxcnFvdlZ0b3kyTGgwOExRZ1B0eVdCYjhha2ZST2VMTVZoeUV0SDFHa2ZoNmNaay1XS1ZnMkNmSl9NVkJrRWRwMGtwMzhtQmx4RmxhbjZ0RUk5Mm9WaTBkY1k4S1VUS0dtVmxPUElYamdUWE9jQ0lkM2RKMGJJaDgyeGhQeTJKdEItaldjUmhWckJhSTJGS2tDUXV6ZlZRaGlHQkQ1clpvLWJQLURGZW1RRmlTN0FUekYwRlVPN2VLaHo5SA"
+same_story = true
+holdout = false
+tags = []
+notes = "mesma história nos blocos: most_wanted_entrevista"
+
+[[pair]]
+id = "q011"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMi0AFBVV95cUxOYmtoVW5PNm8ySWw1TkpHUTI2eVdyQUZETV9XZFJhUnZnbWUxNTk5dGFiYThNV0lSMW45d3o4Sy1ZdHZCX011Nnpjd3Y5R2RUMHdrWGE0aDlZTHRmLVg4cGQ3cnRTczU5QkxFekpndWtDYXlNSDhuQVZJejgtMGw3Mm1YMmVxRldUcTdSM3dINk12VlNINF9ETmtlWm5JUHJPWTJLWExFYmdyTzhlVlFFbjAyMVlCeS1ZcmVnYmdRemxVazJUY2IweEx6V2JTelZ5"
+b = "gn:CBMiiAFBVV95cUxOajlxb2F4eE9kT3U3Tk81d0lKQXFuUktoRXFBbGdCaFEyNzBzWGVpN3dURnlDQTNqMzgwTXVWU0J1Y0VpZld2VjFKLUpXenY2ODhuOE1lbEQ0MG9OZXRXUDFldUdzUU85N01PQm53bF9ic0lvcUNsQjR1aFJvRk5TdGRkSGhyUlc3"
+same_story = true
+holdout = false
+tags = []
+notes = "mesma história nos blocos: dos2_crossgen"
+
+[[pair]]
+id = "q012"
+topic = "divinity"
+stratum = "semantica"
+a = "gn:CBMingFBVV95cUxNTmpNZjBPallpQ3BSbnF3bDEtT25qSXNOZGhJMFVrX3V1b0twZHlCUXh1ajlxOVdSSC1jdkpqRmNNTXNFMnY3cnc2TGMwNTEwaVR2NE5hbmNuMlNNdUp5Ql9jVnB1WVpBTjcxNGtQNHhmUnFuYWZzdmxjblVkckVOcElBQjJzOUI3S2tkaV9iOGZqelZ4YUpyQjRWNnBpZw"
+b = "gn:CBMiYkFVX3lxTE0yRElVWnFSb3lhaVVISEVuc3RJemhLUFg4clFleFFTZkktcGxMcXZMbHRNMFpMcXFLVzZZcUJETFFzXzl0TkpBcktubEZaN1RoUk43WmdTaDVhTmRwaFg4YlR3"
+same_story = false
+holdout = true
+tags = []
+notes = "histórias diferentes nos blocos: pax_east_gameplay × primeiro_companheiro"
+
+[[pair]]
+id = "q013"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMiakFVX3lxTE82cHhiZXRMSXdQNFFSd3ZLOG9INkw1RmJBZ0hrVXBVX1BOU243Z05feUlQbkpfMmZDOWhzN2xyUGdpWDZ3bjA0ak9WTlBIbTYwZXZ4YzBubmE5QkpMajNTTkdpdDZxci1vWXc"
+b = "gn:CBMihAFBVV95cUxNTnNvRV9wMDFSc0hFamZSWDRIcWhoT0w5WDdEZWVVTnNrLUw5RFVpRXJldkFIbXVjZWs3VThzYU96cnFSa3B5UFRKcjFvcTI3eXBpSC1QbF82SjdRRWFPVDBsNEJydUE0cFJieFhHLUNKUkIzSEEzQlgwMGNyRkJaNjd4bmQ"
+same_story = true
+holdout = false
+tags = []
+notes = "grade da série 5 do UK"
+
+[[pair]]
+id = "q014"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMikwFBVV95cUxQNENYNlp0NXV1NUZYTFBkS3ZOdVlfTkNqOEUwb0ZrcWltNk1lTy1yMVdkRVJEVDBGd1JIc2VVQWt4cHF4WkJYdXAyT0V3RHdTLVNlSTVJRERneXVrWmtSbURRdWlVNmVVVk42Q1pUUVBwTlNURkI5TWFfc296YzFxcl9aRmdRVm1WOGRNTGVyUVBaUE0"
+b = "gn:CBMingFBVV95cUxNXzRId3dPeG5VLURJTzd3Tlk2TVJENzVQT2ZMdWZycWFjejg4eTRucmdhaTM1emlSQnkyazBRMHJoRkFPbU11b3JaTjI5VWtfQ0Fma1JMdERJZmEtYjVwY1ZOOWlQZFlOZ3BLNlQ4Qkl6dm9mSUhJME80Y1Q3TWR2b0VkcjFhbENhTzIwY1dlQmQtdlZWa3gtQ3MtdnJxQQ"
+same_story = false
+holdout = false
+tags = []
+notes = "assuntos diferentes da NBC"
+
+[[pair]]
+id = "q015"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMijAFBVV95cUxQUVY4ZVc1alFRQTF3cEhlQ21Rd1pTdEw3X0dqX0V5OWM4RFJfendpd0dBdGNBam5HRkJPbU5aYzNOQWVkbU5WbUlnSWpOZXlPdGFVcnEzMW5XOFRKUnU2UzA3U21VQ2pUSncwNkZGNGNjZjA1bU5VTVQwYW9yWjBWWUVxMG5LVkpQSFFvWg"
+b = "gn:CBMiUEFVX3lxTE1rZEpwV2E3WWxpZEFCbVBPOHpVaGRtRzFOZm1zelROaVozcFlHNFpJNDViWTNNYmNQblNZSENRWmR2eG9NWkJIekxGWVF3clJG"
+same_story = false
+holdout = false
+tags = []
+notes = "estreia do UK × prêmio da temporada dos EUA"
+
+[[pair]]
+id = "q016"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMiigFBVV95cUxNRG11UUhFZGdFSE9KWnBkZlJ2cjlGVmlSSUJ0amVvTDZoS1A1T01xVF9JSDdXbV9lTEdfV1hKUFNzcDhDUWh5aWxCeW05aUFWLXFzM0FuajRhU0ZtQi14V1UwMlBHYnJJdVpzRUtqUXBZSEhzazlGVS1VTEhnMnUxaVR5cTBGSHgxX3c"
+b = "gn:CBMifEFVX3lxTE5lLVpPcnhQM3NpZVVZV2x1dXJyM1RRLVgzRnpMblhJc2RmcFE5X0NVQnd4cU84MDRjTnFLSUl2WUYtQnpxaWxHQy03WVFkLThjZ2Ryekl0VV8waE5oa2pzR0hOR3BQUXFrLV9kWC1IXzdsSm9STWw4YzNBa1A"
+same_story = false
+holdout = false
+tags = []
+notes = "matéria-resumo × análise do elenco dos EUA (regra da matéria-resumo)"
+
+[[pair]]
+id = "q017"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMihgFBVV95cUxNWE83OHk2ZjZQZS1HUi1zZGwyaUN3YkZxbXdzQXhKTjdmZXg2WHNRZFgtYzFYSDh4dnplVDBpMkJmdG5EWHVoZE00UVdmcWNLSWVHRV8xNzFhS3VzQWoxaTVDTnVrMjNZZnpHZEpjbURXT0diSFZaUllIN2NubE9CaUlxb0NMZw"
+b = "gn:CBMiggFBVV95cUxOU0lxelVyMFRJUnZoUGV3TUxhVHdRNlFGYkNnV1JqWVk3YUNWS3JobE14alJBYnZTRURZRUhoVFFLTkJQcWhONGsxd2JneUdCNmRsMzc3bUl4amhUZklaZnJMUHktYkZfd1Zmb0dLVW5Jd3RVUTdXYmdLaW8wYUlZMVRn"
+same_story = false
+holdout = false
+tags = []
+notes = "página de programação da Irlanda × trailer dos EUA"
+
+[[pair]]
+id = "q018"
+topic = "traitors"
+stratum = "semantica"
+a = "gn:CBMia0FVX3lxTE5YOElWMEdHUThWVGltOTJ2blRJQ2JFd2tHQldBWk4yc0pXc1dxZkcwRUtVU3ZrSGk1cUFjVnFWTzRDNzZudlU5b1ZqYXRINjVHSGN2b3RzU3ZfVEVTdzFLNEhqemJTTklPd2N3"
+b = "gn:CBMimAFBVV95cUxNamhQTnliWU56andYbjNpaFM0dkhrQUZ5cVRCSVFXWnp3SE5WV2pkVTJGN3dFWVJ4MVl6MHhaSXd5eWRZbVhmaU5LUGZWWEEtLUJEQTBJaWVPbXFxV2hMRDhDa0JxU1pCWHYtNHAtT0dZUDYyQkRfRG9UOUl2RDNXVExCRjdYZFRtazNjQnl2U3ZwbjlkQ1ZHcw"
+same_story = false
+holdout = true
+tags = []
+notes = "matéria-resumo × trailer (regra da matéria-resumo)"

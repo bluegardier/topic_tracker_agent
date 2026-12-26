@@ -35,10 +35,11 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   do link (opcional, ~2,5 s/link), download de página com robots.txt, transform em Python (URL canônica, trafilatura),
   relatório de cobertura e CLI `tracker.cli`. Números do teste em `docs/dados/fontes.md`.
   Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
-- **T1 começou**: golden set criado e rotulado pelo Claude (159 pares + Divinity inteiro agrupado) e baseline
-  lexical medido (F1 holdout 0,62). **Só notícias em pt e en** (decisão de 2026-12-26), em `docs/dedup/golden_pares.md`. Próximo: embeddings Gemini no pgvector.
+- **T1 em andamento** (Claude): golden set (158 pares + Divinity agrupado), embeddings Gemini no pgvector
+  (`tracker.cli embed`) e lexical × semantic × hybrid medidos. F1 no holdout: 0,60 / 0,63 / 0,67; precisão ~0,50
+  (`docs/dedup/golden_pares.md`). **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (6, `categories-v1`) definidas, com golden e baseline de regras; classificador no T2.
-- 53 testes.
+- 59 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 

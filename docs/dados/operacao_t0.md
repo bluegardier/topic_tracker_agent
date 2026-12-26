@@ -60,3 +60,11 @@ uv run python -m tracker.cli report apex              # grava em saida/t0_cobert
   a janela que falhar fica com `error` em `raw.fetch` e é tentada de novo na próxima coleta.
 - Resolução do Google News usa endpoint interno: se começar a falhar em massa, ver `raw.gnews_link.error`.
 - Busca do Google com 100 itens = cortada; o relatório conta quantas. Solução futura: termos mais específicos.
+
+## Embeddings (T1)
+
+```bash
+uv run python -m tracker.cli embed --check            # testa o modelo (precisa GOOGLE_API_KEY no .env)
+uv run python -m tracker.cli embed [--topic apex]     # só o que falta ou mudou (input_hash)
+uv run python -m tracker.golden.score --method hybrid
+```

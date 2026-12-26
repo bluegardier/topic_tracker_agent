@@ -12,7 +12,12 @@ traria positivos. Por isso o sorteio é por **estrato**:
 O viés de usar a régua lexical para sortear é corrigido pelos blocos de dias agrupados inteiros (clusters.toml),
 que contêm todos os pares de um período, sem sorteio.
 
-Uso: uv run python -m tracker.golden.sample --out data/golden/t1_candidatos.toml
+- `semantica` (só com `--semantic`): embedding alto (cosseno >= 0,80) e letras baixas (< 0,25), excluindo pares já
+  rotulados. São os casos que a régua lexical nunca sortearia; medem acerto e erro do embedding onde ele discorda.
+
+Uso:
+  uv run python -m tracker.golden.sample --out data/golden/t1_candidatos.toml
+  uv run python -m tracker.golden.sample --semantic --out data/golden/t1_candidatos_semantica.toml
 """
 
 import argparse
@@ -75,17 +80,43 @@ def sample(items: list[Item], seed: int = 20261226, quotas: dict[str, int] = QUO
     return chosen
 
 
+SEMANTIC_MIN = 0.80
+LEXICAL_MAX = 0.25
+SEMANTIC_QUOTA = 6
+
+
+def sample_semantic(items: list[Item], vectors: dict[str, list[float]], exclude: set[frozenset],
+                    seed: int = 20261226, quota: int = SEMANTIC_QUOTA) -> list[dict]:
+    """Pares com embedding parecido e manchete diferente, por tópico, fora dos pares já rotulados."""
+    from tracker.embed import cosine
+
+    rng = random.Random(seed)
+    pools: dict[str, list] = {}
+    for lex, a, b in candidate_pairs(i for i in items if i.key in vectors):
+        if lex >= LEXICAL_MAX or frozenset((a.key, b.key)) in exclude:
+            continue
+        sem = cosine(vectors[a.key], vectors[b.key])
+        if sem >= SEMANTIC_MIN:
+            pools.setdefault(a.topic, []).append((sem, a, b))
+    chosen = []
+    for topic, pool in sorted(pools.items()):
+        for sem, a, b in rng.sample(pool, min(quota, len(pool))):
+            chosen.append({"topic": topic, "stratum": "semantica", "similarity": round(sem, 3), "a": a, "b": b,
+                           "pool_size": len(pool)})
+    return chosen
+
+
 def _q(s: str | None) -> str:
     return '"' + (s or "").replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def write_candidates(chosen: list[dict], path: Path) -> None:
+def write_candidates(chosen: list[dict], path: Path, prefix: str = "p") -> None:
     lines = ["# Pares candidatos do T1 para rotular (gerado; fora do git: tem manchetes).", ""]
     for i, c in enumerate(chosen, 1):
         a, b = c["a"], c["b"]
         lines += [
             "[[pair]]",
-            f'id = "p{i:03d}"',
+            f'id = "{prefix}{i:03d}"',
             f'topic = "{c["topic"]}"',
             f'stratum = "{c["stratum"]}"',
             f"similarity = {c['similarity']}",
@@ -107,11 +138,22 @@ def main() -> None:
     parser.add_argument("--topic", action="append", help="tópico (repita); padrão todos")
     parser.add_argument("--out", type=Path, default=Path("data/golden/t1_candidatos.toml"))
     parser.add_argument("--seed", type=int, default=20261226)
+    parser.add_argument("--semantic", action="store_true", help="estrato semantica (precisa de tracker.cli embed)")
     args = parser.parse_args()
     with psycopg.connect(DbSettings().conninfo("agent_ro")) as conn:
-        items = list(load_real(conn, args.topic).values())
-    chosen = sample(items, args.seed)
-    write_candidates(chosen, args.out)
+        items = list({i.key: i for i in load_real(conn, args.topic).values()}.values())
+        if args.semantic:
+            from tracker.embed import load_vectors
+            from tracker.golden.score import load_pairs
+
+            vectors = load_vectors(conn)
+    if args.semantic:
+        done = {frozenset((p.a, p.b)) for p in load_pairs()}
+        chosen = sample_semantic(items, vectors, done, args.seed)
+        write_candidates(chosen, args.out, prefix="q")
+    else:
+        chosen = sample(items, args.seed)
+        write_candidates(chosen, args.out)
     print(f"{len(chosen)} pares em {args.out}")
 
 

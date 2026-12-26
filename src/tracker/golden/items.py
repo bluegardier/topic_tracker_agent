@@ -62,8 +62,12 @@ def load_real(
         article_key(gn, url): Item(article_key(gn, url), slug, title, lang, pub, src, text)
         for gn, url, slug, title, lang, pub, src, text in rows
     }
-    # Apelidos: dois gn_id que resolveram para a mesma URL viram um artigo só (o gn_id do segundo some de
-    # core.article). As aparições guardam todos, então a chave antiga continua achando o artigo.
+    return add_aliases(conn, items)
+
+
+def add_aliases(conn: psycopg.Connection, by_key: dict) -> dict:
+    """Apelidos: dois gn_id que resolveram para a mesma URL viram um artigo só (o gn_id do segundo some de
+    core.article). As aparições guardam todos, então a chave antiga continua achando o artigo."""
     aliases = conn.execute(
         """
         SELECT DISTINCT s.gn_id, a.gn_id, a.canonical_url
@@ -72,7 +76,7 @@ def load_real(
         """
     ).fetchall()
     for old, gn, url in aliases:
-        target = items.get(article_key(gn, url))
+        target = by_key.get(article_key(gn, url))
         if target is not None:
-            items.setdefault(f"gn:{old}", target)
-    return items
+            by_key.setdefault(f"gn:{old}", target)
+    return by_key

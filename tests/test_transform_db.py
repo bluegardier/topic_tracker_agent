@@ -8,6 +8,7 @@ import pytest
 
 from core.db.settings import DbSettings
 from tracker.collect import Window, window_done
+from tracker.embed import DIM, embed_articles, load_vectors, pending
 from tracker.resolve import pending_ids, save
 from tracker.topics import add_topic, delete_editions, delete_topic, get_topic
 from tracker.transform import transform
@@ -160,3 +161,21 @@ def test_delete_editions_keeps_articles_seen_elsewhere(conn):
     langs = dict(conn.execute("SELECT gn_id, language FROM core.article WHERE gn_id IN ('CBMiAAA111', 'CBMiBBB222')"))
     assert langs == {"CBMiAAA111": "en"}
     assert get_topic(conn, "teste_edicoes").queries == [("en", "x")]
+
+
+def fake_embedder(texts):
+    return [[float((hash(t) >> i) % 7) + 1 for i in range(DIM)] for t in texts]
+
+
+def test_embed_articles_is_incremental(conn):
+    topic = add_topic(conn, "teste_embed", "Reality Exemplo", [("pt", '"Reality Exemplo"')])
+    insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
+    transform(conn, commit=False)
+    stats = embed_articles(conn, fake_embedder, model="fake", topic_id=topic.topic_id, commit=False)
+    assert stats["embedded"] == 2 and stats["calls"] == 1
+    assert pending(conn, "fake", "title", topic.topic_id, None) == []
+    vectors = load_vectors(conn, "fake")
+    assert len(vectors["gn:CBMiAAA111"]) == DIM
+    # manchete mudou: o embedding fica velho e volta para a fila
+    conn.execute("UPDATE core.article SET title = 'Outra manchete' WHERE gn_id = 'CBMiAAA111'")
+    assert len(pending(conn, "fake", "title", topic.topic_id, None)) == 1
