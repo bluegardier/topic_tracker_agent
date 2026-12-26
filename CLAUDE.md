@@ -37,7 +37,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
 - **T1 construído** (Claude, 2026-12-26): golden set (158 pares + Divinity agrupado), embeddings Gemini (manchete e
   manchete + texto) no pgvector, histórias gravadas em `core.story` pelo método `centroid-v2` (B-cubed holdout 0,79;
-  pares F1 Traitors 0,85, Apex 0,44, Divinity 0,93), revisão de pares (`tracker.golden.review`). Resultados e lições
+  pares F1 Traitors 0,69, Apex 0,44, Divinity 0,93 com texto de ~80%), revisão de pares (`tracker.golden.review`). Resultados e lições
   em `docs/dedup/golden_pares.md`. Falta: validação do usuário e perguntas de estudo (`docs/estudo/t1/`).
   **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (6, `categories-v1`) definidas, com golden e baseline de regras; classificador no T2.

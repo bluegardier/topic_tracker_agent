@@ -127,7 +127,13 @@ Checagem nos três tópicos com as histórias gravadas no banco, contra os pares
 | Método | Traitors | Apex | Divinity |
 |---|---|---|---|
 | `hybrid-v2` | 0,64 | 0,35 | 0,81 |
-| `centroid-v2` | **0,85** | **0,44** | **0,93** |
+| `centroid-v2` (texto de ~25% dos artigos) | **0,85** | **0,44** | **0,93** |
+| `centroid-v2` (texto de ~80%, depois de resolver todos os links) | 0,69 | 0,44 | 0,93 |
+
+Com mais texto, o Traitors caiu (recall 1,00 → 0,71). Os erros se dividem em três tipos: UK × US da temporada 5,
+matéria "tudo sobre a temporada" × trailer, e outros realities juntados (Sky, Dancing with the Stars). O limiar
+não foi reajustado nesses pares: isso seria calibrar na prova. Próximo passo: mais pares do Traitors com texto no
+dev (`tracker.golden.review`) e só então reescolher o limiar.
 
 ### O que aprendemos
 
@@ -140,7 +146,7 @@ Checagem nos três tópicos com as histórias gravadas no banco, contra os pares
   limiar exige medir de novo.
 - **Apex segue fraco (precisão 0,28):** metade dos artigos não é do tópico (CS2, Halo, guias). Quem resolve é a
   triagem de relevância do T2, não o agrupamento.
-- **Custo:** 1.887 manchetes = ~33 mil tokens; 537 manchetes + texto = ~243 mil tokens (até 2.000 caracteres de
+- **Custo:** 1.887 manchetes = ~33 mil tokens; 1.612 manchetes + texto = ~740 mil tokens (até 2.000 caracteres de
   texto). A US$ 0,20 por milhão de tokens (preço do Gemini Embedding 2), dá ~US$ 0,000004 por artigo só com manchete
   e ~US$ 0,00009 com texto. O caro é o tempo de resolver o link do Google (~4 s por artigo), não o embedding.
 - **Ressalva:** o holdout tem 33 pares e um bloco de 105 artigos de um tópico só. Diferenças menores que ~0,05
