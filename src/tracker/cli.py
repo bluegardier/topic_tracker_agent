@@ -1,11 +1,10 @@
 """CLI do T0: tópicos, coleta, resolução de links, download de páginas, transformação e relatório.
 
 Exemplos:
-  uv run python -m tracker.cli topic-add apex "Apex Legends" --term '"Apex Legends"' \
-      --edition pt --edition en --edition ja --edition zh-tw \
-      --edition-term ja=エーペックスレジェンズ --edition-term 'zh-tw="Apex英雄"'
+  uv run python -m tracker.cli topic-add apex "Apex Legends" --term '"Apex Legends"' --edition pt --edition en
   uv run python -m tracker.cli topic-list
   uv run python -m tracker.cli topic-delete apex
+  uv run python -m tracker.cli editions-delete --edition ja --edition zh-tw   # depois roda o transform
   uv run python -m tracker.cli run apex --since 2026-12-01 --until 2026-12-26        # tudo, na ordem
   uv run python -m tracker.cli collect apex --since 2026-12-01 --source gdelt       # GDELT é opcional
   uv run python -m tracker.cli resolve --topic apex --limit 200
@@ -27,7 +26,7 @@ from tracker.pages import fetch_pages
 from tracker.report import coverage_report
 from tracker.resolve import resolve
 from tracker.sources.google_news import EDITIONS
-from tracker.topics import add_topic, delete_topic, expand_queries, get_topic, list_topics
+from tracker.topics import add_topic, delete_editions, delete_topic, expand_queries, get_topic, list_topics
 from tracker.transform import transform
 
 log = logging.getLogger("tracker")
@@ -64,6 +63,9 @@ def main() -> None:
 
     p = sub.add_parser("topic-delete", help="apaga o tópico e os dados que só ele trouxe")
     p.add_argument("slug")
+
+    p = sub.add_parser("editions-delete", help="apaga o que veio dessas edições, em todos os tópicos")
+    p.add_argument("--edition", action="append", required=True, choices=list(EDITIONS))
 
     for name in ("collect", "run"):
         p = sub.add_parser(name, help="coleta" if name == "collect" else "coleta + transform + resolve + pages + transform")
@@ -118,6 +120,11 @@ def main() -> None:
             counts = delete_topic(conn, args.slug)
             conn.commit()
             print(f"apagado {args.slug}: {counts}")
+        elif args.cmd == "editions-delete":
+            counts = delete_editions(conn, args.edition)
+            conn.commit()
+            print(f"apagado {args.edition}: {counts}")
+            log.info("transform: %s", transform(conn))
         elif args.cmd == "collect":
             log.info("coleta: %s", dict(collect(conn, get_topic(conn, args.slug), args.since, args.until,
                                                 args.source or DEFAULT_SOURCES, force=args.force)))

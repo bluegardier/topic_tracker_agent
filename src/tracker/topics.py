@@ -102,3 +102,38 @@ def delete_topic(conn: psycopg.Connection, slug: str) -> dict[str, int]:
     counts["fetches"] = conn.execute("DELETE FROM raw.fetch WHERE topic_id = %(topic)s", t).rowcount
     conn.execute("DELETE FROM core.topic WHERE topic_id = %(topic)s", t)
     return counts
+
+
+def delete_editions(conn: psycopg.Connection, editions: list[str]) -> dict[str, int]:
+    """Apaga o que veio de buscas nessas edições do Google News (ex.: ja, zh-tw), em todos os tópicos.
+
+    Artigo que também apareceu em outra edição fica (o `transform` seguinte recalcula idioma e datas);
+    artigo que só apareceu nelas some, com link do Google e página. As buscas dessas edições saem dos tópicos.
+    """
+    e = {"editions": list(editions)}
+    counts = {}
+    counts["sightings"] = conn.execute(
+        """
+        DELETE FROM core.article_sighting s USING raw.fetch f
+        WHERE f.fetch_id = s.fetch_id AND f.edition = ANY(%(editions)s)
+        """,
+        e,
+    ).rowcount
+    conn.execute(
+        """
+        CREATE TEMP TABLE _gone ON COMMIT DROP AS
+        SELECT a.article_id FROM core.article a
+        WHERE NOT EXISTS (SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id)
+        """
+    )
+    counts["gnews_links"] = conn.execute(
+        "DELETE FROM raw.gnews_link g USING core.article a, _gone x WHERE a.article_id = x.article_id AND g.gn_id = a.gn_id"
+    ).rowcount
+    urls = "SELECT a.url FROM core.article a JOIN _gone x USING (article_id)"
+    conn.execute("UPDATE core.article SET page_id = NULL WHERE article_id IN (SELECT article_id FROM _gone)")
+    counts["pages"] = conn.execute(f"DELETE FROM raw.page WHERE url IN ({urls})").rowcount
+    counts["articles"] = conn.execute("DELETE FROM core.article WHERE article_id IN (SELECT article_id FROM _gone)").rowcount
+    conn.execute("DROP TABLE _gone")
+    counts["fetches"] = conn.execute("DELETE FROM raw.fetch WHERE edition = ANY(%(editions)s)", e).rowcount
+    counts["queries"] = conn.execute("DELETE FROM core.topic_query WHERE edition = ANY(%(editions)s)", e).rowcount
+    return counts

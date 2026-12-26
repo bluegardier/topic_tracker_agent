@@ -156,7 +156,9 @@ def link_articles(conn: psycopg.Connection) -> Counter:
 
 
 def refresh_aggregates(conn: psycopg.Connection) -> int:
-    """Datas e veículo a partir das aparições. Prefere o Google News (pubDate, nome do veículo e manchete limpa)."""
+    """Datas, veículo e idioma a partir das aparições. Prefere o Google News (pubDate, nome do veículo e manchete limpa).
+
+    Idioma = o da primeira aparição (o mesmo critério da inserção); muda se aparições forem apagadas."""
     cur = conn.execute(
         """
         UPDATE core.article a SET
@@ -164,6 +166,7 @@ def refresh_aggregates(conn: psycopg.Connection) -> int:
             first_seen_at = agg.first_seen,
             source_name   = coalesce(agg.gn_source, a.source_name),
             title         = coalesce(nullif(agg.gn_title, ''), nullif(a.title, ''), agg.any_title),
+            language      = coalesce(agg.first_language, a.language),
             updated_at    = now()
         FROM (
             SELECT article_id,
@@ -172,7 +175,9 @@ def refresh_aggregates(conn: psycopg.Connection) -> int:
                    min(fetched_at)                                                   AS first_seen,
                    (array_agg(reported_source ORDER BY fetched_at) FILTER (WHERE source = 'google_news'))[1] AS gn_source,
                    (array_agg(reported_title ORDER BY fetched_at) FILTER (WHERE source = 'google_news'))[1]  AS gn_title,
-                   max(reported_title)                                               AS any_title
+                   max(reported_title)                                               AS any_title,
+                   (array_agg(reported_language ORDER BY fetched_at) FILTER (WHERE reported_language IS NOT NULL))[1]
+                                                                                     AS first_language
             FROM core.article_sighting
             WHERE article_id IS NOT NULL
             GROUP BY article_id

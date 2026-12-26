@@ -9,7 +9,7 @@ import pytest
 from core.db.settings import DbSettings
 from tracker.collect import Window, window_done
 from tracker.resolve import pending_ids, save
-from tracker.topics import add_topic, delete_topic, get_topic
+from tracker.topics import add_topic, delete_editions, delete_topic, get_topic
 from tracker.transform import transform
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -29,14 +29,14 @@ def conn():
         c.close()
 
 
-def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12, 1, tzinfo=timezone.utc)):
+def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12, 1, tzinfo=timezone.utc), edition="pt"):
     (fid,) = conn.execute(
         """
         INSERT INTO raw.fetch (source, topic_id, term, edition, window_start, window_end, request_url,
                                fetched_at, http_status, body)
-        VALUES (%s, %s, 'x', 'pt', %s, %s, 'https://teste', %s, 200, %s) RETURNING fetch_id
+        VALUES (%s, %s, 'x', %s, %s, %s, 'https://teste', %s, 200, %s) RETURNING fetch_id
         """,
-        (source, topic_id, WINDOW.start, WINDOW.end, fetched_at, body),
+        (source, topic_id, edition, WINDOW.start, WINDOW.end, fetched_at, body),
     ).fetchone()
     return fid
 
@@ -140,3 +140,23 @@ def test_topic_queries_roundtrip_and_delete(conn):
     assert counts["fetches"] == 1 and counts["sightings"] == 2 and counts["articles"] == 2
     with pytest.raises(LookupError):
         get_topic(conn, "teste_apex")
+
+
+def test_delete_editions_keeps_articles_seen_elsewhere(conn):
+    """Os dois artigos aparecem em ja (primeiro) e o primeiro também em en (depois): só o segundo some."""
+    topic = add_topic(conn, "teste_edicoes", "Edições", [("ja", "x"), ("en", "x")])
+    xml = (FIXTURES / "google_news.xml").read_text()
+    insert_fetch(conn, topic.topic_id, "google_news", xml, edition="ja")
+    only_first = xml.split("<item>")[0] + "<item>" + xml.split("<item>")[1].split("</item>")[0] + "</item></channel></rss>"
+    insert_fetch(conn, topic.topic_id, "google_news", only_first,
+                 fetched_at=datetime(2026, 12, 12, 2, tzinfo=timezone.utc), edition="en")
+    transform(conn, commit=False)
+    langs = dict(conn.execute("SELECT gn_id, language FROM core.article WHERE gn_id IN ('CBMiAAA111', 'CBMiBBB222')"))
+    assert langs == {"CBMiAAA111": "ja", "CBMiBBB222": "ja"}
+
+    counts = delete_editions(conn, ["ja"])
+    assert counts["articles"] >= 1 and counts["queries"] >= 1
+    transform(conn, commit=False)
+    langs = dict(conn.execute("SELECT gn_id, language FROM core.article WHERE gn_id IN ('CBMiAAA111', 'CBMiBBB222')"))
+    assert langs == {"CBMiAAA111": "en"}
+    assert get_topic(conn, "teste_edicoes").queries == [("en", "x")]
