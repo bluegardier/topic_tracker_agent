@@ -88,4 +88,4 @@ def test_real_keys_resolve_in_db():
     missing = [k for k in keys if k not in items]
     assert not missing, f"{len(missing)} chave(s) sem artigo, ex.: {missing[:2]}"
     data = tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))
-    assert sum(len(s["members"]) for b in data["block"] for s in b["story"]) == 256
+    assert sum(len(s["members"]) for b in data["block"] for s in b["story"]) == 212  # só pt e en

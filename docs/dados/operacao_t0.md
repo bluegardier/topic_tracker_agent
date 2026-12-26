@@ -13,14 +13,14 @@ uv run pytest -q              # testes de banco pulam se o Postgres não respond
 
 ```bash
 uv run python -m tracker.cli topic-add apex "Apex Legends" --term '"Apex Legends"' \
-    --edition pt --edition en --edition ja --edition zh-tw \
-    --edition-term 'ja=エーペックスレジェンズ' --edition-term 'zh-tw="Apex英雄"' \
+    --edition pt --edition en \
     --request "acompanhar Apex Legends: temporadas, eventos, balanceamento, esports, polêmicas"
 uv run python -m tracker.cli topic-list
 uv run python -m tracker.cli topic-delete apex     # apaga o tópico e os dados que só ele trouxe
 ```
 
 - `--term`: buscado em todas as `--edition` (padrão pt e en). `--edition-term`: só naquela edição.
+- **Decisão de 2026-12-26: só pt e en** (en-gb também é inglês). As outras edições continuam no código.
 - Edições: pt (Brasil), en (EUA), en-gb, es, fr, de, it, nl, ja, ko, zh-tw. Chinês = Taiwan (a edição da China
   quase não traz resultado).
 - Termo entre aspas = frase exata. Rodar `topic-add` de novo com o mesmo slug substitui as buscas.

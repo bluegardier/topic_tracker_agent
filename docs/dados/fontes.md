@@ -41,7 +41,7 @@ Números medidos entram aqui depois do backfill.
 | Busca | Itens | Observação |
 |---|---|---|
 | `"The Traitors"` pt / en / en-gb | 45 / 100 / 100 | en-gb traz a versão britânica (BBC, Radio Times), diferente da en (EUA) |
-| `Divinity Larian` pt / en / ja / zh-tw | 50 / 100 / 19 / 12 | em zh o jogo aparece como 神諭 e como 神界: termos extras |
+| `Divinity Larian` pt / en / ja / zh-tw (ja e zh não usados desde 2026-12-26) | 50 / 100 / 19 / 12 | em zh o jogo aparece como 神諭 e como 神界: termos extras |
 | `Divinity Larian` zh-cn (China) | 2 | edição da China quase vazia: não usada |
 | `"Apex Legends"` × `エーペックスレジェンズ` (ja) | 61 / 44 | os dois nomes aparecem nas manchetes |
 | `"Apex Legends"` × `"Apex英雄"` (zh-tw) | 7 / 41 | em chinês o nome local domina |

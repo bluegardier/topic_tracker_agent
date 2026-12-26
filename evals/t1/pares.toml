@@ -180,77 +180,11 @@ tags = []
 notes = "tier list × guia de arma"
 
 [[pair]]
-id = "p017"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMilwFBVV95cUxPcGl0NjdsQlZHMFJZQWpKU1pnSjBVcVg0cF9zOGlaQktPTEJUMUVpOTI2MUFVNS1vRDNEN19EaWNaMHhybllwMG40cXR6czl4SVhOeV92cXZCaXRSLWVjSGpyMW40TzdLakdhVnBDY0xnM1AyZjlUZnJzOFFCY25UeTBkcEJsdWxpSG5MR2wtcGYxbTJBelh3"
-b = "gn:CBMiW0FVX3lxTE4tRkhpZU16QzlCRWhvRnFsRGNCczk0bW94RjVET2UySXhFN3lHZDRuUkg2Zk5TUEpramRfQm5kZXd1OFYyNEdkMmdOMU9kaUlEOGNVUTRTUUVRdlE"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p018"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMiX0FVX3lxTE5UQzRCSlBJQ29IZjVncWZqUm9Hb29RNWdkMXZZenZSdE5GRUczbWJoQkFwNXhOa291Q1pzNkw2STlvcWJ6Tm9YVnQ0TUlVZmxVLWtkVkVGRHNDUUFPUHhR"
-b = "gn:CBMiqAFBVV95cUxNZUN6OHo2YVdRdXZXY0syRDhWVVF2SFRnQzg1OENjWF9YcTVHVmVvWHVoWVVmX2FhY0dJN2xCZjNVTnpqOXBuNl9TSmFYa1p3Vi1PMjJ0TWwyYWVERE43SDduV0FPMkhFLUp6cTd0OGx1ekprTmhCYmR4VGVleUxFZFQzYkVYLXhOV1lTcDRnbHVOMnRCTmF1Q3pJMEY1SFRXLUU3aVk4NDjSAa4BQVVfeXFMT1RYNElETWpFMjJvYkdocm1ycTJZQlRVc1FwUnh3WkJ1SGFIX1FWMEdlNEdjb2d1czlpXy1Jb3psTlphVlBJU2F3NktJZnJlNEdQSnZlY3EyaXlUS2xtdEVSRzQtUUhkcGZEd1JNSWNOUW9PZW8tbnNOYXBoeEp0dkhYYkhDaEw2Ulp5bnZadFVFMS1vVmwtSGgxTGlsZkVwbGhya2JuZG1HQ3JrTTBn"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p019"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMiW0FVX3lxTE5mUWJFVHhZZGhraUtQQnpKTnMyVFUtMVZjR09fU1VJWlo5aUNsazVoTTAyLUVuQ0hETWpKcGxLeU14SFNqRFFBNFB0cUJDbmIyQ2RVNGY4NlNQWTg"
-b = "gn:CBMiZEFVX3lxTE1Rai1nTE81amVadFl6eWdpYUFaMkVWZFBxNDRvM29RMFlxRWd1SmZBMlZsV05QTjBsenZ1R1hBZTl3ci1jYjFnbWJ5bTJMMkhZUlAtUXdYX3NLZ2NyRnI2WmN2cVQ"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
 id = "p020"
 topic = "apex"
 stratum = "idiomas"
 a = "gn:CBMijwFBVV95cUxOSGlyclpNaU9faXBzLWFqREt1amxBRC12cE9SWW1qZ3FXdG1YYUFvamlheTdab0w0UlJvWTk2Y0xVYUZWNW0yMXF6ckJJRjVXYkwtSk1MSk1TWFdnRUl0SEZLeGhGYnpvb3Y0emY5SU9xb2d1SjJhZWFOZFl6Y0dzZEJuRFg5anJrS2NQVjJVbw"
 b = "gn:CBMiaEFVX3lxTE1EX2ZuNEQ4WmJYTzVhdEVsbHJWNHVrZXRnTjZ3S01yMmtGOEd5UGdaaUpxOWo5TFkxdnNwREVaaVpaRmstT09LOEpZeFoxcHE1ODhuVTNZSGV4cGtZYlYtU2NyYXA5b1hX"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p021"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMiakFVX3lxTFBiN1RvQkRSVzMwZXBqOE5RYjdtM3VfZ19uZTJzSFgzaUdHR2tpbWxVSVVnTm1RWExXcDlaT29FYUtLRnhCZkJ4Z1NRRnp5S0FYTWFrNDlibHA5VnAtYWlIUUpyVmhYR2M3TEE"
-b = "gn:CBMiqAFBVV95cUxQdWhkYm1teGg2QU05aDNEck5pSXpjbW1ld0pnazZ4WVczWk16X0QtYnVrRzBHcC0yZXJ2czdXYWFJQ19NZ200MGFhUmd6N0ZIQk1FMzNtbkxMRTJEUzd2VlJmeVJZVzdlOXlVaWVnMDRkdzQ5OGNYSXVXS2dpS0FFajh0blJlY2Y4UzNzZXlaWUZZN2Z1ODBQamphTkh3NmQydDFhWTZNRlU"
-same_story = false
-holdout = true
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p022"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMia0FVX3lxTE9MSVplMlBrV1Etb2FHWG5sNi1JazVjYURiYW1XMExndTBqdDlmTUJmUGZ4d19ZSDE2THd5dzAxdEJ6OHpDOFE2UkdZZEU3a0YtOFJvRWpiZ1FzRVZaLWp6VGZWYk10cEl4UEJV"
-b = "gn:CBMiR0FVX3lxTE90ZGQ1Wk8zNHk2X0x2SkZHS3dzZkprb2ROYU53MzJGOFdvdXhNWnRWZU5YcW82dC03ZnpzSm9IT3k1c3RDM2E4"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p023"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMidkFVX3lxTE1xX2Z0ZVd2MXYxcC1rS2Z6amd3RGF5QmxabzNCQ1NTNG93OTJGUm53anJJTUg2c1lVVE5lcjljNGNMZVJFWlRUSjdtQjRsQTMzalhjay1YcGJEbnBXcW9ldEhUaXBJdG8wRm10bFloNVUyVWFsMHc"
-b = "gn:CBMi_AFBVV95cUxOTVdoRXNWQ3NZN01FWV9EMTFDN0h1ckE5Um1nZW0tendVRzhjekNOd2p0TlE2Z1JpcUtyMVhYdzRmWXM2Q3RST2NvbkFDd0h4Qm9saEZaVkl6QXRvdlE1b0s3cE1MREtoR1FFRUdhak1INF9RTnI0d09IbHZJUjNmeXNtYl9ETG5mNnNUQWluYjlFVkpzNkt2VnVRVTYxODNzTlJHQjZ2RTJqekxHU2EwTUFaVzJ1UWdYQm1CcXFnUk42blEydHdCLXBMbGQ3REFXODExVU52OHA5eUt4cjZMV2g1YWpsTnJfX1NzeUtETUlicjVsanBoYzN4OWs"
 same_story = false
 holdout = false
 tags = ["cross_lang"]
@@ -266,83 +200,6 @@ same_story = true
 holdout = false
 tags = ["cross_lang"]
 notes = "Methodical Games assume Halo, en × pt"
-
-[[pair]]
-id = "p025"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMiY0FVX3lxTFBJM2tCQ3gyTXhhTEVpd2JmZnktR0NaNnY0Wkp5T3UyMGZQZExndkJhRjRFaExVLVo3MHo4Xy10R2huQWRZaUVCQ2d0MlFHanVnd1NyWFo2elB3cG9SRmFadzh0WQ"
-b = "gn:CBMiU0FVX3lxTE1ZTXVQcllRMjFhNTJTNlV2R19GMC03Ml8zWV9QMGRuVVpQd19yNUVLZUlMTHhndlgzeU1lbWFNUnM5OUR4VG96ZnB0UGZpTVpOQndz"
-same_story = false
-holdout = true
-tags = ["cross_lang"]
-notes = "listas de códigos de jogos diferentes"
-
-[[pair]]
-id = "p026"
-topic = "apex"
-stratum = "idiomas"
-a = "gn:CBMioAFBVV95cUxOMWxjbWgyaGgtN0VraldvbkhGOV9idHZVb1Q1cTdjRlZtbFdpV1U5Mi1uZTNTMzVqVDRvcEtBV1pWb1RFaVpZMF9EbmkxRUVqeERCUzVzX3JVVWNIZS1DSTFNZFZJNV95c0pzbW1WWjhFbVdTNFo3aXRQQTh2LXF1dXhDNTdTTXJnOVhXV1gyUHd0Q2x1SU5zR29rS01vX2N4"
-b = "gn:CBMid0FVX3lxTFA4SkNBR1hJZ3ZZOW0tOTBJQjRKRjlrRzA5dzhvWl80ZmJSV08tbm5pbzlDcGpYOGFHWTBwQklUdHVYSWg4Ny1MV1J4U2ZZQ0c5RURfbXJEUGVRaXE4aGI5T2xnV1BBRUJTcGpjcmVTZ3RLc0IyaGFZ"
-same_story = true
-holdout = false
-tags = ["cross_lang"]
-notes = "Methodical Games assume Halo, pt × zh (《最後一戰》= Halo)"
-
-[[pair]]
-id = "p027"
-topic = "apex"
-stratum = "idiomas_sem_gancho"
-a = "gn:CBMihAFBVV95cUxPS0xmLURyWEFXcnF2bDlIbUpNMzdndlVrV1o1cUM3dldxSnNwTjdkS0EwVE1SUlBaUzZlUEJ4ZkVtR3Jhc2ZuVVhvTmdNSDFDZF8zMXB4bWxjbnlMODMtU0lXZ2hSUENNNWJtZEFVZTdwUVFXUWtrZV9Xek1TZ3lOZVVPeWE"
-b = "gn:CBMiR0FVX3lxTFByZEc2M1Z3czk2ZEZfWjQ2QUVTa0wwYm8tdnZWTjNmTmpiNjJfRUxFT0xwbk9UampBQnlTSmZacXNNZ3oxUjh3"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p028"
-topic = "apex"
-stratum = "idiomas_sem_gancho"
-a = "gn:CBMikAFBVV95cUxQMUpxOW9SUDJoenVvdFcxRzlqMHJBLVNleEpkemN1cGJ3cEw4ZDlwOTJDVUMwTE9uU0FVQmcxNl9zVENTQ3JwN0J2RERWYlJGS2prWGJoQTUtelVyM0J0SDZjV2ltY0VfOTVUYnJITVFucjBPYmo2cC1lYkxMSG5tdllFVUVwVC1MR0ozUDFpRDQ"
-b = "gn:CBMihAFBVV95cUxNOHFsN29rTkhXM3p0R2xrQmxkUHFPYW9WcWFWZk9CMGJlc0ZZTG1wS2R1S2E4TUc3cDI5SVFxLXNYY1NjNUdhNmZmRnMxcllsdE1fcHRaUjBkdTRqMTJHaDhGVFZhLXd6bmJvb0picVgwRWtPczh4Q3Y3dDJpRVd0eHhZYmg"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p029"
-topic = "apex"
-stratum = "idiomas_sem_gancho"
-a = "gn:CBMia0FVX3lxTE9Yd1M1SU9CS0FrbV9tWFVldVZHSm1nd005c1gxMlB2Q09rOE9pTkYxZzBXOFlzWWctS0lYcEdhTXZ1OUxjbjBCZTM5M1BPcW1VUDJ4YWhndS1DUEZTRFF2MllEdERFQzZ5SW5Z"
-b = "gn:CBMiwAFBVV95cUxNYWZ5cjllNEV5WTdNT0xfZkxrQjhBUmJ4WlQ4Z05MVXdscnVJdzd1TTRscG9qbE84MUx5OHBaWktTRFN6b1RhbmRqaUVUZDc3c194bjd2RVlKNDdDbnhkTy0xU2JVQ1J2MXRWZDhYZlJpeFB1WldpLVU4clFULVhlNkhMY1k0Q0xfMVM1MjRucnhPSG9XRW1xeHk5Mm0xTWRpNWxMNDhwWThRTWxyYzFtNnpsZFZiZnJaNG9lQ2ZQNng"
-same_story = false
-holdout = true
-tags = ["cross_lang"]
-notes = "assuntos diferentes"
-
-[[pair]]
-id = "p030"
-topic = "apex"
-stratum = "media"
-a = "gn:CBMiSEFVX3lxTE5IUlNsZVRfLUtZODFib2dYSzBIeHMzdk56UDNhaGJ0OXl5RklnR080akhmbGRCMWM3SmQzY1BiOGxlOEdqaFpYbw"
-b = "gn:CBMiwwJBVV95cUxPSDRxSkU4UUhidlRseHB4SlppSWdQTTdCd0JWdkJqYVVIclYwQmNESjNaMXpmSmVCSy14ekJsUWxoRWNScWQyRTF3R0dOWDdhYk9pWUY4RFdFY2hHOWZlc3VaVjFGekRMamtSUGtxTDJrUGhPcDA1ZXhvQ01JejdmUEU5S3Fic2tUZ2N6bVhqTGRIWjFlRWx0dGUxdEtWN3Q2UVVNMDJPbU93ZjRuQmU4dm9VN0MyZVY5TGJER0Z4VjllbzI2blVMaE9BMlA5QWhyajNydVlaYllTYTJDM0NMTDdGNF9KU3gzMEdjMHNVcVFkc19HRnA5TDdVWEZhNElLUGxwYUMxbHkxM3NibERMdFFsZGQ4LUkwOWdXRmZPcVhERVdzYWdWaFI1ZUE2REk3YS02ei1vSTFmOHVrYW9hdmxCWQ"
-same_story = true
-holdout = false
-tags = []
-notes = "mesmas notas de patch (C.A.R., Nemesis) em dois veículos japoneses"
-
-[[pair]]
-id = "p031"
-topic = "apex"
-stratum = "media"
-a = "gn:CBMiR0FVX3lxTE1WQ0JSbHFWQmlrakNEU3Jjdl9fUVNZYmpSajBncWQ3SDg2NUdmSVRrUWhacGMwa2ZSQ1VRNDFzYkthMHpYaFZJ"
-b = "gn:CBMiR0FVX3lxTFBIMS1XT2JSLUpWOXg3X0prbzhnYmVfdzVyakR5bm9aX3JmTWxhX0ZIS2RuYUwzSjBldU1xdlpqNWg4LWk0RU1n"
-same_story = false
-holdout = true
-tags = []
-notes = "fichas de jogos diferentes"
 
 [[pair]]
 id = "p032"
@@ -365,17 +222,6 @@ same_story = false
 holdout = false
 tags = []
 notes = "tier list × perfil de personagem"
-
-[[pair]]
-id = "p034"
-topic = "apex"
-stratum = "media"
-a = "gn:CBMiW0FVX3lxTE00UnVxaGY0SFVqVFFOZ2xGaW1lODV4QmlwaW4xYm8xVmI0NHNPT2hHbW1XQVlFbkF6emVrbjQySUdSRVNfTm1QcTJraE1rMDA2V240N2FoMlh3cUk"
-b = "gn:CBMiT0FVX3lxTE1HUDVhcXhWbzl6VHA2aUlrV0xFQzYzSlgtS2JnSlgxQnNvSk1uUmtxazJvNThSZ3NaY3VKUTJJcDVkMUhPdDFDd2JWZkJROEU"
-same_story = true
-holdout = false
-tags = []
-notes = "anúncio do mesmo torneio (INZONE Community Cup 3) e press release da produtora (confiança média)"
 
 [[pair]]
 id = "p035"
@@ -675,17 +521,6 @@ tags = []
 notes = "mesma história nos blocos: most_wanted_entrevista"
 
 [[pair]]
-id = "p062"
-topic = "divinity"
-stratum = "idiomas"
-a = "gn:CBMibkFVX3lxTE9IRmdLdzY0cG5Id1ZOcm9VeUVBWjNIVG80YnRwVjhDQWJ4RS1PblpIX0EwektpUEtLSzZuTHdVZ0dBajFLZUk3SVZZeE1lOXh3d2xQTlpuY094bEJVSy1LckoxMGdQR0xySmNNaWl3"
-b = "gn:CBMimwFBVV95cUxNUkE3VndENUxWSnF2SU9kSmNPRjY2OFJHSXQzWm9JempESXlqQlloWXh4elB1TkdXX2UxOENuQnZ2cVJIZzdCNUQxb2NfV3lkZTBESEtXVVJmTHI1QmZrRmRzWGRScU5ZZ3doNFlfbkpSQjNnZzJ0OVp1TFJsaGU4V2xrWXJ2SFQxQzllb3ZUWHRRMmNEeDUzQlZMUQ"
-same_story = true
-holdout = false
-tags = ["cross_lang"]
-notes = "mesma história nos blocos: pax_east_gameplay"
-
-[[pair]]
 id = "p063"
 topic = "divinity"
 stratum = "idiomas"
@@ -708,33 +543,11 @@ tags = ["cross_lang"]
 notes = "mesma história nos blocos: pax_east_gameplay"
 
 [[pair]]
-id = "p065"
-topic = "divinity"
-stratum = "idiomas"
-a = "gn:CBMijwFBVV95cUxNUHRzbnQ2RkprOEdVbDAzNktSdDF2TklGaUZUWEs4RmtYT21fTGxkSlVSTVcwMmdDT3l4LVkwd1pPSzd0ZXFBaGJCcFNLenFWSUxlanc4QXhzc2NUaVJLMVc4Q3YtNWYwQ2tiRmlacE03OHFaSXNzNXM2MEdKZ1VyRjlFWTJ1REpsMm5sUDVXRQ"
-b = "gn:CBMiVEFVX3lxTE04VDRGcFZMY201WjRXcnVxVVZiVi1qMHJFWmtwcXJOZGNCVWZCSGdUa1pVaFppblZ0aEh5RGpOVWZWeFFzUTJOeVdPSlhVX3RoM1FyRw"
-same_story = true
-holdout = false
-tags = ["cross_lang"]
-notes = "mesma história nos blocos: pax_east_gameplay"
-
-[[pair]]
 id = "p066"
 topic = "divinity"
 stratum = "idiomas"
 a = "gn:CBMirwFBVV95cUxPaW1HX2RKOVpJNzdtNEMyUTJnT1pNOXhtODR4WlFFYVhSaTVZbHdOeTBfbUczTDNwV3IxdENWamppejItRkpPUmFJY3NGUkZLczZ6U3ZPWFBLTndfUUlxZEpDR0pBRGkyM0ZVT2s1eS1YV0dzek84dkI5V0FGZVo2WEpWcE5GdWw5V2JydkdMcU9LdTJTSWFWcGZPeHlNUUtjZmNUdEVEYnZsTFQtcWh3"
 b = "gn:CBMilwFBVV95cUxQNUMwc3VZQ29ycGZtNXRTNmtIUE11aFFvLW9JeXZKMjlmblJzYmtLOC1CdFdyOUx2YklhaW5WNC1zb2lQbHVleWttOVl1Mk45T0tKTVA2TjVRZ1BuZThzTHhNN1NxQWVVSDcwZGhvRmk4MUJYY01Ca3NTUUxJQVlHb0p1TGN5RTR1YnZmbHQtUVNPWDFJVlJR"
-same_story = true
-holdout = false
-tags = ["cross_lang"]
-notes = "mesma história nos blocos: pax_east_gameplay"
-
-[[pair]]
-id = "p067"
-topic = "divinity"
-stratum = "idiomas"
-a = "gn:CBMiYEFVX3lxTE4zeTdYMGE5REZoeG5BYlFUMjJuclN2WU9lTkkzWU0ybWJjeUp0MjNzREVQVXFqM3RPXzdQT3d6bVZQR0Q0TWRuRHF6S05JcWh0OV85RXZDeWRQS204NlBRNw"
-b = "gn:CBMid0FVX3lxTFBBS3hEN0N5OHdIY0FFemdmTlBlcHQ0Z05BeGJmb1Q1X0diZmNuTmw0Q3A5dW85X0JjY0NzNGZKT01MRXVjVGYyRDRrYWhwa2paV2RxRHpROGNvVjFvcVUwSXlSc0xmdlVnVFBxUVJLWW1hX1ZrUXRn"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
@@ -783,17 +596,6 @@ same_story = false
 holdout = false
 tags = ["cross_lang"]
 notes = "histórias diferentes nos blocos: avulso_1315 × bg3_promocao"
-
-[[pair]]
-id = "p072"
-topic = "divinity"
-stratum = "idiomas_sem_gancho"
-a = "gn:CBMie0FVX3lxTE13ZGVjQTZXYjBIZHRMU0tPOUJCX1QzSU55TjhhbHlHZW00QmVDdE5oc0RXQWhVNlpjdzAyMk5uMk5GVGx0cC0zM092T053WFZ5NTViZDZUV2txN3RXOEhxdzltNGwyeGt5U2s1N2JlUndaa0JQdlZhdTZzOA"
-b = "gn:CBMiV0FVX3lxTE5wY0l5QUk5TEk3ZmFSeEZLeHpsdDFPU3ZOYi1WcVlUNkhyNlRvRjlGRDNVZWtYaGp6VWJZZlFoUjJ1R05iRnFfQng3QjlpdTFGei1ZRk1La9IBTEFVX3lxTE1GRjlhVkZRM000RWtia0U0M1V1TDg1bFJDTUp6dF9sV25HQUFPallBbHliY19fRmdPQ2FqQW55eXk1QkFZSHdma1NJeUQ"
-same_story = false
-holdout = false
-tags = ["cross_lang"]
-notes = "histórias diferentes nos blocos: avulso_1402 × most_wanted_entrevista"
 
 [[pair]]
 id = "p073"
@@ -981,17 +783,6 @@ same_story = false
 holdout = false
 tags = []
 notes = "histórias diferentes nos blocos: avulso_1399 × pax_east_gameplay"
-
-[[pair]]
-id = "p090"
-topic = "divinity"
-stratum = "quase0"
-a = "gn:CBMidkFVX3lxTE53d2RndlpFblJBZGR0ODZQSVBvdUc1enRPX2UwR3hBX19rRHZoeGowMy1OU0dFeEswU1ZOSGFKYWVCX0dab0stREZNclAxajJxanZpMVVjTVQ1Z0FEQjZVV2NxUHI3b1h0dkFqX2lIaS14MGVneFE"
-b = "gn:CBMic0FVX3lxTE9UbExsVFc5T0RBQkJHb2g1N1FCRGZzaTF1Zm5HLWIxT0JkT1djV29vcmtGYTdmVUNZMVhyblMwYklxTmp0dWhvOTZqbVhGQWdvSFJqX3BEOWJKUy1iRUNGTmdxYkIzakdURm9vVGZrMVBrZDA"
-same_story = false
-holdout = true
-tags = []
-notes = "histórias diferentes nos blocos: most_wanted_entrevista × avulso_1431"
 
 [[pair]]
 id = "p091"
@@ -1497,7 +1288,7 @@ b = "syn:d02"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
-notes = "mesmo anúncio; zh usa o nome local 神諭"
+notes = "mesmo anúncio em en e pt, com palavras diferentes"
 
 [[pair]]
 id = "s02"
@@ -1507,8 +1298,8 @@ a = "syn:d01"
 b = "syn:d03"
 same_story = true
 holdout = false
-tags = ["cross_lang"]
-notes = "mesmo anúncio; ja usa ディヴィニティ"
+tags = []
+notes = "mesmo anúncio; a segunda manchete não cita o nome do jogo"
 
 [[pair]]
 id = "s03"
@@ -1519,7 +1310,7 @@ b = "syn:d03"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
-notes = "mesmo anúncio em zh e ja, sem palavra em comum"
+notes = "mesmo anúncio em pt e en, poucas palavras em comum"
 
 [[pair]]
 id = "s04"
@@ -1530,7 +1321,7 @@ b = "syn:d04"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
-notes = "mesmo anúncio em ja e pt"
+notes = "mesmo anúncio em en e pt"
 
 [[pair]]
 id = "s05"
@@ -1552,7 +1343,7 @@ b = "syn:d08"
 same_story = true
 holdout = false
 tags = []
-notes = "os dois nomes chineses do jogo (神諭 × 神界) para o mesmo anúncio"
+notes = "mesmo anúncio em pt; a segunda chama o jogo de 'sucessor de Baldur's Gate 3'"
 
 [[pair]]
 id = "s07"
@@ -1607,7 +1398,7 @@ b = "syn:a04"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
-notes = "mesmo patch em en e ja (nomes locais)"
+notes = "mesmo patch em en e pt, manchete sem o número"
 
 [[pair]]
 id = "s12"
@@ -1618,7 +1409,7 @@ b = "syn:a04"
 same_story = false
 holdout = true
 tags = ["cross_lang"]
-notes = "patch 27.2 × 27.1 em idiomas diferentes"
+notes = "patch 27.2 em en × 27.1 em pt"
 
 [[pair]]
 id = "s13"
@@ -1640,7 +1431,7 @@ b = "syn:a07"
 same_story = true
 holdout = false
 tags = ["cross_lang"]
-notes = "mesmo evento em pt e zh"
+notes = "mesmo evento em pt e en"
 
 [[pair]]
 id = "s15"
@@ -1651,7 +1442,7 @@ b = "syn:a07"
 same_story = false
 holdout = false
 tags = ["cross_lang"]
-notes = "eventos diferentes em pt e zh"
+notes = "eventos diferentes em pt e en"
 
 [[pair]]
 id = "s16"
@@ -1749,5 +1540,5 @@ a = "syn:a03"
 b = "syn:a04"
 same_story = true
 holdout = true
-tags = ["cross_lang"]
-notes = "mesmo patch em pt e ja"
+tags = []
+notes = "mesmo patch em pt, manchetes diferentes"

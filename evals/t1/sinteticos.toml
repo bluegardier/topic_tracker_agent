@@ -1,6 +1,7 @@
 # Artigos sintéticos do golden set do T1 (inventados pelo Claude em 2026-12-26; não são notícias reais).
-# Cobrem casos raros nos dados reais: nomes locais por idioma, números trocados, molde de manchete igual,
-# rumor -> confirmação, edições diferentes do mesmo programa. Os pares estão em pares.toml (stratum = sintetico).
+# Só pt e en. Cobrem casos raros nos dados reais: mesma notícia com palavras diferentes ou em outra língua,
+# números trocados, molde de manchete igual, rumor -> confirmação, edições diferentes do mesmo programa.
+# Os pares estão em pares.toml (stratum = sintetico).
 
 [[article]]
 id = "d01"
@@ -14,20 +15,20 @@ text = "Larian Studios confirmed on Sunday that Divinity will release on PlaySta
 [[article]]
 id = "d02"
 topic = "divinity"
-language = "zh"
+language = "pt"
 published_at = 2027-01-10T16:00:00Z
 source = "sintético"
-title = "拉瑞安確認《神諭》將登陸 PS5 與 Xbox Series X|S"
-text = "拉瑞安工作室週日證實，新作《神諭》除了 PC 之外也將推出 PS5 與 Xbox Series X|S 版本。"
+title = "Divinity, novo RPG da Larian, vai sair também no PlayStation 5 e no Xbox"
+text = "O estúdio belga confirmou neste domingo as versões de console do sucessor espiritual de Baldur's Gate 3."
 
 [[article]]
 id = "d03"
 topic = "divinity"
-language = "ja"
+language = "en"
 published_at = 2027-01-11T01:00:00Z
 source = "sintético"
-title = "ラリアン、『ディヴィニティ』のPS5／Xbox Series X|S版を正式発表"
-text = "Larian Studiosは新作RPG『ディヴィニティ』をPC版と同時にPS5とXbox Series X|Sでも発売すると発表した。"
+title = "Larian's next RPG is officially coming to consoles at launch"
+text = "Divinity will be playable on PS5 and Xbox Series X|S on day one, the studio said."
 
 [[article]]
 id = "d04"
@@ -68,11 +69,11 @@ text = "A roundup of everything Larian has revealed about Divinity so far."
 [[article]]
 id = "d08"
 topic = "divinity"
-language = "zh"
+language = "pt"
 published_at = 2027-01-10T20:00:00Z
 source = "sintético"
-title = "拉瑞安《神界》新作確認登陸 PS5"
-text = "拉瑞安新作《神界》（Divinity）確定推出 PS5 版本，Xbox 版同步。"
+title = "Sucessor de Baldur's Gate 3 terá versões para consoles desde o lançamento"
+text = "A Larian anunciou que seu próximo jogo sai no mesmo dia no PC, PS5 e Xbox."
 
 [[article]]
 id = "a01"
@@ -104,11 +105,11 @@ text = "A atualização 27.1 reduz a duração da tática de Wraith e aumenta o 
 [[article]]
 id = "a04"
 topic = "apex"
-language = "ja"
+language = "pt"
 published_at = 2027-01-06T03:00:00Z
 source = "sintético"
-title = "『エーペックスレジェンズ』パッチ27.1配信、レイスを弱体化しR-99を強化"
-text = "パッチ27.1でレイスの戦術アビリティが短縮され、R-99のダメージが上昇した。"
+title = "Respawn libera atualização que deixa Wraith mais fraca em Apex"
+text = "Notas da versão 27.1: tática de Wraith mais curta e R-99 com mais dano."
 
 [[article]]
 id = "a05"
@@ -131,11 +132,11 @@ text = "O evento Festa Sombria chega a Apex Legends hoje com novo modo e skins."
 [[article]]
 id = "a07"
 topic = "apex"
-language = "zh"
+language = "en"
 published_at = 2027-01-08T12:00:00Z
 source = "sintético"
-title = "《Apex英雄》「冬季快車」活動今日開跑"
-text = "《Apex 英雄》限時模式「冬季快車」今日起回歸。"
+title = "Apex Legends' Winter Express limited-time mode is back today"
+text = "The train-themed Winter Express mode returns for a limited time starting today."
 
 [[article]]
 id = "t01"

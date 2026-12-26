@@ -14,6 +14,8 @@ from pathlib import Path
 import psycopg
 
 EVALS = Path("evals/t1")
+# Decisão de 2026-12-26: só notícias em português e inglês (o usuário lê só essas duas línguas).
+LANGUAGES = ("pt", "en")
 
 
 @dataclass(frozen=True)
@@ -42,7 +44,9 @@ def load_synthetic(path: Path = EVALS / "sinteticos.toml") -> dict[str, Item]:
     return out
 
 
-def load_real(conn: psycopg.Connection, topic_slugs: list[str] | None = None) -> dict[str, Item]:
+def load_real(
+    conn: psycopg.Connection, topic_slugs: list[str] | None = None, languages: tuple[str, ...] = LANGUAGES
+) -> dict[str, Item]:
     rows = conn.execute(
         """
         SELECT a.gn_id, a.canonical_url, t.slug, a.title, a.language, a.published_at, a.source_name, a.text
@@ -50,8 +54,9 @@ def load_real(conn: psycopg.Connection, topic_slugs: list[str] | None = None) ->
         JOIN core.v_article_topic v USING (article_id)
         JOIN core.topic t ON t.topic_id = v.topic_id
         WHERE a.published_at IS NOT NULL AND (%(slugs)s::text[] IS NULL OR t.slug = ANY(%(slugs)s))
+          AND a.language = ANY(%(langs)s)
         """,
-        {"slugs": topic_slugs},
+        {"slugs": topic_slugs, "langs": list(languages)},
     ).fetchall()
     items = {
         article_key(gn, url): Item(article_key(gn, url), slug, title, lang, pub, src, text)

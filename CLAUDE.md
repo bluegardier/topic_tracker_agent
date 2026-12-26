@@ -36,7 +36,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   relatório de cobertura e CLI `tracker.cli`. Números do teste em `docs/dados/fontes.md`.
   Backfill de 28/11 a 26/12 feito para `traitors`, `divinity` e `apex` (só 100 links resolvidos por tópico).
 - **T1 começou**: golden set criado e rotulado pelo Claude (159 pares + Divinity inteiro agrupado) e baseline
-  lexical medido (F1 holdout 0,60), em `docs/dedup/golden_pares.md`. Próximo: embeddings Gemini no pgvector.
+  lexical medido (F1 holdout 0,62). **Só notícias em pt e en** (decisão de 2026-12-26), em `docs/dedup/golden_pares.md`. Próximo: embeddings Gemini no pgvector.
 - 49 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.

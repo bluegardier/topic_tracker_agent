@@ -87,7 +87,7 @@ ponta antes do próximo.
   2. Memória do usuário aprendida do feedback (fontes preferidas, nível de detalhe).
   3. **Reflexion** (aprendizado entre execuções): cada falha com sinal (feedback "repetido"/"irrelevante" do T3–T4,
      caso reprovado no golden set) gera uma reflexão verbal curta ("entreguei como nova a estreia já anunciada;
-     a matéria em japonês era a mesma história"), guardada na memória episódica do tópico e recuperada nas
+     a matéria em inglês era a mesma história"), guardada na memória episódica do tópico e recuperada nas
      decisões seguintes de novidade e relevância. Uma lição só entra se melhorar o holdout; tem validade,
      limite de quantidade por tópico e auditoria (de onde veio, quando, que efeito teve).
   4. Perguntas livres ("o que mudou no elenco desde março?") com hybrid search (pgvector + `tsvector`, RRF),
