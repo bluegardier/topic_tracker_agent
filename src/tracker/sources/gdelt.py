@@ -17,12 +17,15 @@ from tracker.sources.items import FeedItem, SourceError
 from tracker.urls import domain_of
 
 BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
-SOURCE_LANG = {"pt": "por", "en": "eng"}
-LANGUAGE_NAMES = {"portuguese": "pt", "english": "en"}
+SOURCE_LANG = {"pt": "por", "en": "eng", "es": "spa", "fr": "fra", "de": "deu", "it": "ita", "nl": "nld",
+               "ja": "jpn", "ko": "kor", "zh": "zho"}
+LANGUAGE_NAMES = {"portuguese": "pt", "english": "en", "spanish": "es", "french": "fr", "german": "de",
+                  "italian": "it", "dutch": "nl", "japanese": "ja", "korean": "ko", "chinese": "zh"}
 MAX_ITEMS = 250
 
 
 def build_query(term: str, exclude_terms: list[str], language: str) -> str:
+    """`language` de 2 letras (a edição en-gb vira en antes de chegar aqui)."""
     excl = " ".join(f'-"{t}"' if " " in t else f"-{t}" for t in exclude_terms)
     return " ".join(p for p in (term, excl, f"sourcelang:{SOURCE_LANG[language]}") if p)
 

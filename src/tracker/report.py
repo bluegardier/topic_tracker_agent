@@ -20,21 +20,21 @@ def _table(headers: list[str], rows: list[tuple]) -> str:
 def coverage_report(conn: psycopg.Connection, topic: Topic) -> str:
     t = {"topic": topic.topic_id}
     out = [f"# Cobertura do tópico {topic.slug} ({topic.name})",
-           f"termos: {topic.search_terms} | exclusões: {topic.exclude_terms} | idiomas: {topic.languages}", ""]
+           f"buscas: {', '.join(f'{e}: {t}' for e, t in topic.queries)}", f"exclusões: {topic.exclude_terms}", ""]
 
-    out += ["## Buscas", _table(
-        ["fonte", "buscas", "ok", "erro", "cortadas (limite)", "dias"],
+    out += ["## Buscas por edição e termo", _table(
+        ["fonte", "edição", "termo", "buscas", "erro", "cortadas (limite)", "itens"],
         conn.execute(
             """
             WITH f AS (
-                SELECT f.source, f.fetch_id, f.error, f.window_start,
+                SELECT f.source, f.edition, f.term, f.fetch_id, f.error,
                        (SELECT count(*) FROM core.article_sighting s WHERE s.fetch_id = f.fetch_id) AS n
                 FROM raw.fetch f WHERE f.topic_id = %(topic)s
             )
-            SELECT source, count(*), count(*) FILTER (WHERE error IS NULL), count(*) FILTER (WHERE error IS NOT NULL),
+            SELECT source, edition, term, count(*), count(*) FILTER (WHERE error IS NOT NULL),
                    count(*) FILTER (WHERE (source = 'google_news' AND n >= 100) OR (source = 'gdelt' AND n >= 250)),
-                   count(DISTINCT window_start)
-            FROM f GROUP BY source ORDER BY source
+                   sum(n)
+            FROM f GROUP BY source, edition, term ORDER BY source, edition, term
             """, t).fetchall()), ""]
 
     out += ["## Aparições e camada 1 (identidade do artigo)", _table(
@@ -80,14 +80,15 @@ def coverage_report(conn: psycopg.Connection, topic: Topic) -> str:
             WHERE v.topic_id = %(topic)s GROUP BY 1 ORDER BY 2 DESC
             """, t).fetchall()), ""]
 
-    out += ["## Artigos por dia (published_at, UTC)", _table(
-        ["dia", "artigos", "pt", "en"],
+    out += ["## Artigos por dia (published_at, UTC) e idioma", _table(
+        ["dia", "artigos", "por idioma"],
         conn.execute(
             """
-            SELECT a.published_at::date, count(*), count(*) FILTER (WHERE language = 'pt'),
-                   count(*) FILTER (WHERE language = 'en')
-            FROM core.article a JOIN core.v_article_topic v USING (article_id)
-            WHERE v.topic_id = %(topic)s GROUP BY 1 ORDER BY 1
+            SELECT dia, sum(n), string_agg(lang || ' ' || n, ', ' ORDER BY n DESC) FROM (
+                SELECT a.published_at::date AS dia, coalesce(a.language, '?') AS lang, count(*) AS n
+                FROM core.article a JOIN core.v_article_topic v USING (article_id)
+                WHERE v.topic_id = %(topic)s GROUP BY 1, 2
+            ) x GROUP BY dia ORDER BY dia
             """, t).fetchall()), ""]
 
     out += ["## Domínios mais frequentes", _table(

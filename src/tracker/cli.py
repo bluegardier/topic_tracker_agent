@@ -1,14 +1,17 @@
 """CLI do T0: tópicos, coleta, resolução de links, download de páginas, transformação e relatório.
 
 Exemplos:
-  uv run python -m tracker.cli topic-add gta6 "GTA 6" --term '"GTA 6"' --term '"Grand Theft Auto VI"'
+  uv run python -m tracker.cli topic-add apex "Apex Legends" --term '"Apex Legends"' \
+      --edition pt --edition en --edition ja --edition zh-tw \
+      --edition-term ja=エーペックスレジェンズ --edition-term 'zh-tw="Apex英雄"'
   uv run python -m tracker.cli topic-list
-  uv run python -m tracker.cli run gta6 --since 2026-12-01 --until 2026-12-26        # tudo, na ordem
-  uv run python -m tracker.cli collect gta6 --since 2026-12-01 --until 2026-12-26 --source gdelt   # GDELT é opcional
-  uv run python -m tracker.cli resolve --topic gta6 --limit 200
+  uv run python -m tracker.cli topic-delete apex
+  uv run python -m tracker.cli run apex --since 2026-12-01 --until 2026-12-26        # tudo, na ordem
+  uv run python -m tracker.cli collect apex --since 2026-12-01 --source gdelt       # GDELT é opcional
+  uv run python -m tracker.cli resolve --topic apex --limit 200
   uv run python -m tracker.cli pages --limit 200
   uv run python -m tracker.cli transform [--full]
-  uv run python -m tracker.cli report gta6
+  uv run python -m tracker.cli report apex
 """
 
 import argparse
@@ -23,7 +26,8 @@ from tracker.collect import DEFAULT_SOURCES, SOURCES, collect
 from tracker.pages import fetch_pages
 from tracker.report import coverage_report
 from tracker.resolve import resolve
-from tracker.topics import add_topic, get_topic, list_topics
+from tracker.sources.google_news import EDITIONS
+from tracker.topics import add_topic, delete_topic, expand_queries, get_topic, list_topics
 from tracker.transform import transform
 
 log = logging.getLogger("tracker")
@@ -49,12 +53,17 @@ def main() -> None:
     p = sub.add_parser("topic-add", help="cria ou atualiza um tópico")
     p.add_argument("slug")
     p.add_argument("name")
-    p.add_argument("--term", action="append", required=True, help="termo de busca (repita); frase entre aspas")
+    p.add_argument("--term", action="append", default=[], help="termo buscado em todas as edições (repita); frase entre aspas")
+    p.add_argument("--edition", action="append", choices=list(EDITIONS), help="edição (repita); padrão pt e en")
+    p.add_argument("--edition-term", action="append", default=[], metavar="EDICAO=TERMO",
+                   help="termo só de uma edição (repita), ex.: ja=エーペックスレジェンズ")
     p.add_argument("--exclude", action="append", default=[], help="palavra excluída (repita)")
-    p.add_argument("--lang", action="append", choices=["pt", "en"], help="idioma (repita); padrão pt e en")
     p.add_argument("--request", help="pedido livre original")
 
     sub.add_parser("topic-list", help="lista os tópicos")
+
+    p = sub.add_parser("topic-delete", help="apaga o tópico e os dados que só ele trouxe")
+    p.add_argument("slug")
 
     for name in ("collect", "run"):
         p = sub.add_parser(name, help="coleta" if name == "collect" else "coleta + transform + resolve + pages + transform")
@@ -87,12 +96,28 @@ def main() -> None:
 
     with connect() as conn:
         if args.cmd == "topic-add":
-            t = add_topic(conn, args.slug, args.name, args.term, args.exclude, args.lang, args.request)
+            edition_terms = []
+            for item in args.edition_term:
+                edition, sep, term = item.partition("=")
+                if not sep or not term:
+                    parser.error(f"--edition-term precisa de EDICAO=TERMO: {item!r}")
+                edition_terms.append((edition, term))
+            try:
+                queries = expand_queries(args.term, args.edition or ["pt", "en"], edition_terms)
+            except ValueError as exc:
+                parser.error(str(exc))
+            t = add_topic(conn, args.slug, args.name, queries, args.exclude, args.request)
             conn.commit()
             print(t)
         elif args.cmd == "topic-list":
             for t in list_topics(conn):
-                print(f"{t.slug:20} {t.name:30} termos={t.search_terms} idiomas={t.languages} ativo={t.active}")
+                print(f"{t.slug:12} {t.name:24} ativo={t.active} exclusões={t.exclude_terms}")
+                for edition, term in t.queries:
+                    print(f"{'':14}{edition:6} {term}")
+        elif args.cmd == "topic-delete":
+            counts = delete_topic(conn, args.slug)
+            conn.commit()
+            print(f"apagado {args.slug}: {counts}")
         elif args.cmd == "collect":
             log.info("coleta: %s", dict(collect(conn, get_topic(conn, args.slug), args.since, args.until,
                                                 args.source or DEFAULT_SOURCES, force=args.force)))

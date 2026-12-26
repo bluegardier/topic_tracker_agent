@@ -1,9 +1,10 @@
-"""Tópicos acompanhados (core.topic). No T0 são criados à mão pela CLI."""
+"""Tópicos acompanhados (core.topic) e suas buscas por edição (core.topic_query). No T0 são criados pela CLI."""
 
 from dataclasses import dataclass
 
 import psycopg
-from psycopg.rows import class_row
+
+from tracker.sources.google_news import EDITIONS
 
 
 @dataclass
@@ -12,47 +13,64 @@ class Topic:
     slug: str
     name: str
     request: str | None
-    search_terms: list[str]
     exclude_terms: list[str]
-    languages: list[str]
     active: bool
+    queries: list[tuple[str, str]]  # (edição, termo)
+
+    @property
+    def editions(self) -> list[str]:
+        return sorted({e for e, _ in self.queries})
+
+
+def expand_queries(terms: list[str], editions: list[str], edition_terms: list[tuple[str, str]] | None = None) -> list[tuple[str, str]]:
+    """Termos gerais × edições + termos só de uma edição, sem repetição, em ordem estável."""
+    out: list[tuple[str, str]] = []
+    for pair in [(e, t) for e in editions for t in terms] + list(edition_terms or []):
+        if pair[0] not in EDITIONS:
+            raise ValueError(f"edição desconhecida: {pair[0]} (conhecidas: {', '.join(EDITIONS)})")
+        if pair not in out:
+            out.append(pair)
+    if not out:
+        raise ValueError("o tópico precisa de pelo menos uma busca")
+    return out
 
 
 def add_topic(
     conn: psycopg.Connection,
     slug: str,
     name: str,
-    search_terms: list[str],
+    queries: list[tuple[str, str]],
     exclude_terms: list[str] | None = None,
-    languages: list[str] | None = None,
     request: str | None = None,
 ) -> Topic:
-    """Cria o tópico ou atualiza a configuração dele se o slug já existe."""
-    with conn.cursor(row_factory=class_row(Topic)) as cur:
-        cur.execute(
-            """
-            INSERT INTO core.topic (slug, name, request, search_terms, exclude_terms, languages)
-            VALUES (%s, %s, %s, %s, %s, %s)
-            ON CONFLICT (slug) DO UPDATE SET
-                name = EXCLUDED.name, request = EXCLUDED.request, search_terms = EXCLUDED.search_terms,
-                exclude_terms = EXCLUDED.exclude_terms, languages = EXCLUDED.languages
-            RETURNING topic_id, slug, name, request, search_terms, exclude_terms, languages, active
-            """,
-            (slug, name, request, search_terms, exclude_terms or [], languages or ["pt", "en"]),
-        )
-        return cur.fetchone()
+    """Cria o tópico ou atualiza a configuração dele se o slug já existe. As buscas são substituídas."""
+    (topic_id,) = conn.execute(
+        """
+        INSERT INTO core.topic (slug, name, request, exclude_terms) VALUES (%s, %s, %s, %s)
+        ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, request = EXCLUDED.request,
+                                         exclude_terms = EXCLUDED.exclude_terms
+        RETURNING topic_id
+        """,
+        (slug, name, request, exclude_terms or []),
+    ).fetchone()
+    conn.execute("DELETE FROM core.topic_query WHERE topic_id = %s", (topic_id,))
+    for edition, term in queries:
+        conn.execute("INSERT INTO core.topic_query (topic_id, edition, term) VALUES (%s, %s, %s)", (topic_id, edition, term))
+    return get_topic(conn, slug)
 
 
 def list_topics(conn: psycopg.Connection, active_only: bool = False) -> list[Topic]:
-    with conn.cursor(row_factory=class_row(Topic)) as cur:
-        cur.execute(
-            """
-            SELECT topic_id, slug, name, request, search_terms, exclude_terms, languages, active
-            FROM core.topic WHERE active OR NOT %s ORDER BY slug
-            """,
-            (active_only,),
-        )
-        return cur.fetchall()
+    rows = conn.execute(
+        """
+        SELECT t.topic_id, t.slug, t.name, t.request, t.exclude_terms, t.active,
+               coalesce(array_agg(ARRAY[q.edition, q.term] ORDER BY q.edition, q.term) FILTER (WHERE q.term IS NOT NULL), '{}')
+        FROM core.topic t LEFT JOIN core.topic_query q USING (topic_id)
+        WHERE t.active OR NOT %s
+        GROUP BY t.topic_id ORDER BY t.slug
+        """,
+        (active_only,),
+    ).fetchall()
+    return [Topic(*r[:6], queries=[(e, t) for e, t in r[6]]) for r in rows]
 
 
 def get_topic(conn: psycopg.Connection, slug: str) -> Topic:
@@ -60,3 +78,27 @@ def get_topic(conn: psycopg.Connection, slug: str) -> Topic:
         if t.slug == slug:
             return t
     raise LookupError(f"tópico não encontrado: {slug}")
+
+
+def delete_topic(conn: psycopg.Connection, slug: str) -> dict[str, int]:
+    """Apaga o tópico e tudo que só ele trouxe: buscas, aparições, artigos sem outro tópico, páginas e links."""
+    topic = get_topic(conn, slug)
+    t = {"topic": topic.topic_id}
+    only_this = """
+        SELECT a.article_id FROM core.article a
+        WHERE EXISTS (SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id AND s.topic_id = %(topic)s)
+          AND NOT EXISTS (SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id AND s.topic_id <> %(topic)s)
+    """
+    conn.execute(f"CREATE TEMP TABLE _gone ON COMMIT DROP AS {only_this}", t)
+    counts = {}
+    counts["sightings"] = conn.execute("DELETE FROM core.article_sighting WHERE topic_id = %(topic)s", t).rowcount
+    counts["gnews_links"] = conn.execute(
+        "DELETE FROM raw.gnews_link g USING core.article a, _gone x WHERE a.article_id = x.article_id AND g.gn_id = a.gn_id"
+    ).rowcount
+    urls = "SELECT a.url FROM core.article a JOIN _gone x USING (article_id)"
+    conn.execute("UPDATE core.article SET page_id = NULL WHERE article_id IN (SELECT article_id FROM _gone)")
+    counts["pages"] = conn.execute(f"DELETE FROM raw.page WHERE url IN ({urls})").rowcount
+    counts["articles"] = conn.execute("DELETE FROM core.article WHERE article_id IN (SELECT article_id FROM _gone)").rowcount
+    counts["fetches"] = conn.execute("DELETE FROM raw.fetch WHERE topic_id = %(topic)s", t).rowcount
+    conn.execute("DELETE FROM core.topic WHERE topic_id = %(topic)s", t)
+    return counts

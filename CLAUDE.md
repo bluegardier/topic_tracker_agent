@@ -71,6 +71,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dados/schema_postgres.md` | Schemas, tabelas do T0, roles e onde fica a transformação |
 | `docs/dados/operacao_t0.md` | Subir o banco, migrar, criar tópico, coletar, relatório, problemas conhecidos |
 | `docs/dados/fontes.md` | Google News RSS, GDELT, RSS, web search: como acessar, limites, texto completo, datas |
+| `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
 | `docs/estudo/regras.md` | Regra das 3 tentativas e formato das perguntas de estudo |
 | `docs/referencias.md` | Fontes, artigos de dedup/clustering, LangGraph, RAG, projetos irmãos |

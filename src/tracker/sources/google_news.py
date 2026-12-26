@@ -20,10 +20,26 @@ from tracker.sources.items import FeedItem, SourceError
 from tracker.urls import domain_of
 
 BASE = "https://news.google.com"
+# Edição = idioma de 2 letras + região opcional. Chinês: a edição da China quase não traz resultado (medido em
+# 2026-12-26: 2 itens × 12 na de Taiwan), então zh-tw (tradicional) é a edição chinesa.
 EDITIONS = {
     "pt": {"hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"},
     "en": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+    "en-gb": {"hl": "en-GB", "gl": "GB", "ceid": "GB:en"},
+    "es": {"hl": "es-419", "gl": "MX", "ceid": "MX:es-419"},
+    "fr": {"hl": "fr", "gl": "FR", "ceid": "FR:fr"},
+    "de": {"hl": "de", "gl": "DE", "ceid": "DE:de"},
+    "it": {"hl": "it", "gl": "IT", "ceid": "IT:it"},
+    "nl": {"hl": "nl", "gl": "NL", "ceid": "NL:nl"},
+    "ja": {"hl": "ja", "gl": "JP", "ceid": "JP:ja"},
+    "ko": {"hl": "ko", "gl": "KR", "ceid": "KR:ko"},
+    "zh-tw": {"hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"},
 }
+
+
+def language_of(edition: str) -> str:
+    """Idioma de 2 letras da edição (en-gb -> en, zh-tw -> zh)."""
+    return edition.split("-")[0]
 MAX_ITEMS = 100
 BATCHEXECUTE_URL = f"{BASE}/_/DotsSplashUi/data/batchexecute"
 
@@ -38,8 +54,8 @@ def build_query(term: str, exclude_terms: list[str], day: date) -> str:
     return " ".join(p for p in parts if p)
 
 
-def search_url(query: str, language: str) -> str:
-    return f"{BASE}/rss/search?" + urlencode({"q": query, **EDITIONS[language]}, quote_via=quote)
+def search_url(query: str, edition: str) -> str:
+    return f"{BASE}/rss/search?" + urlencode({"q": query, **EDITIONS[edition]}, quote_via=quote)
 
 
 def gn_id_from_link(link: str) -> str | None:

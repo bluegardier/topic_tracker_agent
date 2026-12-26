@@ -11,6 +11,7 @@ Fonte: `../projects/agentic_ai/req.txt`. Estágios T* = este projeto. L* = `../l
 | GraphRAG / knowledge graph | grafo de entidades do tópico | T6 | L6 (opcional) |
 | Multi-agente supervisor/worker | pesquisador, verificador, redator | T6 | L4, N3 |
 | **Memória longa e consolidada** | estado do tópico + memória do usuário via feedback | T5 | L8, N5 |
+| **Reflection / Reflexion** | autocrítica antes da entrega; lições por feedback com gate no holdout | T2, T5 | N5 (reflexão) |
 | Human-in-the-Loop | confirmação do `TopicSpec`; aprovação de alerta | T2, T4 | L5, N5 |
 | **FastAPI, APIs REST para IA** | API e web desde o T3 (primeiro produto com usuário) | T3 | L8 |
 | Mensageria, assíncrono, distribuído | fila + workers + agendador | T4 | L5, N5 |

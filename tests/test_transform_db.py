@@ -9,7 +9,7 @@ import pytest
 from core.db.settings import DbSettings
 from tracker.collect import Window, window_done
 from tracker.resolve import pending_ids, save
-from tracker.topics import add_topic
+from tracker.topics import add_topic, delete_topic, get_topic
 from tracker.transform import transform
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -32,7 +32,7 @@ def conn():
 def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12, 1, tzinfo=timezone.utc)):
     (fid,) = conn.execute(
         """
-        INSERT INTO raw.fetch (source, topic_id, term, language, window_start, window_end, request_url,
+        INSERT INTO raw.fetch (source, topic_id, term, edition, window_start, window_end, request_url,
                                fetched_at, http_status, body)
         VALUES (%s, %s, 'x', 'pt', %s, %s, 'https://teste', %s, 200, %s) RETURNING fetch_id
         """,
@@ -42,7 +42,7 @@ def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12,
 
 
 def test_flow_dedups_by_canonical_url_and_is_idempotent(conn):
-    topic = add_topic(conn, "teste_transform", "Reality Exemplo", ['"Reality Exemplo"'])
+    topic = add_topic(conn, "teste_transform", "Reality Exemplo", [("pt", '"Reality Exemplo"')])
     insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
     insert_fetch(conn, topic.topic_id, "gdelt", (FIXTURES / "gdelt.json").read_text())
 
@@ -90,7 +90,7 @@ def test_flow_dedups_by_canonical_url_and_is_idempotent(conn):
 
 
 def test_resolution_without_other_source_sets_url(conn):
-    topic = add_topic(conn, "teste_resolve", "Reality Exemplo", ['"Reality Exemplo"'])
+    topic = add_topic(conn, "teste_resolve", "Reality Exemplo", [("pt", '"Reality Exemplo"')])
     insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
     transform(conn, commit=False)
     save(conn, "CBMiBBB222", "https://www.revistadois.example/elenco?utm_campaign=x", None, commit=False)
@@ -101,7 +101,7 @@ def test_resolution_without_other_source_sets_url(conn):
 
 
 def test_window_done_only_for_closed_valid_windows(conn):
-    topic = add_topic(conn, "teste_window", "Janela", ["x"])
+    topic = add_topic(conn, "teste_window", "Janela", [("pt", "x")])
     assert not window_done(conn, "gdelt", topic.topic_id, "x", "pt", WINDOW)
     insert_fetch(conn, topic.topic_id, "gdelt", "{}", fetched_at=datetime(2026, 12, 11, 12, tzinfo=timezone.utc))
     assert not window_done(conn, "gdelt", topic.topic_id, "x", "pt", WINDOW)  # coletada com a janela aberta
@@ -118,3 +118,19 @@ def test_agent_ro_cannot_read_raw():
         c.execute("SELECT count(*) FROM core.article")
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             c.execute("SELECT count(*) FROM raw.fetch")
+
+
+def test_topic_queries_roundtrip_and_delete(conn):
+    queries = [("pt", '"Apex Legends"'), ("ja", '"Apex Legends"'), ("ja", "エーペックスレジェンズ"), ("zh-tw", '"Apex英雄"')]
+    topic = add_topic(conn, "teste_apex", "Apex", queries, ["leak"])
+    assert sorted(topic.queries) == sorted(queries)
+    assert topic.editions == ["ja", "pt", "zh-tw"]
+    # recriar substitui as buscas
+    assert add_topic(conn, "teste_apex", "Apex", [("en", "x")]).queries == [("en", "x")]
+
+    insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
+    transform(conn, commit=False)
+    counts = delete_topic(conn, "teste_apex")
+    assert counts["fetches"] == 1 and counts["sightings"] == 2 and counts["articles"] == 2
+    with pytest.raises(LookupError):
+        get_topic(conn, "teste_apex")

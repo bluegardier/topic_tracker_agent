@@ -5,7 +5,7 @@ Números medidos entram aqui depois do backfill.
 
 | Fonte | Como | Prós | Contras |
 |---|---|---|---|
-| Google News RSS | `news.google.com/rss/search?q=<termo>&hl=pt-BR&gl=BR&ceid=BR:pt-419` (e `en-US`) | grátis, sem chave, muito veículo, PT e EN | link é redirect do Google (resolver para a URL final); ~100 itens por busca; sem histórico longo |
+| Google News RSS | `news.google.com/rss/search?q=<termo>&hl=pt-BR&gl=BR&ceid=BR:pt-419`; uma edição por idioma/região (`tracker.sources.google_news.EDITIONS`) | grátis, sem chave, muito veículo, várias línguas | link é redirect do Google (resolver para a URL final); ~100 itens por busca; sem histórico longo |
 | GDELT DOC 2.0 API (opcional) | `api.gdeltproject.org/api/v2/doc/doc?query=...&mode=artlist&format=json` | grátis, multilíngue, atualiza a cada 15 min, ~3 meses para trás | só metadados (sem texto); ruído alto; limite de requisições não documentado: usar rate limit conservador |
 | RSS de sites | feed direto de veículos do nicho (portais de games, TV, política) | estável, texto ou resumo no feed | precisa curadoria por tópico |
 | Web search (T6) | Tavily, Brave ou Google Programmable Search | busca dirigida para lacunas ("data de estreia?") | paga ou com cota; resultado muda com o tempo |
@@ -36,7 +36,19 @@ Números medidos entram aqui depois do backfill.
 | Bloqueio por robots.txt | 11 de 70 (16%) | respeitado; o artigo fica só com a manchete |
 | Data do Google × data da página | mesmo dia em 40 de 57; ±1 em 7; >1 dia em 10 | republicações e metadado errado: `published_at` é aproximado |
 
+## Edições e termos por idioma (teste de 2026-12-26, últimos 30 dias)
+
+| Busca | Itens | Observação |
+|---|---|---|
+| `"The Traitors"` pt / en / en-gb | 45 / 100 / 100 | en-gb traz a versão britânica (BBC, Radio Times), diferente da en (EUA) |
+| `Divinity Larian` pt / en / ja / zh-tw | 50 / 100 / 19 / 12 | em zh o jogo aparece como 神諭 e como 神界: termos extras |
+| `Divinity Larian` zh-cn (China) | 2 | edição da China quase vazia: não usada |
+| `"Apex Legends"` × `エーペックスレジェンズ` (ja) | 61 / 44 | os dois nomes aparecem nas manchetes |
+| `"Apex Legends"` × `"Apex英雄"` (zh-tw) | 7 / 41 | em chinês o nome local domina |
+
+Consequência para o T1: a mesma história sai com nomes diferentes por idioma (神諭 × Divinity), então dedup
+lexical não junta; é o caso que justifica embeddings multilíngues.
+
 ## Em aberto
 
-- Fontes por idioma além de PT e EN.
 - Reddit (API com cota) como fonte opcional de rumor.

@@ -16,6 +16,8 @@
 
 ## Agente e RAG
 
+- Madaan et al., "Self-Refine" (2023); Shinn et al., "Reflexion" (2023); Huang et al., "LLMs Cannot Self-Correct
+  Reasoning Yet" (ICLR 2024). Resumo em `docs/agente/reflexao.md`.
 - LangGraph (checkpointer, interrupts, `Send`): https://langchain-ai.github.io/langgraph/
 - Anthropic, "Contextual Retrieval" (2024): recuperação contextual e hybrid search com BM25.
 - Microsoft GraphRAG: https://github.com/microsoft/graphrag

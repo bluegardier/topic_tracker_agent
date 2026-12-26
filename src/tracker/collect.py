@@ -55,30 +55,31 @@ def plan_windows(since: date, until: date) -> list[Window]:
     return [Window(until - timedelta(days=i)) for i in range((until - since).days + 1)]
 
 
-def request_url(source: str, topic: Topic, term: str, language: str, window: Window) -> str:
+def request_url(source: str, topic: Topic, term: str, edition: str, window: Window) -> str:
     if source == "google_news":
-        return google_news.search_url(google_news.build_query(term, topic.exclude_terms, window.day), language)
+        return google_news.search_url(google_news.build_query(term, topic.exclude_terms, window.day), edition)
     if source == "gdelt":
+        language = google_news.language_of(edition)
         return gdelt.search_url(gdelt.build_query(term, topic.exclude_terms, language), window.start, window.end)
     raise ValueError(f"fonte desconhecida: {source}")
 
 
-def validate_body(source: str, body: str, language: str) -> int:
+def validate_body(source: str, body: str, edition: str) -> int:
     """Quantos itens a resposta tem; levanta SourceError se não for um resultado válido."""
     if source == "google_news":
-        return len(google_news.parse_rss(body, language))
+        return len(google_news.parse_rss(body, google_news.language_of(edition)))
     return len(gdelt.parse_json(body))
 
 
-def window_done(conn: psycopg.Connection, source: str, topic_id: int, term: str, language: str, window: Window) -> bool:
+def window_done(conn: psycopg.Connection, source: str, topic_id: int, term: str, edition: str, window: Window) -> bool:
     row = conn.execute(
         """
         SELECT 1 FROM raw.fetch
-        WHERE source = %s AND topic_id = %s AND term = %s AND language = %s
+        WHERE source = %s AND topic_id = %s AND term = %s AND edition = %s
           AND window_start = %s AND error IS NULL AND fetched_at >= window_end
         LIMIT 1
         """,
-        (source, topic_id, term, language, window.start),
+        (source, topic_id, term, edition, window.start),
     ).fetchone()
     return row is not None
 
@@ -98,33 +99,33 @@ def collect(
     for source in sources:
         client = clients.get(source) or (google_client() if source == "google_news" else gdelt_client())
         for window in plan_windows(since, until):
-            for term in topic.search_terms:
-                for language in topic.languages:
-                    if not force and window_done(conn, source, topic.topic_id, term, language, window):
-                        stats[f"{source}:skipped"] += 1
-                        continue
-                    url = request_url(source, topic, term, language, window)
-                    res = client.get(url)
-                    error = res.error if res.status == 200 or res.error else f"http {res.status}"
-                    if error is None and res.text is not None:
-                        try:
-                            n = validate_body(source, res.text, language)
-                            stats[f"{source}:items"] += n
-                        except SourceError as exc:
-                            error = str(exc)
-                    conn.execute(
-                        """
-                        INSERT INTO raw.fetch (source, topic_id, term, language, window_start, window_end,
-                                               request_url, http_status, body, error)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                        """,
-                        (source, topic.topic_id, term, language, window.start, window.end, url,
-                         res.status, res.text, error),
-                    )
-                    conn.commit()
-                    stats[f"{source}:{'error' if error else 'ok'}"] += 1
-                    if error:
-                        log.warning("%s %s %s %s: %s", source, term, language, window.day, error)
-                    else:
-                        log.info("%s %s %s %s: ok", source, term, language, window.day)
+            for edition, term in topic.queries:
+                if source == "gdelt" and google_news.language_of(edition) not in gdelt.SOURCE_LANG:
+                    continue
+                if not force and window_done(conn, source, topic.topic_id, term, edition, window):
+                    stats[f"{source}:skipped"] += 1
+                    continue
+                url = request_url(source, topic, term, edition, window)
+                res = client.get(url)
+                error = res.error if res.status == 200 or res.error else f"http {res.status}"
+                if error is None and res.text is not None:
+                    try:
+                        stats[f"{source}:items"] += validate_body(source, res.text, edition)
+                    except SourceError as exc:
+                        error = str(exc)
+                conn.execute(
+                    """
+                    INSERT INTO raw.fetch (source, topic_id, term, edition, window_start, window_end,
+                                           request_url, http_status, body, error)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (source, topic.topic_id, term, edition, window.start, window.end, url,
+                     res.status, res.text, error),
+                )
+                conn.commit()
+                stats[f"{source}:{'error' if error else 'ok'}"] += 1
+                if error:
+                    log.warning("%s %s %s %s: %s", source, term, edition, window.day, error)
+                else:
+                    log.info("%s %s %s %s: ok", source, term, edition, window.day)
     return stats

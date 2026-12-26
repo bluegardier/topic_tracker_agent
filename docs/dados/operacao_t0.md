@@ -12,17 +12,23 @@ uv run pytest -q              # testes de banco pulam se o Postgres não respond
 ## Tópico
 
 ```bash
-uv run python -m tracker.cli topic-add gta6 "GTA 6" --term '"GTA 6"' --term '"Grand Theft Auto VI"' \
-    --exclude mod --lang pt --lang en --request "acompanhar GTA 6: lançamento, DLCs, polêmicas"
+uv run python -m tracker.cli topic-add apex "Apex Legends" --term '"Apex Legends"' \
+    --edition pt --edition en --edition ja --edition zh-tw \
+    --edition-term 'ja=エーペックスレジェンズ' --edition-term 'zh-tw="Apex英雄"' \
+    --request "acompanhar Apex Legends: temporadas, eventos, balanceamento, esports, polêmicas"
 uv run python -m tracker.cli topic-list
+uv run python -m tracker.cli topic-delete apex     # apaga o tópico e os dados que só ele trouxe
 ```
 
-Termo entre aspas = frase exata nas duas fontes. Rodar `topic-add` de novo com o mesmo slug atualiza o tópico.
+- `--term`: buscado em todas as `--edition` (padrão pt e en). `--edition-term`: só naquela edição.
+- Edições: pt (Brasil), en (EUA), en-gb, es, fr, de, it, nl, ja, ko, zh-tw. Chinês = Taiwan (a edição da China
+  quase não traz resultado).
+- Termo entre aspas = frase exata. Rodar `topic-add` de novo com o mesmo slug substitui as buscas.
 
 ## Coleta completa (uma linha)
 
 ```bash
-uv run python -m tracker.cli run gta6 --since 2026-12-01 --until 2026-12-26
+uv run python -m tracker.cli run apex --since 2026-11-28 --until 2026-12-26
 ```
 
 Ordem: coleta → transform → resolve (links do Google) → transform → pages (HTML) → transform → relatório.
@@ -32,18 +38,18 @@ O artigo existe mesmo sem link resolvido (identidade pelo `gn_id`); só fica sem
 
 ## Etapas separadas (backfill longo)
 
-Google News: 4 semanas × 2 termos × 2 idiomas = 224 buscas ≈ 6 min. GDELT (opcional) é muito mais lento
+Google News: 1 busca por (edição, termo, dia). Apex = 6 buscas × 29 dias = 174 buscas ≈ 5 min. GDELT (opcional) é muito mais lento
 (~1,5 min por busca no teste), então rode num terminal separado só se quiser:
 
 ```bash
-uv run python -m tracker.cli collect gta6 --since 2026-11-28 --until 2026-12-26 --source google_news
-uv run python -m tracker.cli collect gta6 --since 2026-11-28 --until 2026-12-26 --source gdelt
+uv run python -m tracker.cli collect apex --since 2026-11-28 --until 2026-12-26 --source google_news
+uv run python -m tracker.cli collect apex --since 2026-11-28 --until 2026-12-26 --source gdelt
 uv run python -m tracker.cli transform
-uv run python -m tracker.cli resolve --topic gta6 --limit 500   # ~2,5 s por link: 500 ≈ 20 min
+uv run python -m tracker.cli resolve --topic apex --limit 500   # ~2,5 s por link: 500 ≈ 20 min
 uv run python -m tracker.cli transform
-uv run python -m tracker.cli pages --topic gta6 --limit 2000
+uv run python -m tracker.cli pages --topic apex --limit 2000
 uv run python -m tracker.cli transform
-uv run python -m tracker.cli report gta6              # grava em saida/t0_cobertura_<slug>_<data>.txt
+uv run python -m tracker.cli report apex              # grava em saida/t0_cobertura_<slug>_<data>.txt
 ```
 
 ## Problemas conhecidos

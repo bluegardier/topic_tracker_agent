@@ -23,6 +23,13 @@ def test_google_search_url_uses_edition():
     qs = parse_qs(urlsplit(url).query)
     assert qs["q"] == ['"GTA 6"'] and qs["hl"] == ["pt-BR"] and qs["ceid"] == ["BR:pt-419"]
     assert parse_qs(urlsplit(google_news.search_url("x", "en")).query)["gl"] == ["US"]
+    assert parse_qs(urlsplit(google_news.search_url("x", "en-gb")).query)["ceid"] == ["GB:en"]
+    assert parse_qs(urlsplit(google_news.search_url("x", "zh-tw")).query)["hl"] == ["zh-TW"]
+
+
+def test_language_of_edition():
+    assert [google_news.language_of(e) for e in ("pt", "en-gb", "zh-tw", "ja")] == ["pt", "en", "zh", "ja"]
+    assert all(google_news.language_of(e) in gdelt.SOURCE_LANG for e in google_news.EDITIONS)
 
 
 def test_parse_rss_items():

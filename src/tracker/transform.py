@@ -26,9 +26,9 @@ log = logging.getLogger(__name__)
 MIN_TEXT_CHARS = 300
 
 
-def parse_body(source: str, body: str, language: str) -> list[FeedItem]:
+def parse_body(source: str, body: str, edition: str) -> list[FeedItem]:
     if source == "google_news":
-        return google_news.parse_rss(body, language)
+        return google_news.parse_rss(body, google_news.language_of(edition))
     return gdelt.parse_json(body)
 
 
@@ -36,7 +36,7 @@ def load_sightings(conn: psycopg.Connection, full: bool) -> Counter:
     stats: Counter = Counter()
     fetches = conn.execute(
         """
-        SELECT f.fetch_id, f.source, f.topic_id, f.language, f.body, f.fetched_at
+        SELECT f.fetch_id, f.source, f.topic_id, f.edition, f.body, f.fetched_at
         FROM raw.fetch f
         WHERE f.error IS NULL AND f.body IS NOT NULL
           AND (%s OR NOT EXISTS (SELECT 1 FROM core.article_sighting s WHERE s.fetch_id = f.fetch_id))
@@ -44,9 +44,9 @@ def load_sightings(conn: psycopg.Connection, full: bool) -> Counter:
         """,
         (full,),
     ).fetchall()
-    for fetch_id, source, topic_id, language, body, fetched_at in fetches:
+    for fetch_id, source, topic_id, edition, body, fetched_at in fetches:
         try:
-            items = parse_body(source, body, language)
+            items = parse_body(source, body, edition)
         except SourceError as exc:
             log.warning("fetch %s não parseia: %s", fetch_id, exc)
             stats["fetch_unparseable"] += 1

@@ -43,15 +43,21 @@ ponta antes do próximo.
 ## T2: Agente de acompanhamento (nível 3)
 
 - **Construir:**
-  1. Pedido livre → `TopicSpec` Pydantic (entidades, termos PT/EN, exclusões, o que interessa) com confirmação humana.
+  1. Pedido livre → `TopicSpec` Pydantic (entidades, termos por edição, exclusões, o que interessa) com confirmação humana.
   2. Triagem de relevância por história (modelo barato).
   3. Novidade contra a timeline do tópico: `new | update | repeat` e os fatos novos (camada 4).
   4. Resumo `StoryUpdate{headline, summary, new_facts[], sources[], novelty, importance, confidence}`.
   5. Grounding: todo fato novo aponta um trecho de artigo; conferência em código.
   6. Guardrails: texto web é dado, nunca instrução (delimitação, validação de saída, tools sem efeito).
-  7. Tracing no LangSmith.
-- **Estudar:** structured output, extração × resumo, novelty detection, prompt injection indireta, LLM-as-judge.
-- **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; bateria de injection sem efeito.
+  7. **Reflection** (autocrítica dentro da execução): um crítico revisa o `StoryUpdate` antes da entrega (fato sem
+     trecho de fonte, `update` que repete fato já entregue, rumor dado como confirmado) e o redator corrige, no
+     máximo N rodadas. O crítico usa sinais externos primeiro (a conferência de grounding em código), não só a
+     opinião do próprio LLM. Ver `docs/agente/reflexao.md`.
+  8. Tracing no LangSmith.
+- **Estudar:** structured output, extração × resumo, novelty detection, prompt injection indireta, LLM-as-judge,
+  Self-Refine e os limites da autocorreção sem sinal externo.
+- **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; bateria de injection sem efeito;
+  **com × sem reflection** comparados (grounding, acurácia de novidade, custo e latência) para decidir se fica ligado.
 - **req:** prompt engineering, structured output, function calling, LangGraph, guardrails, observabilidade.
 
 ## T3: Web/API (nível 3)
@@ -74,14 +80,23 @@ ponta antes do próximo.
   definido antes; uma queda simulada retomada sem duplicar entrega.
 - **req:** mensageria, assíncrono, distribuído, HITL, recuperação de falhas.
 
-## T5: Memória e perguntas sobre o tópico (nível 4)
+## T5: Memória, Reflexion e perguntas sobre o tópico (nível 4)
 
-- **Construir:** estado consolidado do tópico ("onde estamos": elenco atual, datas, pendências), atualizado a cada
-  entrega; memória do usuário aprendida do feedback (fontes preferidas, nível de detalhe); perguntas livres
-  ("o que mudou no elenco desde março?") com hybrid search (pgvector + `tsvector`, RRF), filtro por data e reranker.
-- **Estudar:** memória curta × longa × episódica, consolidação de memória, hybrid search, reranking, contextual retrieval.
-- **Pronto quando:** golden set de perguntas com recall@k, MRR e fidelidade da resposta medidos.
-- **req:** RAG, hybrid search, reranking, recuperação contextual, memória.
+- **Construir:**
+  1. Estado consolidado do tópico ("onde estamos": elenco atual, datas, pendências), atualizado a cada entrega.
+  2. Memória do usuário aprendida do feedback (fontes preferidas, nível de detalhe).
+  3. **Reflexion** (aprendizado entre execuções): cada falha com sinal (feedback "repetido"/"irrelevante" do T3–T4,
+     caso reprovado no golden set) gera uma reflexão verbal curta ("entreguei como nova a estreia já anunciada;
+     a matéria em japonês era a mesma história"), guardada na memória episódica do tópico e recuperada nas
+     decisões seguintes de novidade e relevância. Uma lição só entra se melhorar o holdout; tem validade,
+     limite de quantidade por tópico e auditoria (de onde veio, quando, que efeito teve).
+  4. Perguntas livres ("o que mudou no elenco desde março?") com hybrid search (pgvector + `tsvector`, RRF),
+     filtro por data e reranker.
+- **Estudar:** memória curta × longa × episódica, consolidação de memória, Reflexion, overfitting de prompt por
+  lições, hybrid search, reranking, contextual retrieval.
+- **Pronto quando:** golden set de perguntas com recall@k, MRR e fidelidade medidos; taxa de "repetido" antes ×
+  depois das lições, com lições aceitas e rejeitadas registradas com a evidência.
+- **req:** RAG, hybrid search, reranking, recuperação contextual, memória, avaliação contínua.
 
 ## T6: Pesquisa ativa e verificação (nível 4–5, multi-agente)
 
