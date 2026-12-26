@@ -1,0 +1,130 @@
+"""Coleta: uma busca por (fonte, termo, idioma, dia), gravada em raw.fetch.
+
+Idempotente: uma janela já fechada (fim antes do horário da coleta) com resposta válida não é buscada de novo,
+a menos que `force`. A janela de hoje é buscada a cada execução (ainda está aberta).
+"""
+
+import logging
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+
+import psycopg
+
+from core.http.ratelimit import MultiWindowRateLimiter
+from tracker.http import PoliteClient
+from tracker.sources import gdelt, google_news
+from tracker.sources.items import SourceError
+from tracker.topics import Topic
+
+log = logging.getLogger(__name__)
+
+SOURCES = ("google_news", "gdelt")
+# GDELT fora do padrão: no teste de 2026-12-26 trouxe 2 artigos contra 473 do Google, com 429 constante
+# (~1,5 min por busca). Continua disponível com --source gdelt.
+DEFAULT_SOURCES = ("google_news",)
+
+
+def google_client() -> PoliteClient:
+    return PoliteClient(MultiWindowRateLimiter([(1, 1.5), (30, 60.0)]), backoff_base=15.0)
+
+
+def gdelt_client() -> PoliteClient:
+    # Documentado: 1 requisição a cada 5 s. Margem de 1 s e backoff longo, porque o 429 vem mesmo assim.
+    return PoliteClient(MultiWindowRateLimiter([(1, 6.0)]), backoff_base=15.0, max_attempts=5, cooldown=5.0)
+
+
+@dataclass(frozen=True)
+class Window:
+    day: date
+
+    @property
+    def start(self) -> datetime:
+        return datetime.combine(self.day, time.min, tzinfo=timezone.utc)
+
+    @property
+    def end(self) -> datetime:
+        return self.start + timedelta(days=1)
+
+
+def plan_windows(since: date, until: date) -> list[Window]:
+    """Janelas diárias (UTC) de `since` até `until`, inclusive, da mais recente para a mais antiga."""
+    if until < since:
+        raise ValueError("until antes de since")
+    return [Window(until - timedelta(days=i)) for i in range((until - since).days + 1)]
+
+
+def request_url(source: str, topic: Topic, term: str, language: str, window: Window) -> str:
+    if source == "google_news":
+        return google_news.search_url(google_news.build_query(term, topic.exclude_terms, window.day), language)
+    if source == "gdelt":
+        return gdelt.search_url(gdelt.build_query(term, topic.exclude_terms, language), window.start, window.end)
+    raise ValueError(f"fonte desconhecida: {source}")
+
+
+def validate_body(source: str, body: str, language: str) -> int:
+    """Quantos itens a resposta tem; levanta SourceError se não for um resultado válido."""
+    if source == "google_news":
+        return len(google_news.parse_rss(body, language))
+    return len(gdelt.parse_json(body))
+
+
+def window_done(conn: psycopg.Connection, source: str, topic_id: int, term: str, language: str, window: Window) -> bool:
+    row = conn.execute(
+        """
+        SELECT 1 FROM raw.fetch
+        WHERE source = %s AND topic_id = %s AND term = %s AND language = %s
+          AND window_start = %s AND error IS NULL AND fetched_at >= window_end
+        LIMIT 1
+        """,
+        (source, topic_id, term, language, window.start),
+    ).fetchone()
+    return row is not None
+
+
+def collect(
+    conn: psycopg.Connection,
+    topic: Topic,
+    since: date,
+    until: date,
+    sources: Iterable[str] = DEFAULT_SOURCES,
+    clients: dict[str, PoliteClient] | None = None,
+    force: bool = False,
+) -> Counter:
+    """Busca todas as janelas pendentes do tópico. Cada requisição é gravada e commitada na hora."""
+    clients = clients or {}
+    stats: Counter = Counter()
+    for source in sources:
+        client = clients.get(source) or (google_client() if source == "google_news" else gdelt_client())
+        for window in plan_windows(since, until):
+            for term in topic.search_terms:
+                for language in topic.languages:
+                    if not force and window_done(conn, source, topic.topic_id, term, language, window):
+                        stats[f"{source}:skipped"] += 1
+                        continue
+                    url = request_url(source, topic, term, language, window)
+                    res = client.get(url)
+                    error = res.error if res.status == 200 or res.error else f"http {res.status}"
+                    if error is None and res.text is not None:
+                        try:
+                            n = validate_body(source, res.text, language)
+                            stats[f"{source}:items"] += n
+                        except SourceError as exc:
+                            error = str(exc)
+                    conn.execute(
+                        """
+                        INSERT INTO raw.fetch (source, topic_id, term, language, window_start, window_end,
+                                               request_url, http_status, body, error)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        """,
+                        (source, topic.topic_id, term, language, window.start, window.end, url,
+                         res.status, res.text, error),
+                    )
+                    conn.commit()
+                    stats[f"{source}:{'error' if error else 'ok'}"] += 1
+                    if error:
+                        log.warning("%s %s %s %s: %s", source, term, language, window.day, error)
+                    else:
+                        log.info("%s %s %s %s: ok", source, term, language, window.day)
+    return stats

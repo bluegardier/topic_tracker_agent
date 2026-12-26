@@ -1,0 +1,51 @@
+# Segredos (chaves de APIs de notícias, de mercado e de LLM)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Dados locais (notícias, preços, dumps, saídas)
+data/
+saida/
+*.dump
+*.sql.gz
+pgdata/
+
+# MLflow / Langfuse / volumes locais
+mlruns/
+mlartifacts/
+volumes/
+
+# Modelos treinados
+*.pkl
+*.joblib
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Logs e sistema
+*.log
+.DS_Store
+.idea/
+.vscode/

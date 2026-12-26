@@ -1,0 +1,120 @@
+"""Fluxo raw -> core no Postgres local, dentro de uma transação desfeita no fim (não deixa lixo no banco)."""
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+import psycopg
+import pytest
+
+from core.db.settings import DbSettings
+from tracker.collect import Window, window_done
+from tracker.resolve import pending_ids, save
+from tracker.topics import add_topic
+from tracker.transform import transform
+
+FIXTURES = Path(__file__).parent / "fixtures"
+WINDOW = Window(datetime(2026, 12, 11).date())
+
+
+@pytest.fixture
+def conn():
+    try:
+        c = psycopg.connect(DbSettings().conninfo("ingestor_rw"), connect_timeout=3)
+    except (psycopg.OperationalError, ValueError) as exc:
+        pytest.skip(f"Postgres indisponível: {exc}")
+    try:
+        yield c
+    finally:
+        c.rollback()
+        c.close()
+
+
+def insert_fetch(conn, topic_id, source, body, fetched_at=datetime(2026, 12, 12, 1, tzinfo=timezone.utc)):
+    (fid,) = conn.execute(
+        """
+        INSERT INTO raw.fetch (source, topic_id, term, language, window_start, window_end, request_url,
+                               fetched_at, http_status, body)
+        VALUES (%s, %s, 'x', 'pt', %s, %s, 'https://teste', %s, 200, %s) RETURNING fetch_id
+        """,
+        (source, topic_id, WINDOW.start, WINDOW.end, fetched_at, body),
+    ).fetchone()
+    return fid
+
+
+def test_flow_dedups_by_canonical_url_and_is_idempotent(conn):
+    topic = add_topic(conn, "teste_transform", "Reality Exemplo", ['"Reality Exemplo"'])
+    insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
+    insert_fetch(conn, topic.topic_id, "gdelt", (FIXTURES / "gdelt.json").read_text())
+
+    first = transform(conn, commit=False)
+    assert first["sightings"]["sightings"] == 4
+    assert first["link"]["linked"] == 4
+    assert first["link"]["new_article"] == 4  # Google entra pelo gn_id, ainda sem URL
+
+    assert set(pending_ids(conn, 10, topic.topic_id)) == {"CBMiAAA111", "CBMiBBB222"}
+    # a matéria do Google é a mesma do GDELT (lá com utm_source e www); a outra resolução falhou
+    save(conn, "CBMiAAA111", "https://portalum.example/tv/reality-exemplo-estreia", None, commit=False)
+    save(conn, "CBMiBBB222", None, "batchexecute: http 500", commit=False)
+
+    second = transform(conn, commit=False)
+    assert second["sightings"]["sightings"] == 0  # fetches já processados
+    assert second["resolutions"]["merged"] == 1
+    assert second["link"]["linked"] == 0
+
+    rows = conn.execute(
+        """
+        SELECT a.canonical_url, a.gn_id, a.source_name, a.published_at, array_agg(s.source ORDER BY s.source)
+        FROM core.article a JOIN core.article_sighting s USING (article_id)
+        WHERE s.topic_id = %s GROUP BY a.article_id ORDER BY a.canonical_url NULLS LAST
+        """,
+        (topic.topic_id,),
+    ).fetchall()
+    assert len(rows) == 3
+    merged = rows[1] if "portalum" in (rows[1][0] or "") else rows[0]
+    assert merged[0] == "https://portalum.example/tv/reality-exemplo-estreia"
+    assert merged[1] == "CBMiAAA111"
+    assert merged[4] == ["gdelt", "google_news"]
+    assert merged[2] == "Portal Um"  # nome do veículo vem do Google News
+    assert merged[3] == datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc)  # pubDate do Google, não seendate
+    unresolved = rows[2]
+    assert unresolved[0] is None and unresolved[1] == "CBMiBBB222"
+
+    # id que falhou continua pendente até o limite de tentativas; o resolvido sai da fila
+    assert pending_ids(conn, 10, topic.topic_id) == ["CBMiBBB222"]
+
+    full = transform(conn, full=True, commit=False)
+    assert full["link"]["linked"] == 0
+    assert conn.execute(
+        "SELECT count(*) FROM core.article_sighting WHERE topic_id = %s", (topic.topic_id,)
+    ).fetchone()[0] == 4
+
+
+def test_resolution_without_other_source_sets_url(conn):
+    topic = add_topic(conn, "teste_resolve", "Reality Exemplo", ['"Reality Exemplo"'])
+    insert_fetch(conn, topic.topic_id, "google_news", (FIXTURES / "google_news.xml").read_text())
+    transform(conn, commit=False)
+    save(conn, "CBMiBBB222", "https://www.revistadois.example/elenco?utm_campaign=x", None, commit=False)
+    out = transform(conn, commit=False)
+    assert out["resolutions"]["resolved"] == 1
+    row = conn.execute("SELECT canonical_url, domain FROM core.article WHERE gn_id = 'CBMiBBB222'").fetchone()
+    assert row == ("https://revistadois.example/elenco", "revistadois.example")
+
+
+def test_window_done_only_for_closed_valid_windows(conn):
+    topic = add_topic(conn, "teste_window", "Janela", ["x"])
+    assert not window_done(conn, "gdelt", topic.topic_id, "x", "pt", WINDOW)
+    insert_fetch(conn, topic.topic_id, "gdelt", "{}", fetched_at=datetime(2026, 12, 11, 12, tzinfo=timezone.utc))
+    assert not window_done(conn, "gdelt", topic.topic_id, "x", "pt", WINDOW)  # coletada com a janela aberta
+    insert_fetch(conn, topic.topic_id, "gdelt", "{}")
+    assert window_done(conn, "gdelt", topic.topic_id, "x", "pt", WINDOW)
+
+
+def test_agent_ro_cannot_read_raw():
+    try:
+        c = psycopg.connect(DbSettings().conninfo("agent_ro"), connect_timeout=3)
+    except (psycopg.OperationalError, ValueError) as exc:
+        pytest.skip(f"Postgres indisponível: {exc}")
+    with c:
+        c.execute("SELECT count(*) FROM core.article")
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            c.execute("SELECT count(*) FROM raw.fetch")

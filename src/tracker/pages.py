@@ -1,0 +1,117 @@
+"""Baixa o HTML dos artigos com texto pendente e grava em raw.page. A extração do texto fica no transform.
+
+Educação com os sites: respeita o robots.txt (cache por host), espera `per_domain_seconds` entre duas páginas do
+mesmo domínio e limita o total por segundo. Paywall não é contornado: vira texto vazio ou curto (`empty`).
+"""
+
+import logging
+import time
+from collections import Counter
+from collections.abc import Callable
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+import psycopg
+
+from core.http.ratelimit import MultiWindowRateLimiter
+from tracker.http import PoliteClient
+from tracker.urls import domain_of
+
+log = logging.getLogger(__name__)
+
+ROBOTS_AGENT = "topic_tracker_agent"
+
+
+def pages_client() -> PoliteClient:
+    return PoliteClient(MultiWindowRateLimiter([(2, 1.0)]), max_attempts=2, backoff_base=5.0, timeout=15.0)
+
+
+class RobotsCache:
+    """robots.txt por esquema+host. 404 = tudo liberado; 401/403 = tudo proibido; erro de rede = liberado."""
+
+    def __init__(self, client: PoliteClient) -> None:
+        self._client = client
+        self._cache: dict[str, RobotFileParser] = {}
+
+    def allowed(self, url: str) -> bool:
+        parts = urlsplit(url)
+        base = f"{parts.scheme}://{parts.netloc}"
+        if base not in self._cache:
+            rp = RobotFileParser()
+            res = self._client.get(f"{base}/robots.txt")
+            if res.status in (401, 403):
+                rp.disallow_all = True
+            elif res.status == 200 and res.text and "html" not in (res.content_type or ""):
+                rp.parse(res.text.splitlines())
+            else:
+                rp.allow_all = True
+            self._cache[base] = rp
+        return self._cache[base].can_fetch(ROBOTS_AGENT, url)
+
+
+class DomainSpacer:
+    """Garante um intervalo mínimo entre duas requisições ao mesmo domínio."""
+
+    def __init__(self, seconds: float, clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep) -> None:
+        self._seconds = seconds
+        self._last: dict[str, float] = {}
+        self._clock = clock
+        self._sleep = sleep
+
+    def wait(self, domain: str) -> None:
+        last = self._last.get(domain)
+        if last is not None:
+            remaining = self._seconds - (self._clock() - last)
+            if remaining > 0:
+                self._sleep(remaining)
+        self._last[domain] = self._clock()
+
+
+def pending_articles(conn: psycopg.Connection, limit: int, topic_id: int | None = None) -> list[tuple[int, str]]:
+    return conn.execute(
+        """
+        SELECT a.article_id, a.url
+        FROM core.article a
+        WHERE a.text_status = 'pending' AND a.canonical_url IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM raw.page p WHERE p.url = a.url)
+          AND (%(topic)s::int IS NULL OR EXISTS (
+                SELECT 1 FROM core.article_sighting s WHERE s.article_id = a.article_id AND s.topic_id = %(topic)s))
+        ORDER BY a.first_seen_at DESC
+        LIMIT %(limit)s
+        """,
+        {"topic": topic_id, "limit": limit},
+    ).fetchall()
+
+
+def fetch_pages(
+    conn: psycopg.Connection,
+    limit: int = 500,
+    topic_id: int | None = None,
+    client: PoliteClient | None = None,
+    per_domain_seconds: float = 3.0,
+) -> Counter:
+    client = client or pages_client()
+    robots = RobotsCache(client)
+    spacer = DomainSpacer(per_domain_seconds)
+    stats: Counter = Counter()
+    todo = pending_articles(conn, limit, topic_id)
+    log.info("%d página(s) para baixar", len(todo))
+    for i, (_, url) in enumerate(todo, 1):
+        spacer.wait(domain_of(url))
+        if not robots.allowed(url):
+            row = (url, None, None, None, None, "robots")
+        else:
+            res = client.get(url)
+            is_html = "html" in (res.content_type or "")
+            error = res.error or (None if is_html or res.status != 200 else "not_html")
+            row = (url, res.final_url, res.status, res.content_type, res.text if is_html else None, error)
+        conn.execute(
+            "INSERT INTO raw.page (url, final_url, http_status, content_type, html, error) VALUES (%s, %s, %s, %s, %s, %s)",
+            row,
+        )
+        conn.commit()
+        stats[row[5] or f"http {row[2]}"] += 1
+        if i % 50 == 0:
+            log.info("%d/%d páginas (%s)", i, len(todo), dict(stats))
+    return stats
