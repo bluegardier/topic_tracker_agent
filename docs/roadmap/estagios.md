@@ -49,7 +49,8 @@ padrão `centroid-v2` (B-cubed holdout 0,79). Falta a validação do usuário e 
   1. Pedido livre → `TopicSpec` Pydantic (entidades, termos por edição, exclusões, o que interessa) com confirmação humana.
   2. Triagem por história (modelo barato): relevância ao tópico + categoria `categories-v1` (oficial, rumor,
      bastidores, andamento, polemica, misc), em `docs/agente/categorias.md`. Misc sai do resumo com contagem.
-  3. Novidade contra a timeline do tópico: `new | update | repeat` e os fatos novos (camada 4).
+  3. Novidade contra a timeline do tópico: `new | update | repeat` e os fatos novos (camada 4). Regras e golden
+     em `docs/agente/novidade.md` (golden pronto em 2026-12-27; métrica principal: taxa de notícia escondida).
   4. Resumo `StoryUpdate{headline, summary, new_facts[], sources[], novelty, importance, confidence}`.
   5. Grounding: todo fato novo aponta um trecho de artigo; conferência em código.
   6. Guardrails: texto web é dado, nunca instrução (delimitação, validação de saída, tools sem efeito).

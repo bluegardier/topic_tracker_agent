@@ -147,3 +147,54 @@ def test_review_merge_appends_only_marked(tmp_path):
     assert merge(review, pares) == 1  # A-B já existe; E-F não foi marcado
     pairs = load_pairs(pares)
     assert [(p.a, p.b, p.same_story, p.stratum, p.tags) for p in pairs[1:]] == [("gn:C", "gn:D", False, "revisao", ("cross_lang",))]
+
+
+def test_novelty_golden_is_consistent():
+    from tracker.golden.novelty import check, load, synthetic_items
+
+    g = load(EVALS.parent / "t2" / "novidade.toml", EVALS.parent / "t2" / "novidade_sinteticos.toml")
+    assert not check(g)
+    syn = synthetic_items(EVALS.parent / "t2" / "novidade_sinteticos.toml")
+    assert all(k in syn for c in g.cases if c.synthetic for k in c.articles)
+    assert 0.15 <= sum(c.holdout for c in g.cases) / len(g.cases) <= 0.25
+    assert {c.novelty for c in g.cases if c.holdout} == {"new", "update", "repeat"}
+
+
+def test_novelty_timeline_is_teacher_forced():
+    from tracker.golden.novelty import Case, Fact, Golden, check
+
+    def case(cid, day, novelty, facts=()):
+        return Case(cid, "t", "s", day, False, novelty, (), tuple(Fact(f"{cid}_{i}", t, True, "confirmado", ("syn:a",))
+                                                                 for i, t in enumerate(facts)), ("syn:a",), synthetic=True)
+
+    g = Golden([case("c1", "2026-12-01", "new", ["estreia em janeiro"]), case("c2", "2026-12-02", "repeat"),
+                case("c3", "2026-12-03", "update", ["estreia dia 2"])], {"t": ["reality da BBC"]})
+    assert g.timeline(g.cases[0]) == ["reality da BBC"]
+    assert g.timeline(g.cases[2]) == ["reality da BBC", "estreia em janeiro"]  # vem do gabarito, não do agente
+    assert not check(g)
+    g.cases[2] = case("c3", "2026-12-03", "new", ["estreia dia 2"])
+    assert check(g) == ["c3: new numa história já entregue (seria update)"]
+
+
+def test_novelty_cases_cover_relevant_story_days_in_db():
+    from tracker.golden.novelty import case_articles, load, story_members
+
+    try:
+        conn = psycopg.connect(DbSettings().conninfo("agent_ro"), connect_timeout=3)
+    except (psycopg.OperationalError, ValueError) as exc:
+        pytest.skip(f"Postgres indisponível: {exc}")
+    with conn:
+        items = load_real(conn, ["divinity"])
+    if not items:
+        pytest.skip("banco sem coleta")
+    g = load(EVALS.parent / "t2" / "novidade.toml", Path("/nao/existe"))
+    members = story_members(EVALS / "clusters.toml")
+    for c in g.cases:
+        keys = {a.key for a in case_articles(c, items, members)}
+        assert keys, c.id
+        assert all(set(f.sources) <= keys for f in c.facts), c.id
+    relevant = {s["id"] for b in tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))["block"]
+                for s in b["story"] if s["relevant"]}
+    days = {(s, items[k].published_at.astimezone(timezone.utc).date().isoformat())
+            for s in relevant for k in members[s] if k in items}
+    assert days == {(c.story, c.day) for c in g.cases}  # toda história relevante em todo dia tem caso

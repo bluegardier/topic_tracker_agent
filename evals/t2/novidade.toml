@@ -1,0 +1,516 @@
+# Golden set de novidade do T2 (camada 4): uma história num dia é nova, atualização ou repetida?
+# Rotulado pelo Claude em 2026-12-27 lendo manchete e texto. Regras completas: docs/agente/novidade.md.
+#
+# Caso = (tópico, história do gabarito em evals/t1/clusters.toml, dia UTC). Os artigos do caso são os membros
+# da história publicados naquele dia (o loader calcula; nada de lista copiada). Casos sintéticos: novidade_sinteticos.toml.
+#
+# Linha do tempo de entrada do caso = `background` do tópico + fatos (principais e secundários) de todos os casos
+# anteriores do mesmo tópico, ordenados por (dia, id). Vem SEMPRE deste gabarito, nunca da saída do agente
+# (teacher forcing): um erro do agente num caso não contamina a nota dos seguintes.
+#
+# novelty:
+#   new    = acontecimento fora da linha do tempo, com pelo menos um fato principal novo;
+#   update = acontecimento já na linha do tempo, com pelo menos um fato principal novo;
+#   repeat = nenhum fato principal novo. Vale mesmo para história separada no agrupamento (camada 4 resgata o T1).
+# Fato principal (major = true): muda o que o usuário sabe — anúncio, data, número, plataforma, confirmação,
+#   negação, recurso novo, declaração nova de pessoa citada. Opinião, análise, contexto e cor não são fatos.
+# Fato secundário (major = false): detalhe de algo já sabido. Não decide o rótulo; o agente citar ou não, tanto faz.
+# status: "confirmado" (dito pela empresa, emissora ou pessoa citada) ou "rumor" (vazamento, especulação de fãs).
+#   Rumor que vira confirmado é update; negação de rumor é update.
+# Importância é outro eixo: um `new` pode ser pouco importante (tag baixa_importancia).
+# sources: artigos do caso que trazem o fato (1 a 3, não todos).
+# holdout = true: ~20% dos casos, escolhidos à mão para ter new, repeat e história separada (o corte por data do T1
+#   daria 50% e deixaria o dev sem casos suficientes para ajustar prompt). Atualizações do holdout vêm dos sintéticos.
+
+[[background]]
+topic = "divinity"
+facts = [
+  "Divinity é o próximo RPG da Larian depois de Baldur's Gate 3, anunciado no The Game Awards 2025 com um trailer cinematográfico.",
+  "Se passa em Rivellon, o universo da série Divinity (Original Sin 1 e 2).",
+  "Sem data de lançamento nem plataformas anunciadas.",
+  "A Larian não fará Baldur's Gate 4.",
+]
+
+[[case]]
+id = "div_01"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-03"
+holdout = false
+novelty = "new"
+tags = ["volume_alto"]
+# 22 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_01_f1"
+text = "Divinity ficou em 1º lugar na lista Most Wanted 2026 do PC Gaming Show."
+major = true
+status = "confirmado"
+sources = ["gn:CBMixwJBVV95cUxNaDBUSzVJN2lvM2dHaHdmSEJzcGZGSzdjdnBDZng4OTRSUFpicVJSbzRpcjUwYk94RW9HSmFXRlF3bldVYkQyQXNXWmJmWWo3NDVwUGFqX0RjX0E5NzFrLWFkMng5UTVRVU84cnphUjUwanJ5MmNseEVzbnFWbkFhSXRfdjRVd0NwN3VjUVAwWWVVTXZUeWFjTlU5Y3JHSHdHNUdpT0U5RzB3cVd3dTBvbnhqeFI3NXpGSW0xZTdCUlVKQ0t3MVFjckZNWEFXaGlwbXgzTXBCQUNfVUcwSzV2eUtvdnlzeUowRjhVMTRpeFRyNzVtTjVqcGFTZGxRZXVhWVRfRjROTEtST3FaT1BPejAtSHotT1NveTVKTC1jS0ZlYlp4RDBtWTV4R3JxTHFUWlF2VlpWelZ4VDJjQmdtd3UwUGxXNFk", "gn:CBMioAFBVV95cUxPYWJfeHFFUVlZSGZ1ak85N1lfRkdlV0EzNWFuVkhVaVBWME9tUldvN1dTbVBJZFBuMXRQd3o2Sk44SWxJYUJPTkZWX3RFdW8zT3lfQ1p2c2lZMnZlUzRkZjVXZkJiMm1iMVNlblRyV1U4YmtUa3RjVFlxa1REWV9mbHkzZE9WQkRwWFJ6enVUaERMckNuTzBVNTg5UVdXX2R0", "gn:CBMijgFBVV95cUxQbGVvZmlMczhVSWY1ZmRjUm43TUdLU0hXOFVEcU5nOUhUTGNWMmwteW9meGttc0xESUJIVUNaTks1SU8xSE1scWQySGRfQmRJMDdMSlFESWNrTTJMSXpSQlYzbE1XTE9EYXlTT1FLWXpxZzFHc0NTSnZYd1djQUlYVTN0Wmk4SVdiUkpTWm5B"]
+
+[[case.fact]]
+id = "div_01_f2"
+text = "A Larian mostrou no PC Gaming Show um documentário de bastidores de 10 a 11 minutos, sem gameplay."
+major = true
+status = "confirmado"
+sources = ["gn:CBMihAFBVV95cUxNSTdUX2ZhQXRNMl8wc19rdkljY3cwYmhNQlJNRjlDWkZ2dWgzRmdxWUxLZFRJaGVGQnNZVkhSeUExQ0Q5Wk5SUk1UY3ZkYkJhTHczZ2o1anNaOFB3NWl5NzlycVJocF9NVjJxbTlnUnp5bFF1NHpadVB5YWx1YS1XdUdwazQ", "gn:CBMixwJBVV95cUxNaDBUSzVJN2lvM2dHaHdmSEJzcGZGSzdjdnBDZng4OTRSUFpicVJSbzRpcjUwYk94RW9HSmFXRlF3bldVYkQyQXNXWmJmWWo3NDVwUGFqX0RjX0E5NzFrLWFkMng5UTVRVU84cnphUjUwanJ5MmNseEVzbnFWbkFhSXRfdjRVd0NwN3VjUVAwWWVVTXZUeWFjTlU5Y3JHSHdHNUdpT0U5RzB3cVd3dTBvbnhqeFI3NXpGSW0xZTdCUlVKQ0t3MVFjckZNWEFXaGlwbXgzTXBCQUNfVUcwSzV2eUtvdnlzeUowRjhVMTRpeFRyNzVtTjVqcGFTZGxRZXVhWVRfRjROTEtST3FaT1BPejAtSHotT1NveTVKTC1jS0ZlYlp4RDBtWTV4R3JxTHFUWlF2VlpWelZ4VDJjQmdtd3UwUGxXNFk", "gn:CBMijgFBVV95cUxQbGVvZmlMczhVSWY1ZmRjUm43TUdLU0hXOFVEcU5nOUhUTGNWMmwteW9meGttc0xESUJIVUNaTks1SU8xSE1scWQySGRfQmRJMDdMSlFESWNrTTJMSXpSQlYzbE1XTE9EYXlTT1FLWXpxZzFHc0NTSnZYd1djQUlYVTN0Wmk4SVdiUkpTWm5B"]
+
+[[case.fact]]
+id = "div_01_f3"
+text = "Swen Vincke diz que a quantidade de escolhas e consequências faz Baldur's Gate 3 parecer linear; o salto seria igual ao de Original Sin 2 para BG3."
+major = true
+status = "confirmado"
+sources = ["gn:CBMiqgFBVV95cUxOeGxBZGFRa1IzZXQtZGNWa2IxVEZKM3B5bWNUWUZOS2xZNHU0WURHOXRPcjd3U2R3cjM2bG51RTFQYUtaQVlqQlhMYjd5ejFrazU1eDhZNm5fQnZvYXJhbUtrcDYxckRnc1hWR0NYUzJaeEZrZGRJZDlGRDVENUFDUDJPbFptaDE5eFBBYUtfMkRHSVdJZjFSOU5KRGRLVkhsbVMwVk9RaGlpUQ", "gn:CBMivgFBVV95cUxPczhFb3VmYkxaaGRXaXd3X3IwemhlOHFDWU1QTk5sN012cGdYYWY1dXh3Ykxta0RHVGp6Zmx0TjEzWkd4eE9sQ3lkTXdPWHVDT3BoVmE1ekF6OUtoVUxoZ1JWMzdRc1pxSkMwa0pncmxJbnhVdVFnY0ZhV2ZNbjVEcHlyc1VBOWdKLXBWYTl6NHZLRERsUUVZWEg5LS05Wnl6ZEZEb1lsM09raDRjTy00OV83SnYtcnkyM0NOSmxR", "gn:CBMiR0FVX3lxTE9uQ2dEVk9ZMVFlWGFhRTE5WEJnZWRqX1ZXeTRLcHdqQlE5Nko4MWMyMXdLOHhaMlhJOXYwblNuREo5YVpTNTJ3"]
+
+[[case.fact]]
+id = "div_01_f4"
+text = "O mundo inteiro muda conforme as escolhas, podendo fechar caminhos; no co-op, as ações de um jogador mudam o mundo do outro."
+major = true
+status = "confirmado"
+sources = ["gn:CBMikgJBVV95cUxNZU5XMHVIQkZ6LTRZZHN0RlA4UDZRSVVSdVZUaUZWcjU5aHhPa0pZTl9Udnd1YjlFMlhFNDFHdGJaZFdwXzA3UV9GR0JYZ2RhZm0tQUFJWEdEZEljQTV4QUtFdVE3WmVSYVFWSkhmR1NTM2RiRWxKSEFkUUNJeTJqR2FlODR5NnRyZlZZTDRnQ05XSkVVaEgtdkVjcnJIM2VDdjAwcDhLSHZMdlhoVEhGX0dIMnhFRE9uQ2g1Q0w3VVA3VEJXUi15QUstMUFLenFOVE9mNUFkbkF4eGM4TVJabVpmVG5HQUo0djFwdEZQSnZGa1Rpcktncl9MOE9hWFV2T0JmTVU1dkdOMC12SE14c01R", "gn:CBMijAJBVV95cUxQYW41dG44aFUxZWhMaVVfQkZRYXdIN0JBRE50WndEQWFiODhYWU5KYXAyTXZpQ1VIWExpZnlNVFlLTVZWQ3RnUWNaNHAwU3QwdVJYczl1VUhhNmV3NVM3cGdBZHR1Vk94OWlUT24yRHo2WWJncE5MTjViUTh6azVsb3J6UndSTVAtNlBxV2g3R1Z5UUtZV2xtQUR5dllpT01qM0JvVldSNEtyTHZqdUY0a3owcE1DbnVRdnVsNWNUYllQTFA5b3kyeWpXV3YwM1VhX2dZR1RscVFtZU9EUkVpdmZIazJleEF2dmZCaUtqUWpNYTZRb3FsT0pGZkZXSXFZVHF5THpsODhYcUdP", "gn:CBMiR0FVX3lxTE9uQ2dEVk9ZMVFlWGFhRTE5WEJnZWRqX1ZXeTRLcHdqQlE5Nko4MWMyMXdLOHhaMlhJOXYwblNuREo5YVpTNTJ3"]
+
+[[case.fact]]
+id = "div_01_f5"
+text = "Nick Pechenin: as interações elementais com o cenário (água, superfícies) voltam ao centro do combate."
+major = true
+status = "confirmado"
+sources = ["gn:CBMiowFBVV95cUxPbnBLQ29RaHVIcVp0ckY0eEZiN2twRXlsUUxFeDM5NGl4Ulp3cGp2RlpMNkZkWTAwSnNxNkxEUm5UdDlJM3JzYUdGWEFZUFN6b2NpRG0xaHJRbnFQRzRTcE5XVHFjYS0tRHphZS1VZDNDVWgyVDFCN2ZmZGpkTWxaQURQcElRUGd0RTZpNHFnOXU0VUIyR1NiZno3X3pVdmFQdTJj", "gn:CBMikgFBVV95cUxOaHZqUW93Si14YTR6eG05dDIzYzFJeDRqeEZWQVpHYTN0T014MmVRQnZSZWJfSGVJQ3I1N3NKZmFsRFcxY0YtVjAybHJnYXlfNXA0eHZnQVI4YjZRX2VhWDNqXzVVZ3QxT1VrbzV1eFY5SlZpbXRUZlkyeTZlbE1OLVg5TGh2SlBadEE4SmFIaWNmdw", "gn:CBMi0gFBVV95cUxNTlZyaHBHcFE2bUc5cmJwR2hQTHJhWktIc2M4TGRnY1J6WUlXM0lHSm8wc0k1SGludW5ST2tYOVpocDRUVVBfTTRoZktpdEV1QzYyX2Y2d3VrdkRfcGRqeEdyMnZPcWNvbWYxeVFxSGtYWVduSHJZRnVhSHNOTDdmNk5aZzhnTTR4SVNDeUxQWVJONW9UMVpOZDk4clJNWDAwVlgxZFNPYno0Vm1MM2hnUmlTbWZRU0hUdkZxZmtpeVB6dTA3aWtIRmJ4Qk1HMEc3N3c"]
+
+[[case.fact]]
+id = "div_01_f6"
+text = "Divinity terá mais falas que Baldur's Gate 3."
+major = true
+status = "confirmado"
+sources = ["gn:CBMijgFBVV95cUxQbGVvZmlMczhVSWY1ZmRjUm43TUdLU0hXOFVEcU5nOUhUTGNWMmwteW9meGttc0xESUJIVUNaTks1SU8xSE1scWQySGRfQmRJMDdMSlFESWNrTTJMSXpSQlYzbE1XTE9EYXlTT1FLWXpxZzFHc0NTSnZYd1djQUlYVTN0Wmk4SVdiUkpTWm5B", "gn:CBMixwJBVV95cUxNaDBUSzVJN2lvM2dHaHdmSEJzcGZGSzdjdnBDZng4OTRSUFpicVJSbzRpcjUwYk94RW9HSmFXRlF3bldVYkQyQXNXWmJmWWo3NDVwUGFqX0RjX0E5NzFrLWFkMng5UTVRVU84cnphUjUwanJ5MmNseEVzbnFWbkFhSXRfdjRVd0NwN3VjUVAwWWVVTXZUeWFjTlU5Y3JHSHdHNUdpT0U5RzB3cVd3dTBvbnhqeFI3NXpGSW0xZTdCUlVKQ0t3MVFjckZNWEFXaGlwbXgzTXBCQUNfVUcwSzV2eUtvdnlzeUowRjhVMTRpeFRyNzVtTjVqcGFTZGxRZXVhWVRfRjROTEtST3FaT1BPejAtSHotT1NveTVKTC1jS0ZlYlp4RDBtWTV4R3JxTHFUWlF2VlpWelZ4VDJjQmdtd3UwUGxXNFk"]
+
+[[case.fact]]
+id = "div_01_f7"
+text = "A criação de personagem foi ampliada com opções por espécie, incluindo os genitais de personagens lagarto (Alena Dubrovina)."
+major = true
+status = "confirmado"
+sources = ["gn:CBMi5AFBVV95cUxPMHBON25NcHd3VXNqaGJHUjJQa1Z6MTlCR1Y2MnFyV08tUkNVSF9wbjV4TVdnX1RZcDYzM1ZXT1huM283bDExckp2aDl2TFpQYkdKSGtHekh4WWZETl92RmtnOUc0VTc3eUJiZTV5LXBGeGJFS09DamRHVFZvLWRtZGxoU2U4V3Q5d0M1aWtvUlN0V1dzMnZzQ1ZGLXFoQlN4ZS0zNnJpUUR5dnZmVlZyRDhDY2k4ZWRaX0pkQy02MmFvMUZxOVM1LTduU0lac1Njb2oxRlVtLXNiU2tMS0ZodWdjRjQ", "gn:CBMixwJBVV95cUxNaDBUSzVJN2lvM2dHaHdmSEJzcGZGSzdjdnBDZng4OTRSUFpicVJSbzRpcjUwYk94RW9HSmFXRlF3bldVYkQyQXNXWmJmWWo3NDVwUGFqX0RjX0E5NzFrLWFkMng5UTVRVU84cnphUjUwanJ5MmNseEVzbnFWbkFhSXRfdjRVd0NwN3VjUVAwWWVVTXZUeWFjTlU5Y3JHSHdHNUdpT0U5RzB3cVd3dTBvbnhqeFI3NXpGSW0xZTdCUlVKQ0t3MVFjckZNWEFXaGlwbXgzTXBCQUNfVUcwSzV2eUtvdnlzeUowRjhVMTRpeFRyNzVtTjVqcGFTZGxRZXVhWVRfRjROTEtST3FaT1BPejAtSHotT1NveTVKTC1jS0ZlYlp4RDBtWTV4R3JxTHFUWlF2VlpWelZ4VDJjQmdtd3UwUGxXNFk"]
+
+[[case.fact]]
+id = "div_01_f8"
+text = "Captura de movimento, de performance e gravação de voz passaram a ser feitas dentro do estúdio."
+major = true
+status = "confirmado"
+sources = ["gn:CBMi8gFBVV95cUxPd1psUUw2VjlwT1l1cDhTOGliY3hPUVZhMHNpcW5xSzdYWDY1bFVnS0VSdmZIRGlsQUpOaGhSUjJzQmRMdG5mZk1Ba0FsN3RaeFl3clZoODRwVEFpUE1pQ090RHFORDRhczlpVHpiSThNZk1iLVlYT2o5UTJod3BjaHhSUHlEZ3l5aGZZVkJYd3d2SWRSeXBSb3R0d2ZER3FwZHllSTNhMzVDT0VIa2EzQ1JiRzBaWmIxSk9ub1EwelhrdF9DZ3JKRThfam1lOHpBOVkzdlktN2tiOFFaSk5QWGNuTGFUYmJLM0RZQjBvTVg3QQ"]
+
+[[case.fact]]
+id = "div_01_f9"
+text = "Uma nova equipe de narrativa cuida do lore e da cronologia do universo (Adam Smith)."
+major = true
+status = "confirmado"
+sources = ["gn:CBMilAFBVV95cUxORjdVaEtJVXZCMjF0T3FuNGpBbk9hM1B2S0M1Vk0yaU1jejdNSnVhdzNkRUx4UzUxd2thM2FpV0c4R0RzN1ZlclBDa2dGdGdNaTRSVFlNMWdHOHFrLTY1d2N2ZU5uazZucjNOUTcydnVQb09pZ0YxelFTWi1QQVZXd1haNUdQelFPakhjUlpONXlWSHBN", "gn:CBMi5gFBVV95cUxPbUs3X3JJeUs4SkQtcGE0Um1SaGVhcjlmSlY5dVpUSnBpV0RBN1V0Q1hwdjZ5aHBZeDhFRnhhczQ1OENZUGUxVjJQUlozb1ZtcGdaMHE3VENHNE1tSkUzWDBIRGlIekU5X0I5TGkyQVpzQ3BwZDZ6Rk5rWXA0RWVVZ2xRbDdSOG5HUVdmZzdRQm40Zk1kLThxZlJlZmprbzJ2WEl2djBrU3Vib1U4dEo1RU9iUS1lR0tIcjZtVnJ1QzI0ZS1DMWdtVU5Rb3F0VGhSYXo0OXloOElPZnUzTGhIOWowczlIdw"]
+
+[[case.fact]]
+id = "div_01_f10"
+text = "A Larian brincou que estava 'presa' por ganhar o prêmio."
+major = false
+status = "confirmado"
+sources = ["gn:CBMiR0FVX3lxTFBsSjMzaVptRndaNFRiN0ZGSnFLdnBlUG1KOTI4aVlHdklDLVJpMmE1YzhELTdiY3d0NUY4cW1rcmt1YnhXdFd3"]
+
+[[case.fact]]
+id = "div_01_f11"
+text = "A Larian montou uma equipe de RPG de mesa para testar ideias."
+major = false
+status = "confirmado"
+sources = ["gn:CBMikgJBVV95cUxNZU5XMHVIQkZ6LTRZZHN0RlA4UDZRSVVSdVZUaUZWcjU5aHhPa0pZTl9Udnd1YjlFMlhFNDFHdGJaZFdwXzA3UV9GR0JYZ2RhZm0tQUFJWEdEZEljQTV4QUtFdVE3WmVSYVFWSkhmR1NTM2RiRWxKSEFkUUNJeTJqR2FlODR5NnRyZlZZTDRnQ05XSkVVaEgtdkVjcnJIM2VDdjAwcDhLSHZMdlhoVEhGX0dIMnhFRE9uQ2g1Q0w3VVA3VEJXUi15QUstMUFLenFOVE9mNUFkbkF4eGM4TVJabVpmVG5HQUo0djFwdEZQSnZGa1Rpcktncl9MOE9hWFV2T0JmTVU1dkdOMC12SE14c01R"]
+
+[[case]]
+id = "div_02"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-04"
+holdout = false
+novelty = "repeat"
+tags = ["volume_alto", "pt_en"]
+# 34 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_02_f1"
+text = "Os caminhos possíveis cresceram tanto que a equipe de QA não recebe mais uma lista simples de caminhos críticos."
+major = false
+status = "confirmado"
+sources = ["gn:CBMiuAFBVV95cUxNcG5LSjU0WXc1eU5iU3h4VnotU0VraG5LcW8yMm1ObnRyaGNQS1JYcWE5elZSVXAwWlJLR2NUdjV2bTF5TkV4cmU2RXN6V0RIUVBsSFFieGFZeTgxdDBIazM1NTJrX2FaMUVBUUNDRy1GajhBSnN5eW1DaGVHWDlhdlZyTElFWGt1TkltcERGc1FqODJOT2RsWmtQcjc0UDdPRUtNWjFfWHRPa1BLY0pSS2xTX1pQNy1Y"]
+
+[[case]]
+id = "div_03"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-05"
+holdout = false
+novelty = "repeat"
+tags = []
+# 3 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_04"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-06"
+holdout = false
+novelty = "repeat"
+tags = []
+# 6 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_04_f1"
+text = "As opções por espécie valem também para orcs, não só lagartos."
+major = false
+status = "confirmado"
+sources = ["gn:CBMihAFBVV95cUxNLWdlSDA3T2ljVjUxbUJnTjY4WVZvR2FYRGtlTk1fUll5TXhBMXlVaGR1Z0pKdExRNUVyaUJZQnZ2ek5JaHdmb0JJWmREUlM5MHV1ZWx6QVB4NW82ekE2RHZkZ190ZmxPSlJBSExFZ1FJUTQtd3JkTEUxci1NSzlrVGZNQTQ"]
+
+[[case]]
+id = "div_05"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-07"
+holdout = false
+novelty = "repeat"
+tags = []
+# 5 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_06"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-08"
+holdout = false
+novelty = "repeat"
+tags = []
+# 3 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_07"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-09"
+holdout = false
+novelty = "repeat"
+tags = []
+# 2 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_07_f1"
+text = "Exemplos do combate: um riacho conduz ataque elétrico; um barril explosivo rola ladeira abaixo."
+major = false
+status = "confirmado"
+sources = ["gn:CBMisAFBVV95cUxNMFJESE1mLVF0MGhSSGJid2JNc1NIdVJZU2ZpWWViRnhrY25FcnB2bkZiUDN5djZUbmRjekxydDVvYjNOMW11TTZKakdyOHJ1cXc5aWxYZGhkcXlTSE05MW1vN2FRWml1cjQ1MDVjZ2d0QUxZUVRLeGN3UWJxVk1uUXY1ZDJyVzFVUm4yWTFrQW5TVENUUGRaYXcxTGlfVlF0dnhGeDdmODU3SV9MVEhOUg"]
+
+[[case]]
+id = "div_08"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-10"
+holdout = false
+novelty = "repeat"
+tags = []
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_09"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-12"
+holdout = false
+novelty = "repeat"
+tags = ["sem_texto"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_10"
+topic = "divinity"
+story = "tudo_sobre_divinity"
+day = "2026-12-04"
+holdout = false
+novelty = "repeat"
+tags = ["misc"]
+# 2 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_11"
+topic = "divinity"
+story = "swen_algo_especial"
+day = "2026-12-07"
+holdout = false
+novelty = "new"
+tags = ["baixa_importancia"]
+# 4 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_11_f1"
+text = "Swen Vincke agradeceu no X o 1º lugar na lista e prometeu fazer de Divinity 'algo especial', sem novidade sobre o jogo."
+major = true
+status = "confirmado"
+sources = ["gn:CBMihAFBVV95cUxPOUlLbVJXY0J6RjRlT3ZrZ1d5Y3I4ZV81eU1ybEZnc2lYdlkzcHVnNFF0dWVZTlVIM05Cb1VYNHZRNVdwNDBnUFVQYi1uTEplcE5pN0toTWgtalpIakZfOVJKSlAwNGE5bzZ0V1FCdHFyYlhwdXdDZ1lvcGJaZDlKcWloejE", "gn:CBMioAFBVV95cUxOLVZmWjEwWHMtZ0pUeXdlV3JjamIxU18zMjJEVUJlbHk3YUZyYUFndENHV0wwRlhfN01sWlRHTnA1d0Q2Y0o3YjBBVnJLb0xTV0JEUW1uUUtEeXl2cHhfWXFRM1B2eVZmMGNGeEFTdFRsLUZLRDk3dlJEcDlaSFgtVEdPVDUtSnE4WmhQYXJNZUY4Yk0yTGdtbk9Rek0yOVRQ", "gn:CBMiiAFBVV95cUxQQlBuT0gyOGtMeUhvVVdYbWd1NUxwZWFCTVYxdVBBS0liQ2RwSnQ4LXVpZmRwZ3FkYU5fUGtxMGdhbVJJbTZ6QU9TS3VOTU1hRmVEdmg3bm9BQkFRRlNnUUN1UGZGVGFFaGF0ODZBV0pKLTJSTnhPZ1BxUjQydy13UXBsZFJpdVNz"]
+
+[[case.fact]]
+id = "div_11_f2"
+text = "Divinity ficou à frente de The Witcher 4 e Alien: Isolation 2 na votação."
+major = false
+status = "confirmado"
+sources = ["gn:CBMiiAFBVV95cUxQQlBuT0gyOGtMeUhvVVdYbWd1NUxwZWFCTVYxdVBBS0liQ2RwSnQ4LXVpZmRwZ3FkYU5fUGtxMGdhbVJJbTZ6QU9TS3VOTU1hRmVEdmg3bm9BQkFRRlNnUUN1UGZGVGFFaGF0ODZBV0pKLTJSTnhPZ1BxUjQydy13UXBsZFJpdVNz"]
+
+[[case]]
+id = "div_12"
+topic = "divinity"
+story = "rumor_tga"
+day = "2026-12-06"
+holdout = false
+novelty = "new"
+tags = ["rumor"]
+# 2 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_12_f1"
+text = "A conta chinesa da Larian falou num 'jailbreak' na semana seguinte; fãs especulam novo trailer ou aparição no The Game Awards 2026. Nada confirmado."
+major = true
+status = "rumor"
+sources = ["gn:CBMijwFBVV95cUxOS3ZpVkVGZUdLcTlUVkJjLWVBdUQwYTZES3NTM0NqR1dPMlZYR0N0WExqU1RrUExvcTNrRUlqLUl2eVUxNmg2SWZTTkpTZXFPRjJPemxhLUF4QVpyR3BNZ0xYWTlmMHI0MHdKZDM4RXJxd0xoQm9NU0NnSndnU2tFdnBqME9rbkMtSzFSTHgyVQ", "gn:CBMibkFVX3lxTE1FcmwzZWh4ZmZLTTVsem9yaG1xUjhHbjZCenlYTUlydkxFcGg1UnVZd1gtS0VlUEFQNDFfR3FoSEU2cVVhQUVHaG5kelQ1ZnhyeFd1ejRnb3lFclh1MEpaYTd0X0NlMXB0TkUtX0Z3"]
+
+[[case]]
+id = "div_13"
+topic = "divinity"
+story = "rumor_tga"
+day = "2026-12-07"
+holdout = false
+novelty = "repeat"
+tags = ["rumor", "sem_texto"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_14"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-13"
+holdout = false
+novelty = "repeat"
+tags = []
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_15"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-14"
+holdout = true
+novelty = "new"
+tags = ["volume_alto", "pt_en"]
+# 36 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_15_f1"
+text = "A primeira demonstração de gameplay será em 22/4/2027, na PAX East, em Boston."
+major = true
+status = "confirmado"
+sources = ["gn:CBMigwFBVV95cUxPZURhSVlrS0taWkRmOVhPaEtRZlYxcmdhM3lIVWwxS090ZTBoSk5zcy01ZHRWcHlUMmprSktxcDdBUFp2UldCQlN4bVNRS3NJM2R4TE1ZakFUZGVuSU1oS1hZOHpzX0lRVnJfN1h5dmplV0xub0J0ZHdJcll0V1FsQUJFOA", "gn:CBMiqwFBVV95cUxPdEJPTENnWEJWcUQ5a3B0b2lpWU1TcHBUV1VPYVFjTWowZFhxbzNyRzZPcVl2a1VnVUxHZ09hYUFYS280M0FaLTZNdXlsQXN2SmZWR1FiTVFEUDFJS2c0Ui1kTDdJZTBjQko3V1JIR3FMY0pQczM0dDRvWnVzd1M0YlBKeDVXbnlnNFIzQnNpdTVRT1JmV1RmS3JIRmFDUDkzYk5UNXlfc3FGSW8", "gn:CBMiqwFBVV95cUxPOGRXbFNYOVpRVkZYUEpvdkhDS3JtMUJudmpkYW5QZ2ZGbjZXMThaOEtENzFKV19tMnlhQzY2RkhjeTNBMnpMcnMwcmYzV0x2ZFg1WkduSWdtdmZsMlgycllBc1FRV3l2a2ZwLXFRVERJUk9SaHRRaDV0SjNMR3duYVVPaVBnX0RnQ0E4M0JmaGIwWjRiM0FZUV9fM0ZMcTNuX3hxOTctRm9NSzQ"]
+
+[[case.fact]]
+id = "div_15_f2"
+text = "A apresentação terá cerca de 90 minutos ('mais de uma hora'), ao vivo e sem edição, conduzida por Swen Vincke."
+major = true
+status = "confirmado"
+sources = ["gn:CBMigwFBVV95cUxPZURhSVlrS0taWkRmOVhPaEtRZlYxcmdhM3lIVWwxS090ZTBoSk5zcy01ZHRWcHlUMmprSktxcDdBUFp2UldCQlN4bVNRS3NJM2R4TE1ZakFUZGVuSU1oS1hZOHpzX0lRVnJfN1h5dmplV0xub0J0ZHdJcll0V1FsQUJFOA", "gn:CBMiqwFBVV95cUxPOGRXbFNYOVpRVkZYUEpvdkhDS3JtMUJudmpkYW5QZ2ZGbjZXMThaOEtENzFKV19tMnlhQzY2RkhjeTNBMnpMcnMwcmYzV0x2ZFg1WkduSWdtdmZsMlgycllBc1FRV3l2a2ZwLXFRVERJUk9SaHRRaDV0SjNMR3duYVVPaVBnX0RnQ0E4M0JmaGIwWjRiM0FZUV9fM0ZMcTNuX3hxOTctRm9NSzQ", "gn:CBMiiwFBVV95cUxOcUNGZzFWcGQzTXQ4LVA3ZmVCbTgzZjBYZ1dWVjdCbEhwWHNUTXhnNGJ6ODJsTVhtSzVyOWxXRldOaWRGWmhubHlUc2xQX0lVRFp3TlBWamt1Z0F0cV9FVUJ6UmdVMVY5RkFiRlkzaG5XWkJILWE4aUVPRnZmNU05czVSVmpFUE9YZkgw0gGQAUFVX3lxTE1jQXZjM19TWmE4WFVCQWEtMFlMQlh3dUJrNTdVUUk5R2x3SGVNOHJYcGJFeVk0OGdPcmpQRjg2dTI4YnM1UkFJZkVDcUQyRDJUZy1sX2kxdFJUXzVGR3h4VXF4SW9MWHRYbUEyZ1lPZG1qYkpHM3ZuWVhPeDF0UGRJN1hLYUhrS0lfVmlPLWdBdw"]
+
+[[case.fact]]
+id = "div_15_f3"
+text = "O painel será transmitido ao vivo pela internet."
+major = true
+status = "confirmado"
+sources = ["gn:CBMigwFBVV95cUxPZURhSVlrS0taWkRmOVhPaEtRZlYxcmdhM3lIVWwxS090ZTBoSk5zcy01ZHRWcHlUMmprSktxcDdBUFp2UldCQlN4bVNRS3NJM2R4TE1ZakFUZGVuSU1oS1hZOHpzX0lRVnJfN1h5dmplV0xub0J0ZHdJcll0V1FsQUJFOA", "gn:CBMiiAFBVV95cUxQUmJBWXdIRGNfQWRWRmVxcHdxTXhiamVUTWh4a25nTEpzT3labE5OLTJHam5rQlZkeUhKd28zR2ZKTk9BcWtrMU90eWNaYjl0QnhfM0tvVk83TFE0VmFkOTRxYU9Db21mVVhpTEJXUS1HRWJ0dzRUeGpybERGOXNjRVJ1SFF1bGFT", "gn:CBMic0FVX3lxTE9RRnhrWnYxdW5qOTdiNFpZMWVpWTR0UG0xSFdqVjdaRWNhVzlabGtDZnJ4QzNpeWxnMGtwdW1URHhoanVQeS1fUjJIaEdCdFctRkY2TmFLTEFFZE5jYlp3YW5SR1JzM0FzdTFld3RZQU9NSm8"]
+
+[[case.fact]]
+id = "div_15_f4"
+text = "A plateia poderá influenciar as decisões durante a demonstração."
+major = true
+status = "confirmado"
+sources = ["gn:CBMimwFBVV95cUxPZHNMVnl3ZzdxYVZjbkhDbFJnckFiVVhEal9xUFYyZ2s3bTQ1aVVzdzRORXowMmNPUmExUWhJV3dGb1hDbHJMRjMtTzBTQXF6RlhnbkJzc0Z2SzQzMEoxS2xXVEFlR0hfLVhvN3pRaW5xQjVORkgzNWNBeUpBRUFkamZkbFNEV0xtLU1GWXA3VUdJRDFUUUVsd3pDZ9IBoAFBVV95cUxOelFPN1RRU0VkZTVZblR4eVNXTFNtam5EelRJeGhNMXNJV1gyYUJTQjhHVjlVQlhVN0taQ193S3ZBU1dSOWpfd2RRa2R4Q0d5TGVQUXluaDdUdnpQNGUxbFJJUmowMlV3X0Q0eXBMbXlCYUpZMng2Y0wyZS1zcnVubTZoQzhQam1uSnZFWk9WenhoVF9DZkkyQmxzRUZmVll6", "gn:CBMiiAFBVV95cUxQUmJBWXdIRGNfQWRWRmVxcHdxTXhiamVUTWh4a25nTEpzT3labE5OLTJHam5rQlZkeUhKd28zR2ZKTk9BcWtrMU90eWNaYjl0QnhfM0tvVk83TFE0VmFkOTRxYU9Db21mVVhpTEJXUS1HRWJ0dzRUeGpybERGOXNjRVJ1SFF1bGFT"]
+
+[[case.fact]]
+id = "div_15_f5"
+text = "No estande, sessões a portas fechadas mostrarão versões alternativas da mesma jogabilidade."
+major = true
+status = "confirmado"
+sources = ["gn:CBMiswFBVV95cUxOR1BYM1dIaHQ3bDZwaUxEc25JdmdpSHRsRkd5V0RMRzlmeENTM3lURHlpZFdESzJja09yODlNQ3Z6S1I3SUp2WHkxNWxPTWE3UjNqV01uTW16WDlscS1zMWN1UXl4QXdmMHZiVWQ0d25EcS01SThQRUtrUloyOENlRzRRUW5GbDMxZDFEUHVxUWFzRHltYy1lb2xxcGhydDFTNWR5TTkyS2VMYWJuMkFyb2RDUQ", "gn:CBMilgFBVV95cUxQU2JLTGpXT0RYOThWLW1UUVJxNGtERkxhVlVUdE1nV3MzVlZQdHJpNkl2cVVRU2dYWGUzaWRNVDVUODBCMGFuQjlrQmFRdlVRaGJuUU92bWN3TjJobGFNVGlQX2pqTjI0Qmc4S3JaSEV6UnE2elFsS2JVaXpDVHBOM080cHlSTG9xakdFOThITWw2cEN2VEE", "gn:CBMilwFBVV95cUxQNUMwc3VZQ29ycGZtNXRTNmtIUE11aFFvLW9JeXZKMjlmblJzYmtLOC1CdFdyOUx2YklhaW5WNC1zb2lQbHVleWttOVl1Mk45T0tKTVA2TjVRZ1BuZThzTHhNN1NxQWVVSDcwZGhvRmk4MUJYY01Ca3NTUUxJQVlHb0p1TGN5RTR1YnZmbHQtUVNPWDFJVlJR"]
+
+[[case.fact]]
+id = "div_15_f6"
+text = "O anúncio veio no primeiro vídeo 'Community Update', uma esquete cômica de ~19 minutos com Natasia Demetriou."
+major = true
+status = "confirmado"
+sources = ["gn:CBMigwFBVV95cUxPZURhSVlrS0taWkRmOVhPaEtRZlYxcmdhM3lIVWwxS090ZTBoSk5zcy01ZHRWcHlUMmprSktxcDdBUFp2UldCQlN4bVNRS3NJM2R4TE1ZakFUZGVuSU1oS1hZOHpzX0lRVnJfN1h5dmplV0xub0J0ZHdJcll0V1FsQUJFOA", "gn:CBMiqAFBVV95cUxOckd0N09nWDcwSmk1TU1aU0pMQVY4ZHp4ODh6RE1rWkFTT2MyTnpHR1huLWxvZFVNVWhJV0twSXFSajhxOTQ2TmJxbnEzVmhBYmVBd2czNXR5NE43SzdQTGZxMFg2QkNNSEZtVkEzejV2elQyRFlrNlktN3B1REhPZTVxQjcyc25RWW9DQm9rcE83WTU2WHFNUmVObWdnX2ZWaHlUbmN4c00", "gn:CBMi-gFBVV95cUxOSERiUUdYVTBGeW1SQjI3YlRSOEpqRU44TzJNY0tKME1UV2h2ZzR2c09pYmEtOWRkOFN0Vk9uT3FXSGI0VXprZEtxSXNZanpMQ3ZDWkh5Wkh0c3lqalFGQmNaRS1UMlZGRDNzQjBJQzdpc2hfdVB6RklzS21uaXFOWmhwNWdZRkQ5Q2NRSTF2UVczeURJN1lGczlHbVgyX1hoNklVbFNSdEtPUHBvaHVNUWN1cnlMZmpyVWJ1VjhnaDRZbEUzdy1raU9yb191QUt2dTJUZlRnbU5tbVNFRk81S1RSUGpWTURyX2oxSVJpbGdtRDItazlidzNn"]
+
+[[case.fact]]
+id = "div_15_f7"
+text = "Vincke: Divinity vai 'superar Baldur's Gate 3 em praticamente todos os aspectos'."
+major = true
+status = "confirmado"
+sources = ["gn:CBMiwgFBVV95cUxObm9DTlNRUXlOaHN6NUpEcGt3TWRnYURZWHRnOXQ1YUJQWjEwX2dDdEJzeUViR1BYTGhwVWZDZGlrTk9WVDB0QlRjTmpGbDR5bURpTE11cHJRck9Ya0RTRGMzWlZoZ2otYjBhY2lXLTkyLWFIUUdWX1E0UmdTVy13LUIzTWU5SnNnVVo5NG5sUERVUHdZNy1BU1ZJRWJhckJVRjBiekw1TC00cVk1cEpQOFRYaEZuOGprMXlIb2RyR1ZpZw", "gn:CBMiYEFVX3lxTE4zeTdYMGE5REZoeG5BYlFUMjJuclN2WU9lTkkzWU0ybWJjeUp0MjNzREVQVXFqM3RPXzdQT3d6bVZQR0Q0TWRuRHF6S05JcWh0OV85RXZDeWRQS204NlBRNw", "gn:CBMi0AFBVV95cUxPTEFxal9MNl9mU2FMc0gtc1J3SDFxN0NzR0JpVWdrbTBXZFlEQlFGOUhBZm9vS3dfWHU1RlkxYzdISlJzcmoxX2F1d3JHRHNLdkJLcUprOUVDNG0xYlA4WVJ1UmppbloyR1hQdkFMdVBHdFVnMFZkS1JMal8xYlVHZzhXVnF0a0t0cjF1WFJ2RnZ0TjZlQjJiR1plWEVXMGVmUWhmX3VCb29xbjdadHAzMFM4dU01Q3lVQkRzTGlFT2hLckNnd1JKWWRyZ0taQm9M"]
+
+[[case.fact]]
+id = "div_15_f8"
+text = "Divinity não apareceu no The Game Awards 2026."
+major = true
+status = "confirmado"
+sources = ["gn:CBMiswFBVV95cUxQa3JSYnFBTWtKWFJ0V0FfN1lGR3BheEd1eW5aVHVtTjJ2SXI0SzB3bC1CT3R1OEhtSktYV09LNk1zTGlzaVBBUVhqcko5SmNDWUx4cU9nUHQ0RUd2dWd1S09CR1JMUy1aamxURmljUkQ3YjNSWDkxamFRdXU3WXBkYVlkSVFlaENKbGEyY2E4RzZLZjA1WFc5RzNiRkIta3ZpMlJVN0MzUDFZazNEZHZsd3YyTQ", "gn:CBMiigFBVV95cUxPcjRURnVZTXlONDNDaXlsWlhCcDlHOFlnMVlndjFWQlhCbVRIQW1paVk3X1ZZSW5qeEJscGg1aUoyZl9vZlZXejJVa2c2VTRUX280elZBeVRfc2E5bTVrTXBuM29LR3JST2pLek5pdVEyWU5wQ05JekVPaC1XbE0yc0dMcGJTb2t0ekE", "gn:CBMiqAFBVV95cUxOckd0N09nWDcwSmk1TU1aU0pMQVY4ZHp4ODh6RE1rWkFTT2MyTnpHR1huLWxvZFVNVWhJV0twSXFSajhxOTQ2TmJxbnEzVmhBYmVBd2czNXR5NE43SzdQTGZxMFg2QkNNSEZtVkEzejV2elQyRFlrNlktN3B1REhPZTVxQjcyc25RWW9DQm9rcE83WTU2WHFNUmVObWdnX2ZWaHlUbmN4c00"]
+
+[[case.fact]]
+id = "div_15_f9"
+text = "A Larian passou de 600 pessoas desde o lançamento de BG3."
+major = false
+status = "confirmado"
+sources = ["gn:CBMivgFBVV95cUxPVGhiSjB5X3laRWhDWV9OVzB3d2wzNF82cTNEN0FBajg0UVBwSzlIS3VzSFFuSFh1Vm5nVEY2clE0SkVLVmhwZWRJV1JzR29PZUhLeUdyZjhWSkMzTkVST21LcVY3YnJNMkpwaHpjSE1OUGpHQkRwSnVpV19uX3FFMDdycUhtdUpFZGRZTzJKWXZ3UFZCaloxblhQbE1PVzEwUVlmaThFX001MDlzbmVkOU43TUpnWEM3Skx3RFJR"]
+
+[[case.fact]]
+id = "div_15_f10"
+text = "Adam Smith também estará em Boston."
+major = false
+status = "confirmado"
+sources = ["gn:CBMiiAFBVV95cUxNNmFuVzVyeUxKS0FtTzZTTGZtbzVqYVMxZU5aVkRUa1NDYm9FU282aktNclNZNjFsWXFvTGRLNDdmZC1uWXQwNEdiTThidkphWW9BYTYxcWI1cno2RTdZak5nRk05OXpodGJKQmQ2U2xzZzRpU3FYOV9UUV9tVjRYaTRyVXdxWkJG"]
+
+[[case]]
+id = "div_16"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-15"
+holdout = true
+novelty = "repeat"
+tags = ["pt_en"]
+# 13 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_16_f1"
+text = "A PAX East 2027 vai de 22 a 25 de abril."
+major = false
+status = "confirmado"
+sources = ["gn:CBMi6wFBVV95cUxOT1BfNnVXcXQ0V0FTbjY3ajN6Q3pmczNKalNJNkRZOF9zOTMyLUZFeV9mSkE0MWVGd3hFX084b1NoQzlOUXBocUxPellBQi1YUXpIQTU3M1htbXhzblpXX1BaUFNRb0pSM0RtaDFFZmpmYjVmQXRRV3oyY3RxeGR5dkNGSHMxZmZQTjl5V0lQT2picS1lUFdCYUNJOFp1ZVJEc3hCZ0R2RlBNM2M5YXBGc1ZNR2lBd01SZ21FbUMzTEsyRnBYMmhsTzhvakN0bEdOZUI3WXpFblVMMkg4R1JrY3JjM1llak9Celhn"]
+
+[[case.fact]]
+id = "div_16_f2"
+text = "O jogo reúne equipes de vários estúdios da Larian."
+major = false
+status = "confirmado"
+sources = ["gn:CBMilwFBVV95cUxOYkQzSDNjNndaS2hXR3FGY0V2a3JwSzVZSHRnUmpHMng2bE5Kckp5Ylp5N1BUX3RCcG4zTGI1aGR0Y1J6dWhoN2pfS01ReUpsSWNEVXpQZVRqRWFwbm91M1o4U085WDluekNJN2kwazV0NlZSczY1SGh2TkJuODlTY0VGdl82T3habE5rWS1GTnYyb2I5ZWE00gGcAUFVX3lxTE5ZS1puTGlOZk5lWmdYa0J6VEc2ODJhRTNEWENtZ3NLRVhmMnlsSTZheW9CV3N4TGN4NngzSzY0ZmxLNURTTlRZenZaWE5TZVdDTm9QM0tjR0cwbkVMeHFXcjVBWVFBeHowUy1pUlJjd1JsOUZ1WmFjN19odDR6MzRRR2lJb2VUcWtmU0pMMWJNc09YNnZfa0ZEV2lVZw"]
+
+[[case]]
+id = "div_17"
+topic = "divinity"
+story = "most_wanted_entrevista"
+day = "2026-12-16"
+holdout = false
+novelty = "repeat"
+tags = ["sem_texto"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_18"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-16"
+holdout = false
+novelty = "repeat"
+tags = ["sem_texto"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_19"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-17"
+holdout = true
+novelty = "repeat"
+tags = []
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_20"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-19"
+holdout = false
+novelty = "repeat"
+tags = ["sem_texto"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_21"
+topic = "divinity"
+story = "tudo_sobre_divinity"
+day = "2026-12-20"
+holdout = false
+novelty = "repeat"
+tags = ["misc"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_22"
+topic = "divinity"
+story = "pax_east_gameplay"
+day = "2026-12-21"
+holdout = true
+novelty = "repeat"
+tags = []
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case]]
+id = "div_23"
+topic = "divinity"
+story = "tudo_sobre_divinity"
+day = "2026-12-22"
+holdout = false
+novelty = "repeat"
+tags = ["misc"]
+# 2 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_23_f1"
+text = "Divinity está em desenvolvimento desde 2023, com influências de cinema de terror."
+major = false
+status = "confirmado"
+sources = ["gn:CBMiuwFBVV95cUxQbGhRZkt6Q0tNQWgxMm9pUVRxWmxYVVJnSHJMYmpNX01mNEY0LW5tRzZmUUpvbnplanlJUnlUYW9GdXBJeFpKbkJnX01NeWJ1bWZ5M0Z2cFhlc0hKZFNwM1JCR2pTT3I4QWZaRmZyMkZiWU43VnVKc0NpSzVlT29kZzFBQ0wtdmRTRWtBeWZWMkxSVUctenNocWJkeGVfcENzR0pSNWlNWk5LSGJVejA3Z2E1b0VXTG01Zzhv"]
+
+[[case]]
+id = "div_24"
+topic = "divinity"
+story = "primeiro_companheiro"
+day = "2026-12-15"
+holdout = false
+novelty = "new"
+tags = ["rumor"]
+# 3 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_24_f1"
+text = "Fãs veem no Community Update um personagem desenhado por uma artista e especulam que seja o primeiro companheiro."
+major = true
+status = "rumor"
+sources = ["gn:CBMigwFBVV95cUxOYUYxYU1MVHdIVUthc00wNkh0TXJNZnllWVVtcDZNU1ppLUdVeWMxN3V1dTN5clpNRlVSMjhiWDk5Y211LWFDRFFzbWI3NVRQNXRjanlKd0ZMaDV5TzJDeGZsU09mUmRBNFBsTUM5dnFUM1FYYTc5X28xeDU0djZqQVk5WQ", "gn:CBMizwFBVV95cUxPdVdnRmJwLWVNTWpxaHZyRHVGSlM5N3NNSFpsNTZRNFVkdlZfVVhNR0hDQWxLX2FmU3gwaW9wcmVXczgwODFqSDRicDk2cHRha3l6dDlYa1Z0X3p4OFBIeUdHM0VZM2ZNNGdhVGpMOFl5MXlYZVNiUzRIT1JCSUdLR204dnJaMVBlWG1BNmxxUkJNU2hhVnBXZW0xbU5Lc3RCbTVSTktONDFGTm1ydUxRc09OLXNJSURsSjFIYnBQczN6dW5BcVo2TVBuWWc2LVk", "gn:CBMi6wFBVV95cUxQM1VGVVIzVnMtMGU5VXNPRjRBb3lyb2hnRWRUVU5NNzVhcFYyU1hqOElERnU1YWZwZ3pDc29CaWU5R2RKUnV1ejFfZllRQzhZVEk1RXVqSV9uZ1p4VWRoc21oN2NkZTlyVWc5WTVzWTRBNmVZUXQzLV9oQzFCWTM4dVJja2dTSGVOX2ptRnFlX08yaWhVUHFHa1B1MVBuM0tkWllrcVgtejdBc0FmNGNMTndMLWU3Um9KWXg4TWZ1QlJtVWg4Q0ZmRWhtcVprckNfRkdHbmUxaERqQ1M0ZWdlX29DY2VyWmU4RVVj"]
+
+[[case]]
+id = "div_25"
+topic = "divinity"
+story = "primeiro_companheiro"
+day = "2026-12-17"
+holdout = false
+novelty = "update"
+tags = ["rumor"]
+# 3 artigos (membros da história em clusters.toml publicados neste dia, UTC)
+
+[[case.fact]]
+id = "div_25_f1"
+text = "A artista conceitual Aki Ling e outros desenvolvedores reagiram à especulação com provocações, sem confirmar."
+major = true
+status = "rumor"
+sources = ["gn:CBMilAFBVV95cUxOUld3SzlCdnRYZW5OTWwwVUEzcmxSblF2cUkyamNsM3JqazdKQVVWaGZuNndpY21lYkFKaURGdFFmN25GbG5MLU1HS1lXU3JZdDd1cW1ZanZmUjJDSFY4NlcteVI0M25sRzRFLXBLMEJvMWNoeDRNbUl6SW45Z3oxc09JZjBmQTlFVTVfVkJpNTNRTTgz", "gn:CBMiYkFVX3lxTE0yRElVWnFSb3lhaVVISEVuc3RJemhLUFg4clFleFFTZkktcGxMcXZMbHRNMFpMcXFLVzZZcUJETFFzXzl0TkpBcktubEZaN1RoUk43WmdTaDVhTmRwaFg4YlR3"]
+
+[[case]]
+id = "div_26"
+topic = "divinity"
+story = "swen_perfil"
+day = "2026-12-22"
+holdout = true
+novelty = "repeat"
+tags = ["sem_texto", "historia_separada"]
+# 1 artigos (membros da história em clusters.toml publicados neste dia, UTC)
