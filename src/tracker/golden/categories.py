@@ -1,4 +1,4 @@
-"""Golden set de categoria de notícia (`categories-v1`, regras em docs/agente/categorias.md).
+"""Golden set de categoria de notícia (`categories-v2`, regras em docs/agente/categorias.md).
 
 Casos:
 - artigos avulsos do The Traitors e do Apex em `evals/t2/categorias.toml` (história de um artigo só);
@@ -28,7 +28,7 @@ import psycopg
 from core.db.settings import DbSettings
 from tracker.golden.items import EVALS, Item, load_real
 
-CATEGORIES = ("oficial", "rumor", "bastidores", "andamento", "polemica", "misc")
+CATEGORIES = ("oficial", "rumor", "bastidores", "patch_notes", "andamento", "polemica", "misc")
 LABELS = Path("evals/t2/categorias.toml")
 CANDIDATES = Path("data/golden/t2_categorias_candidatos.toml")
 SEED = 20261226
@@ -56,8 +56,10 @@ RULES: list[tuple[str, re.Pattern]] = [
     ("bastidores", re.compile(
         r"\b(interview|entrevista|says|said|reveals why|explains|behind|bastidores|developer|director|diretor|host|"
         r"apresentador\w*|opens up|admits?|on why)\b", re.IGNORECASE)),
+    ("patch_notes", re.compile(
+        r"\b(patch\w*|hotfix\w*|nerf\w*|buff\w*|balance changes|notas da atualiza\w*|update notes)\b", re.IGNORECASE)),
     ("andamento", re.compile(
-        r"\b(patch|update|atualiza\w*|event|evento|season \d+ (split|battle pass)|episode|epis[oó]dio|eliminat\w*|"
+        r"\b(update|atualiza\w*|event|evento|season \d+ (split|battle pass)|episode|epis[oó]dio|eliminat\w*|"
         r"eliminad\w*|banished|murdered|winner|vencedor\w*|wins?|final|finale|results?|resultado)\b", re.IGNORECASE)),
 ]
 FALLBACK = "oficial"

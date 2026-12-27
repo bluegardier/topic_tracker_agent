@@ -5,7 +5,7 @@ Fonte: `../projects/agentic_ai/req.txt`. Estágios T* = este projeto. L* = `../l
 | Item do req | Onde aqui | Estágio | Também em |
 |---|---|---|---|
 | Prompt engineering, structured output | `TopicSpec`, `StoryUpdate` | T2 | L1, N1 |
-| Classificação com LLM (taxonomia versionada) | triagem: relevância + categoria `categories-v1` | T2 | — |
+| Classificação com LLM (taxonomia versionada) | triagem: relevância + categoria `categories-v2` | T2 | — |
 | LangGraph, estado, checkpointing | grafo do agente; checkpointer na operação contínua | T2, T4 | L1, L5 |
 | **Embeddings, vetorização, banco vetorial** | dedup semântico no pgvector (HNSW) | T1 | L6 |
 | RAG, hybrid search, reranking, recuperação contextual | perguntas sobre o histórico do tópico | T5 | L6 |

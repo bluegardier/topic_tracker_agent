@@ -40,7 +40,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   pares F1 Traitors 0,69, Apex 0,44, Divinity 0,93 com texto de ~80%), revisão de pares (`tracker.golden.review`). Resultados e lições
   em `docs/dedup/golden_pares.md`. Falta: validação do usuário e perguntas de estudo (`docs/estudo/t1/`).
   **Só notícias em pt e en** (decisão de 2026-12-26).
-- Categorias de notícia (6, `categories-v1`) definidas, com golden e baseline de regras; classificador no T2.
+- Categorias de notícia (7, `categories-v2`, com `patch_notes`) definidas, com golden e baseline de regras; classificador no T2.
 - **T2 começou** (2026-12-27): golden set de novidade (42 casos, 16 sintéticos; `tracker.golden.novelty`).
 - 72 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
@@ -79,7 +79,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dados/schema_postgres.md` | Schemas, tabelas do T0, roles e onde fica a transformação |
 | `docs/dados/operacao_t0.md` | Subir o banco, migrar, criar tópico, coletar, relatório, problemas conhecidos |
 | `docs/dados/fontes.md` | Google News RSS, GDELT, RSS, web search: como acessar, limites, texto completo, datas |
-| `docs/agente/categorias.md` | Categorias de notícia (`categories-v1`), regras de desempate, golden e baseline |
+| `docs/agente/categorias.md` | Categorias de notícia (`categories-v2`), regras de desempate, golden e baseline |
 | `docs/agente/novidade.md` | Novidade (camada 4): new/update/repeat, fato principal, golden e métricas |
 | `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |

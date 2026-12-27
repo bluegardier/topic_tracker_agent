@@ -1,8 +1,11 @@
-# Golden de categoria do T2 (categories-v1; regras em docs/agente/categorias.md). Rotulado pelo Claude em
+# Golden de categoria do T2 (categories-v2; regras em docs/agente/categorias.md). Rotulado pelo Claude em
 # 2026-12-26 pela manchete. Artigos avulsos do The Traitors e do Apex; as histórias do Divinity estão em
 # evals/t1/clusters.toml (campo category). sampled: aleatorio (mede a distribuição real) ou dirigido (busca
 # por palavras de rumor/polêmica, para ter casos raros). relevant = false: fora do tópico, sem categoria.
-# holdout = 20% de cada (tópico, sampled), semente fixa. Manchetes em data/golden/t2_categorias_candidatos.toml.
+# holdout = 20% de cada (tópico, sampled), semente fixa.
+# v2 (2026-12-27): categoria patch_notes; os 2 patches que eram andamento viraram patch_notes, e 10 artigos dirigidos
+# por palavras de patch entraram (sampled = dirigido). Todos são do mesmo patch de 10/12 (o único da coleta):
+# o holdout de patch_notes é fraco até o próximo patch do Apex entrar. Manchetes em data/golden/t2_categorias_candidatos.toml.
 
 [[article]]
 key = "gn:CBMiyAFBVV95cUxQT2p5VnU3czNGbVlDRzdWcV8zLWp2czhlSlF5SEZTOFBvU3ZCRkpteVpUdFhIclc0eWlkTTZCVEkyNHpQaFNfODN6VC1fV0ZQODJwemVNc2lqUHcwVnFrcERkVkhQTEx2UVFYQU1JX2ZoNkdNVFRYQnNWOHBsdGJPN0hsc25nOXYzRDhOZ0ljRjNHN3ZmbFFPUzBocUJQRU1GNEg5ZXljQ21RSXFpbXFSS3R1R3VOTGhidmgwZm1hZWhMZDBsS21vZw"
@@ -497,7 +500,7 @@ key = "gn:CBMigwFBVV95cUxPT0JKMTljUHFGNEtYUF9pYkpYd2M3Ty00dmt0ZUUxY0J4M3h5SU1uYV
 topic = "apex"
 sampled = "aleatorio"
 relevant = true
-category = "andamento"
+category = "patch_notes"
 holdout = false
 notes = "patch"
 
@@ -606,7 +609,7 @@ key = "gn:CBMieEFVX3lxTFBST08wTFZKQVpBN0VLTmZGT25PSnpOa1lFMEpPUWZ0R09TMXRFMDlaM0
 topic = "apex"
 sampled = "aleatorio"
 relevant = true
-category = "andamento"
+category = "patch_notes"
 holdout = false
 notes = "notas de patch"
 
@@ -933,3 +936,81 @@ sampled = "dirigido"
 relevant = true
 category = "rumor"
 holdout = false
+
+[[article]]
+key = "gn:CBMihgFBVV95cUxPb3g2a1AtMGpaOTNyQVFOS3hFUTB1MGh2blFPSThzU1M4a3RQdlM4RVhTQjhSUnZLSnhEcmdjZDNQMktwR1FLVmxPa1Nfa3YtSUhEVWFxcjJQMG5mSTdFNDN1WkplaWhVTGpjWkxJOXI0d2dOR1d4ZVNCNVBKUnlaVlF3NzlDdw"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "patch_notes"
+holdout = false
+
+[[article]]
+key = "gn:CBMilgFBVV95cUxQbG14WElPYXlOZWs2SmpZMzluclkteklicWZGNXZuZHlNSHBIN0d3VExXcE1UNUcxcWhDS3E2VHBFV1Y5MUNqcTRFdGVFTHplYlR1MzZqcFlXczhOSHNTdjVGY0p5cWtXVTU2MnVjX1ctRmViNWoxZjFYNDVSdGpwQ3U4SnJlMDc5RVNkV2ZhZE5UdExoQlE"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "patch_notes"
+holdout = false
+
+[[article]]
+key = "gn:CBMirAFBVV95cUxPSkdrRFVVSDBFVVM3NHZsT20xSUh5dGhac2NlMjFHMjZoMWhpUkF2UnMyWkFCMFRWNTRnRnE1TW1LUUhPX3ZOT2RTNFJOd1FBZEkwT1pXOGVFVER5am5sejIzV1JBWWowcEtPdU5PaXVweHFNN1R6clRRZG1qa1VxWGcweDRFLXlXN2NVMXV6V1ZlNXoxeTRldlhPckpkTFNXRTgyZ2pPN3hfTWNZ"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "patch_notes"
+holdout = true
+
+[[article]]
+key = "gn:CBMie0FVX3lxTE5DNHdkRVlXd0tfR1NraG5JZ1lXX3pLNU9zYXBWYUFXRG9YU0F6MGlTUHoxTjVLUmtYZVFya0NfSEJqbW8zeEFwNFNFTUFDNFVOY1FGVF9wdWwyQVlaSkhzR2ItamdUc2F0RUdNQU9NS0gwb3JrZmZUTEpxZw"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "patch_notes"
+holdout = false
+
+[[article]]
+key = "gn:CBMibEFVX3lxTE55Z19zeFFEZWptSzFhekhLd3J6aTZxUUhuZ0JkS29LWTlNaThuMlNxUnlhZUl5NTA2cGRndUJkZ2hPZmNtQk1HLU03bWkxY3NyZ2w0dUxjX0xjVGMwa0M4S2JRaFNFRE5NT1pDUA"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "patch_notes"
+holdout = true
+
+[[article]]
+key = "gn:CBMidEFVX3lxTE9Id2F2MGFodjRWeDllMGlEbDhHMUNkczBWbEE3M18zVmRPM2Y1RHJrTzg5QlBMbk5RdGRoRExiM3dfNkQtZm9aanJlREQzR240V3BjaVk0dzNZTGlaZUZCMzFrUEdUWW5VMjl1TmtaRUZqbE9C"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "bastidores"
+holdout = false
+
+[[article]]
+key = "gn:CBMisAFBVV95cUxQVHMtbHE3S1JUVzc3QVJza1QwM3BOdmJ6MTQzZHRldUNOTDlrbkpxVV9lb1l3YVdHN1BKRk8ySXBweVlLNjJMN0ZYbVpreVZBenloQW82NzA2Q0NWYm9WOFJyNGt1NDRYbWk5Y1d3WlBGczZBU0JkWlRTcUJrNENYUTNNeVZPSzBpMWFmSDNFQkp1MGNlSnVubF9EcUd5MXJlN2pPNy1EbWdJaFdLSXk2QQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "misc"
+holdout = false
+
+[[article]]
+key = "gn:CBMiqgFBVV95cUxOV18tYTNocUhnQ1FXZG9qT0N5NWtmYW9EZUFnRk1LX3RyN1NKc05KNHdWMlZDdHowY191Y2c0R0NQMU1HSmpHdjQ5UVZHempLekJfSFMtOElGd3dfZXRFWl8wTDkzRWF2aTQxVVRoRWppUk0yUWgwZ29lN2M3R2dXNzR4VU4yaEpZRFBDNDJsZTN0bHVWVkx0cWpRVUZ1TjVTZUhoX01FMWtsZw"
+topic = "apex"
+sampled = "dirigido"
+relevant = true
+category = "polemica"
+holdout = true
+
+[[article]]
+key = "gn:CBMikwFBVV95cUxQNFlxd2VUTXJ3U2FjZGZVNklfUnR3QnM5b1FkTWpaalRDMmJWU0VQUkpwNlhoZzhHeFpYZGdzRHBtNUxCVzNQOWhKaHdDWlExNjNmUm9nMFZqRGg0aUxsVlFUQUxUV1VSTWZTSGF3cEpEOWNaSmI4MmhkZ3VCSnROUHFGYVQ0b1JHcS1mMWx2NnZ4VjQ"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = false
+
+[[article]]
+key = "gn:CBMiigFBVV95cUxQUDRPMExCV3lnSzdJdWZoVXljbVZlc3BwalNEQnQ3UGNUVHEwNVNVbmVVSHVQZk9zTVlxbEpJNEF1cFpTRWFvcGdTc09kWEdsYW9GY2VYMk1nWVVBR0V3Si1JMTlrbmp4TGVsZy1OZkUyRTNPaHNNOHpCM2FXMWR2YTY0cnRnNzJoZ1E"
+topic = "apex"
+sampled = "dirigido"
+relevant = false
+holdout = true

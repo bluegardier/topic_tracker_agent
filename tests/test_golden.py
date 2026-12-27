@@ -96,7 +96,9 @@ def test_category_rules_and_metrics():
     assert rules(["10 best Fuse skins in Apex Legends"]) == "misc"
     assert rules(["Leak suggests 3rd person mode coming to Apex Legends"]) == "rumor"
     assert rules(["Larian confirma Divinity para PS5"]) == "oficial"  # sem regra: FALLBACK
-    assert rules(["Apex patch notes", "Apex patch is live", "10 best skins"]) == "andamento"  # voto da maioria
+    assert rules(["Apex patch notes", "Apex patch is live", "10 best skins"]) == "patch_notes"  # voto da maioria
+    assert rules(["Evento Winter Express já disponível"]) == "andamento"
+    assert rules(["Apex Tier List after nerfs"]) == "misc"  # lista vence patch
     s = evaluate(["misc", "misc", "rumor"], ["misc", "rumor", "rumor"])
     assert s.accuracy == 2 / 3
     assert s.per_class["misc"][:2] == (1.0, 0.5) and s.per_class["rumor"][:2] == (0.5, 1.0)

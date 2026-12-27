@@ -1,6 +1,7 @@
-# Categorias de notícia (`categories-v1`)
+# Categorias de notícia (`categories-v2`)
 
-Decisão do usuário em 2026-12-26. Começa com 6 categorias, que vão sendo refinadas conforme o projeto amadurece.
+Decisão do usuário em 2026-12-26: 6 categorias, refinadas conforme o projeto amadurece. Em 2026-12-27 entrou a 7ª,
+`patch_notes` (pedido do usuário).
 Cada **história** recebe uma categoria. O classificador entra no T2, junto com a triagem de relevância.
 
 | Categoria | O que é | Exemplos reais |
@@ -8,7 +9,8 @@ Cada **história** recebe uma categoria. O classificador entra no T2, junto com 
 | `oficial` | Anúncio confirmado: data, trailer, plataforma, elenco, temporada, decisão da empresa | "Larian anuncia gameplay de Divinity na PAX East"; "BBC confirma a grade da série 5"; "Record descarta Luana Piovani" |
 | `rumor` | Vazamento, especulação, "pode aparecer", cotado | "Leak suggests 3rd person mode coming to Apex"; "Luana Piovani é cotada para apresentar The Traitors Brasil"; fãs acham companheiro no vídeo |
 | `bastidores` | Entrevista, produção, declaração de criador, apresentador ou participante | entrevista da Larian no PC Gaming Show; "Alan Cumming quis sair do personagem com participante" |
-| `andamento` | O que acontece no jogo ou no programa: patch, evento, episódio, eliminação, resultado, prêmio | notas do patch; "Evento Winter Express disponível"; "Celebrity Traitors ganha prêmio" |
+| `patch_notes` | Atualização de um jogo já lançado: patch, hotfix, notas da atualização, nerf, buff, balanceamento | "Apex Legends Patch Notes: C.A.R. Nerf, Nemesis, Crypto EMP"; "Nemesis and C.A.R. Nerf: exact numbers and why Respawn did it" |
+| `andamento` | O que acontece no jogo ou no programa (fora patch): evento, episódio, eliminação, resultado, prêmio | "Evento Winter Express disponível"; "Celebrity Traitors ganha prêmio" |
 | `polemica` | Briga, crítica pesada, processo, demissão, cancelamento, banimento, trapaça | "Jogadores relatam trapaça mesmo após banimentos"; "streamer de Apex banido" |
 | `misc` | Conteúdo sem fato novo: guia, lista, tier list, códigos, "tudo que sabemos", "como assistir", retrospectiva, promoção | "10 best Fuse skins"; "Apex tier list"; "Traitors: quando estreia e como assistir" |
 
@@ -24,6 +26,10 @@ jogo da mesma empresa.
 - Uma análise ou opinião leva a categoria do acontecimento analisado. Especulação sem acontecimento é `misc`.
 - Rumor confirmado ou negado pela empresa vira `oficial`. Na camada 4 ele entra como `update` da história do rumor.
 - Um resultado de esports ou um prêmio é `andamento`. O calendário oficial de um torneio também.
+- `patch_notes` é a atualização **já publicada**. Plano de balanceamento futuro dito por dev é `bastidores`;
+  conteúdo da próxima temporada anunciado (lenda nova, mapa) é `oficial`; patch vazado é `rumor`.
+- Análise de um patch ("por que a Respawn nerfou") é `patch_notes`; tier list depois do patch é `misc`.
+- Onda de banimento ou anti-cheat é `polemica`, mesmo com "update" na manchete. Patch de outro jogo é fora do tópico.
 
 ## No resumo
 
@@ -33,9 +39,11 @@ jogo da mesma empresa.
 
 ## Golden e medição
 
-- **Golden:** `evals/t2/categorias.toml` tem 120 artigos do The Traitors e do Apex, rotulados pela manchete:
+- **Golden:** `evals/t2/categorias.toml` tem 130 artigos do The Traitors e do Apex, rotulados pela manchete:
   - 80 sorteados ao acaso (40 por tópico), que medem a distribuição real das categorias;
   - 40 dirigidos (20 por tópico), buscados por palavras de rumor e polêmica para ter casos raros;
+  - 10 dirigidos por palavras de patch (v2): 5 `patch_notes` e os vizinhos que confundem (tier list pós-nerf,
+    plano de balanceamento, banimento, patch de outro jogo). Todos do mesmo patch de 10/12, o único da coleta;
   - as 7 histórias relevantes do Divinity ficam em `evals/t1/clusters.toml` (campo `category`).
 - **Corretor:** `uv run python -m tracker.golden.categories score --method regras`. Mostra acurácia, F1 macro,
   matriz de confusão e P/R por categoria, com dev e holdout separados.
@@ -43,13 +51,23 @@ jogo da mesma empresa.
   - Acerta bem rumor e polêmica.
   - Erra bastidores (recall 0) e acha poucos misc (recall 0,30 no dev).
   - O holdout tem só 18 casos: a nota oscila muito.
+- **Baseline `regras` v2** (2026-12-27, 63 casos relevantes): acurácia 0,62 no dev e 0,67 no holdout; F1 macro
+  0,57 e 0,69. `patch_notes` sai com 1,00, mas isso é viés de seleção: os casos foram buscados pelas mesmas palavras
+  ("patch", "nerf") que a regra usa. O número só vale quando entrar um patch achado por sorteio.
 - **Achado:** no sorteio aleatório, só 17 de 40 artigos do Traitors e 9 de 40 do Apex são do tópico. A busca do
   Google traz muito ruído (CS2, Halo, outros realities), então a triagem de relevância vale tanto quanto a categoria.
+
+## Histórico de versões
+
+| Versão | Data | Mudança | De/para |
+|---|---|---|---|
+| `categories-v1` | 2026-12-26 | 6 categorias | — |
+| `categories-v2` | 2026-12-27 | + `patch_notes` (pedido do usuário) | `andamento` de patch vira `patch_notes` (2 casos); o resto continua `andamento` |
 
 ## Como refinar (versões seguintes)
 
 - Uma categoria que concentra a matriz de confusão com outra é candidata a junção. Uma categoria com mais de 40%
   dos casos é candidata a divisão (ex.: `oficial` virar `anuncio` e `data_estreia`).
 - O feedback "categoria errada" (T3) vira caso novo no golden.
-- Toda mudança cria uma versão nova (`categories-v2`) e é medida de novo. Rótulos antigos são convertidos por
+- Toda mudança cria uma versão nova (`categories-v3`) e é medida de novo. Rótulos antigos são convertidos por
   tabela de/para, nunca apagados.

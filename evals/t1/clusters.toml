@@ -1,7 +1,7 @@
 # Golden set do T1: blocos com TODOS os artigos de um tópico agrupados em histórias (sem sorteio).
 # Rotulado pelo Claude em 2026-12-26 pela manchete; só artigos em pt e en (decisão de 2026-12-26). Regras: docs/dedup/golden_pares.md.
 # Chave: gn:<gn_id> (estável; nunca article_id). Uma história pode aparecer nos dois blocos (mesmo id).
-# category: categoria da história (categories-v1, docs/agente/categorias.md), só nas relevantes.
+# category: categoria da história (categories-v2, docs/agente/categorias.md), só nas relevantes.
 # relevant = false: fora do tópico "novo Divinity da Larian" (serve ao T2; aqui só o agrupamento conta).
 
 [[block]]
