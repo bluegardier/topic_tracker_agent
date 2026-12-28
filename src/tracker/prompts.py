@@ -479,3 +479,36 @@ def critic_inputs(spec: TopicSpec, update) -> dict[str, str]:
         "summary": update.summary,
         "facts": render_facts(update.new_facts),
     }
+
+
+# Passo 1 do T2 (grafo de conversa). Escrito pelo Claude a pedido do usuário (2026-12-28). Lacunas, preenchidas por
+# tracker.conversation: {request}, {conversation}, {draft}, {problems}.
+TOPIC_SPEC_PROMPT = """\
+Tarefa: montar a ficha de um tópico de notícias a partir do pedido do usuário e da conversa até aqui.
+
+Campos:
+- slug: identificador curto, minúsculo, sem acento, com _ no lugar de espaço (ex.: divinity, the_traitors).
+- name: nome do tópico, com o que o distingue de coisas parecidas (ex.: "Divinity (novo RPG da Larian Studios)").
+- entities: o que é o tópico: o nome, a empresa, as pessoas centrais. Pelo menos um item.
+- exclusions: o que parece mas NÃO é o tópico, em frases. Só o que o usuário disse ou aceitou na conversa.
+- interests: o que mais interessa ao usuário, se ele disse.
+- queries: buscas do Google News, pelo menos uma na edição pt e uma na en. Nome com mais de uma palavra vai entre \
+aspas ("Apex Legends"). Sem after:, before: ou when:.
+- exclude_terms: palavras tiradas da busca, só quando o nome é ambíguo e o usuário concordou.
+
+Regras:
+- Use só o que está no pedido e na conversa. Não invente exclusões nem interesses.
+- Se já existe uma ficha anterior, parta dela e aplique as respostas e correções do usuário.
+- Se a ficha anterior teve problemas, corrija-os.
+
+Pedido: {request}
+
+Conversa:
+{conversation}
+
+Ficha anterior:
+{draft}
+
+Problemas a corrigir:
+{problems}
+"""

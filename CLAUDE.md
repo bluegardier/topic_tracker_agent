@@ -11,6 +11,8 @@ Problema central: dedup em 4 camadas (URL, lexical, semântica com embeddings, n
 em `docs/dedup/camadas.md`.
 
 Projetos irmãos (repositórios separados): `../lol_agent` e `../market_events_agent`.
+Interface de conversa (repositório separado, para todos os agentes): `../agent_console` (contrato dos `interrupt` em
+`agent_console/docs/contrato_ui.md`).
 `src/core/` foi copiado do market (`docs/arquitetura/core_copiado.md`). Requisitos: `../projects/agentic_ai/req.txt`.
 
 ## Quem constrói
@@ -28,7 +30,7 @@ prosa didática e pouco técnica, nunca telegráfica; uma analogia do dia a dia;
 (ex.: Divinity em 14/12); cada campo de schema explicado com "o que é" e exemplo; termo técnico só depois do exemplo.
 
 **Exceção (2026-12-28):** a pedido do usuário, o Claude escreveu os schemas, os prompts e os grafos do dia e da
-história do T2 (`schemas.py`, `prompts.py`, `graph.py`). O grafo de conversa (TopicSpec) continua com o usuário.
+história do T2 e o de conversa (`schemas.py`, `prompts.py`, `graph.py`, `conversation.py`).
 
 ## Validação de entregas
 
@@ -57,9 +59,9 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   Resumo: `SUMMARY_PROMPT` v3 congelado, verificador `tracker.golden.summary_check` (holdout 4/4 sem problema).
   Grafos do dia e da história prontos (`tracker.graph`, `python -m tracker.daily`); crítico ainda não medido.
   Novidade v3 congelada (`fca1c37def0c`): recall de fatos 0,93 dev / 0,83 holdout; PAX East real ainda 3/8. Ficha do tópico no banco (0010,
-  `tracker.topic_spec`: validação, lacunas, aprovação); o grafo de conversa é do usuário.
+  `tracker.topic_spec`); grafo de conversa pronto (`tracker.conversation`, 6 voltas, `interrupt`).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 106 testes.
+- 111 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 

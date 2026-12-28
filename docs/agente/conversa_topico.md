@@ -88,9 +88,9 @@ ficha sem `queries` é um **rascunho válido** (a conversa ainda está montando)
 Os três tópicos do T0 receberam a ficha de `evals/t2/topic_specs.toml` (`tracker.cli topic-spec-import`, origem
 `arquivo`), com as buscas que já tinham. `tracker.cli topic-spec-show <slug>` mostra a ficha e o que falta.
 
-**O que fica para o grafo (seu):** os nós entender, conferir (chamando `gaps`), perguntar/propor (`interrupt`),
-interpretar a resposta e gravar (`save_spec` com `approved=True` só quando a interpretação for "aprovar"); o limite de
-6 voltas; e o que fazer com `validation_problems` quando o LLM devolver uma ficha fora do formato.
+**Grafo pronto (2026-12-28, Claude a pedido):** `src/tracker/conversation.py`, rodar com
+`uv run python -m tracker.conversation`. `interrupt()` em `ask` e `propose`; a aresta condicional `after_propose`
+manda para `save` só com a resposta fixa "s"; `save_spec` é a segunda trava. Testes em `tests/test_conversation.py`.
 
 ## Como saber que está bom
 
