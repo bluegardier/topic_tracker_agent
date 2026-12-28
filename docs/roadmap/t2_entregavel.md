@@ -13,7 +13,35 @@ novidade, com um resumo curto em que cada fato aponta a fonte.
 **Entra:** as histórias do dia de um tópico. Elas já vêm agrupadas pelo T1 (`core.story`), com artigos, manchete,
 texto e idioma. Entra também a linha do tempo do que já foi entregue.
 
-**Sai:** uma lista de `StoryUpdate`, um por história entregue, e a contagem do que foi escondido.
+Exemplo de entrada de **uma** história. Formato proposto: quem entrega isso é a ferramenta "artigos de uma
+história", do Claude, e o formato pode mudar na revisão. O texto vem cortado (até ~2.000 caracteres) e pode faltar
+(`null`) quando o site bloqueia.
+
+```json
+{
+  "story_id": 812,
+  "topic": "divinity",
+  "day": "2026-12-14",
+  "n_articles": 36,
+  "articles": [
+    {"key": "gn:CBMi...", "source": "Omelete", "language": "pt", "published_at": "2026-12-14T08:00:00Z",
+     "title": "Divinity | Gameplay de novo game da Larian ganha data de revelação",
+     "text": "A Larian Studios anunciou que a primeira demonstração de gameplay de Divinity, seu novo RPG, será apresentada em 22 de abril de 2027, durante a PAX East..."},
+    {"key": "gn:CBMi...", "source": "Insider Gaming", "language": "en", "published_at": "2026-12-14T08:00:00Z",
+     "title": "First Divinity Gameplay Look Coming April 2027",
+     "text": null}
+  ],
+  "timeline": [
+    {"day": "2026-12-03", "text": "Divinity ficou em 1º lugar na lista Most Wanted 2026 do PC Gaming Show."},
+    {"day": "2026-12-06", "text": "Rumor: a Larian pode aparecer no The Game Awards 2026 (nada confirmado)."}
+  ]
+}
+```
+
+A triagem pode usar só uma parte disso (as manchetes, por exemplo). A novidade precisa dos textos e da `timeline`.
+
+**Sai:** uma lista de `StoryUpdate`, um por história entregue, e a contagem do que foi escondido. O JSON abaixo é a
+**saída final** do dia, não a entrada de um passo.
 
 ```json
 {
