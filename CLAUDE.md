@@ -23,6 +23,12 @@ agrupamento, tools, testes). O usuário escreve grafo, prompt, saída estruturad
 Nessa parte o Claude pergunta em vez de responder, com **no máximo 3 tentativas por pergunta** e resposta detalhada
 depois (`docs/estudo/regras.md`), e explica com exemplos concretos do projeto.
 
+**Jeito de explicar (pedido do usuário em 2026-12-28, vale sempre que o Claude ensina e nos docs de roadmap):**
+prosa didática e pouco técnica, nunca telegráfica; uma analogia do dia a dia; um exemplo real de ponta a ponta
+(ex.: Divinity em 14/12); cada campo de schema explicado com "o que é" e exemplo; termo técnico só depois do exemplo.
+
+**Exceção (2026-12-28):** a pedido do usuário, o Claude escreveu os schemas do T2 em `src/tracker/schemas.py`.
+
 ## Validação de entregas
 
 Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDEN_SET.md` e o "Pronto quando" de
@@ -41,7 +47,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   em `docs/dedup/golden_pares.md`. Falta: validação do usuário e perguntas de estudo (`docs/estudo/t1/`).
   **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (7, `categories-v2`, com `patch_notes`) definidas, com golden e baseline de regras; classificador no T2.
-- **T2 começou** (2026-12-27): golden set de novidade (42 casos, 16 sintéticos; `tracker.golden.novelty`).
+- **T2 começou** (2026-12-27): golden set de novidade (42 casos, 16 sintéticos; `tracker.golden.novelty`) e
+  schemas em `src/tracker/schemas.py` (Claude, a pedido). Próximo: triagem (usuário).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
 - 76 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).

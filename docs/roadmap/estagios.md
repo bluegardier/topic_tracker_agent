@@ -1,143 +1,266 @@
-# Estágios do topic_tracker_agent (T0–T8)
+# Estágios do topic_tracker_agent (T0 a T8), explicados
 
-Quem implementa é o usuário (com a exceção da camada de dados, ver `CLAUDE.md`). Cada estágio diz **o que**
-construir e **o que** estudar, sem código. Nível: 1 (fácil) a 5 (muito difícil). Cada estágio roda de ponta a
-ponta antes do próximo.
+O projeto é construído em nove estágios. Cada um entrega algo que funciona de ponta a ponta antes do próximo
+começar. Para cada estágio, este documento conta a ideia em uma frase, por que ele existe, um exemplo com os tópicos
+reais (Divinity, Apex Legends, The Traitors), o que construir, o que estudar e como saber que ficou pronto.
 
-**Decisão de 2026-12-26:** este projeto é a prioridade principal; `../lol_agent` (L1 com pendências) e
-`../market_events_agent` (N2 redesenhado) ficam em pausa.
+O nível vai de 1 (fácil) a 5 (muito difícil). Quem escreve o quê: o Claude faz a camada de dados (coleta, banco,
+embeddings, agrupamento, ferramentas, testes); você faz o grafo, os prompts, as saídas estruturadas e o tratamento
+de erros (ver `CLAUDE.md`). O guia detalhado do T2 está em `docs/roadmap/t2_entregavel.md`.
 
-## Hábitos em todo estágio
+**Decisão de 2026-12-26:** este projeto é a prioridade principal; `../lol_agent` e `../market_events_agent` estão
+em pausa.
 
-- Bug encontrado vira caso no golden set (`BOAS_PRATICAS_GOLDEN_SET.md`).
-- Uma decisão por linha em `docs/arquitetura/stack.md`, com data e motivo.
-- No fim do estágio, 5 linhas do que aprendeu (material de entrevista).
+## Hábitos que valem em todo estágio
+
+- **Erro encontrado vira caso no gabarito.** Se o sistema entregou duas vezes a mesma notícia, esse par entra no
+  golden set antes de a correção ser considerada pronta (`BOAS_PRATICAS_GOLDEN_SET.md`).
+- **Toda decisão fica anotada** em `docs/arquitetura/stack.md`, uma por linha, com data e motivo.
+- **No fim do estágio, cinco linhas do que você aprendeu.** É material pronto para entrevista.
 
 ---
 
-## T0: Fundação de dados (nível 1–2, sem LLM)
+## T0: Fundação de dados (nível 1–2, sem LLM) — construído pelo Claude
 
-- **Construir:** Docker Compose com Postgres + pgvector; schemas `raw`/`core`/`agent`; roles `ingestor_rw`,
-  `agent_ro`, `agent_rw`; tabela `core.topic` (termos de busca, idiomas, exclusões, criado à mão por enquanto);
-  coletor Google News RSS com rate limit (GDELT opcional: medido quase vazio); resolução do link do Google News
-  (opcional, com limite); extração de texto;
-  URL canônica (camada 1); transformação `raw → core` idempotente; CLI de coleta manual por tópico.
-- **Estudar:** RSS/Atom, normalização de URL, `published_at` × `fetched_at`, idempotência, extração de conteúdo de HTML.
-- **Pronto quando:** 3 tópicos reais (ex.: um reality, um jogo, um tema político) com 2–4 semanas de backfill e
-  relatório de cobertura (artigos/dia, fontes, idiomas, % com texto completo, diferença entre datas).
-- **Docs:** `docs/dados/fontes.md`, `docs/dados/schema_postgres.md` (novo).
+**Em uma frase:** juntar as notícias de cada tópico num banco, todo dia, sem perder nada e sem duplicar.
 
-## T1: Agrupamento de histórias (nível 3, embeddings, sem LLM gerativo)
+**Por que existe:** nenhum agente funciona sem dado bom. Antes de pensar em LLM, é preciso saber quantas notícias
+chegam por dia, de quais sites, em que língua e com que data.
 
-**Estado (2026-12-26): construído pelo Claude.** Lexical × semântico × híbrido e líder × centroide medidos;
-padrão `centroid-v2` (B-cubed holdout 0,79). Falta a validação do usuário e as perguntas de estudo (`docs/estudo/t1/`).
+**Exemplo:** para o Apex, o sistema busca `"Apex Legends"` no Google News em português e em inglês, dia a dia. Cada
+resposta é guardada como veio (esquema `raw`). Depois vira uma lista limpa de artigos (esquema `core`), em que a
+mesma matéria vista em duas buscas conta uma vez só.
 
-- **Construir:** baseline lexical (camada 2, ideia do `story-v1` do market); embeddings Gemini no pgvector com
-  índice HNSW (camada 3); agrupamento incremental com janela; versão híbrida (lexical + semântica).
-  Golden set de ~150 pares "mesma história?" com pares PT × EN e pares parecidos que são histórias diferentes.
-  Ferramenta de revisão de pares por faixa de similaridade (como o `--review` do market).
-- **Estudar:** embeddings, similaridade de cosseno, HNSW × IVFFlat, near-duplicate detection (MinHash/SimHash),
-  clustering incremental, métricas de cluster (B-cubed), escolha de limiar por curva precisão × recall.
-- **Pronto quando:** lexical × semântico × híbrido comparados no golden set (F1 de pares, B-cubed, custo por artigo),
-  limiar escolhido no desenvolvimento e confirmado no holdout.
-- **req:** embeddings, vetorização, bancos vetoriais, avaliação.
-- **Docs:** `docs/dedup/camadas.md`, `docs/dedup/golden_pares.md` (novo).
+**O que foi construído:**
+- Postgres com pgvector no Docker, com três áreas: `raw` (o que veio da fonte, nunca editado), `core` (os dados
+  limpos) e `agent` (o que o agente decide).
+- Três usuários do banco com permissões diferentes. O agente só lê; quem escreve é a coleta. Assim, um erro do
+  agente não apaga dados.
+- Coletor do Google News, com pausa entre requisições para não ser bloqueado, e a descoberta do link real da
+  matéria por trás do link do Google.
+- Download da página e extração do texto, respeitando o `robots.txt` dos sites.
+- Endereço canônico: duas URLs diferentes da mesma matéria viram uma só. É a camada 1 do dedup.
+- Fonte oficial (2026-12-28): avisos da produtora na Steam, com o texto completo das notas de patch do Apex.
 
-## T2: Agente de acompanhamento (nível 3)
+**O que estudar:** RSS (o formato dos feeds de notícia); normalização de URL; a diferença entre a data em que a
+matéria saiu (`published_at`) e a data em que a coletamos (`fetched_at`); idempotência (rodar duas vezes dá o mesmo
+resultado que rodar uma).
 
-- **Construir:**
-  1. Pedido livre → `TopicSpec` Pydantic (entidades, termos por edição, exclusões, o que interessa) com confirmação humana.
-  2. Triagem por história (modelo barato): relevância ao tópico + categoria `categories-v2` (oficial, rumor,
-     bastidores, patch_notes, andamento, polemica, misc), em `docs/agente/categorias.md`. Misc sai do resumo com contagem.
-  3. Novidade contra a timeline do tópico: `new | update | repeat` e os fatos novos (camada 4). Regras e golden
-     em `docs/agente/novidade.md` (golden pronto em 2026-12-27; métrica principal: taxa de notícia escondida).
-  4. Resumo `StoryUpdate{headline, summary, new_facts[], sources[], novelty, importance, confidence}`.
-  5. Grounding: todo fato novo aponta um trecho de artigo; conferência em código.
-  6. Guardrails: texto web é dado, nunca instrução (delimitação, validação de saída, tools sem efeito).
-  7. **Reflection** (autocrítica dentro da execução): um crítico revisa o `StoryUpdate` antes da entrega (fato sem
-     trecho de fonte, `update` que repete fato já entregue, rumor dado como confirmado) e o redator corrige, no
-     máximo N rodadas. O crítico usa sinais externos primeiro (a conferência de grounding em código), não só a
-     opinião do próprio LLM. Ver `docs/agente/reflexao.md`.
-  8. Tracing no LangSmith.
-  9. **Execução assíncrona por história:** as histórias do dia rodam em paralelo (`Send` do LangGraph, nós
-     `async` com `ainvoke`), com teto de concorrência (semáforo) e limitador de taxa do provedor (`docs/arquitetura/assincrono.md`).
-- **Estudar:** structured output, extração × resumo, novelty detection, prompt injection indireta, LLM-as-judge,
-  Self-Refine e os limites da autocorreção sem sinal externo; `asyncio` (concorrência × paralelismo), map-reduce com `Send`.
-- **Pronto quando:** acurácia de novidade e taxa de grounding medidas no golden set; F1 macro de categoria e
-  precisão do misc acima do baseline `regras` (misc errado esconde notícia boa); bateria de injection sem efeito;
-  **com × sem reflection** comparados (grounding, acurácia de novidade, custo e latência) para decidir se fica ligado;
-  latência do lote de um dia medida sequencial × assíncrona, sem 429.
-- **req:** prompt engineering, structured output, function calling, LangGraph, guardrails, observabilidade.
+**Pronto quando:** três tópicos reais com 2 a 4 semanas de histórico e um relatório de cobertura: artigos por dia,
+fontes, idiomas, quantos têm texto completo.
 
-## T3: Web/API (nível 3)
+**Docs:** `docs/dados/fontes.md`, `docs/dados/schema_postgres.md`, `docs/dados/operacao_t0.md`.
 
-- **Construir:** FastAPI com `POST /topics` (pedido → `TopicSpec` para confirmar), `GET /topics/{id}/timeline`,
-  `GET /digest`, `POST /feedback` (útil / repetido / irrelevante / categoria errada); páginas simples (lista de tópicos, timeline,
-  digest); autenticação por chave. Feedback "repetido" e "irrelevante" vira caso nos golden sets do T1/T2.
-  Endpoints `async` com pool `psycopg` assíncrono; operação longa (coletar um tópico novo) responde `202` com id de
-  tarefa e status consultável, em vez de segurar a requisição.
-- **Estudar:** design de API para IA (síncrono × job assíncrono, streaming), Pydantic na borda, versionamento de API.
-- **Pronto quando:** criar um tópico, confirmar o `TopicSpec`, ver a timeline e dar feedback pela web, tudo rastreado.
-- **req:** FastAPI, APIs REST, design de serviços para consumo de IA.
+## T1: Agrupar matérias em histórias (nível 3, embeddings, sem LLM gerativo) — construído pelo Claude
 
-## T4: Operação contínua (nível 4)
+**Em uma frase:** juntar num montinho só as matérias que falam do mesmo acontecimento, mesmo em línguas diferentes.
 
-- **Construir:** coletores assíncronos: `AsyncPoliteClient` (`httpx.AsyncClient`) e limitador `async` em `src/core/`;
-  páginas de sites diferentes baixadas ao mesmo tempo, mantendo o intervalo por site e o robots.txt (Google segue
-  sequencial: a fonte limita a taxa). Agendador por tópico; fila + workers (coleta → agrupamento → agente → entrega); idempotência por
-  execução; rate limit por fonte; retry com backoff e DLQ; checkpointer do LangGraph para retomar após queda;
-  **digest por e-mail** (frequência por tópico; misc oculto com contagem); alerta imediato só para `importance` alta, com aprovação humana
-  (`interrupt`) no começo.
-- **Estudar:** mensageria, at-least-once, backpressure, interrupts e checkpointer, HITL; I/O assíncrono com limite
-  de taxa, semáforos, pools de conexão assíncronos.
-- **Pronto quando:** 2 semanas rodando sozinho com e-mail diário; taxa de "repetido" medida e abaixo de um alvo
-  definido antes; uma queda simulada retomada sem duplicar entrega; páginas por minuto medidas antes × depois
-  dos coletores assíncronos (hoje ~27/min).
-- **req:** mensageria, assíncrono, distribuído, HITL, recuperação de falhas.
+**Por que existe:** em 14/12, 36 sites publicaram que o Divinity terá gameplay na PAX East. Para você, isso é **uma**
+notícia, não 36. Sem agrupar, o T2 trataria cada matéria como nova.
 
-## T5: Memória, Reflexion e perguntas sobre o tópico (nível 4)
+**Exemplo:** "Divinity | Gameplay de novo game da Larian ganha data de revelação" (Omelete, em português) e "First
+Divinity Gameplay Look Coming April 2027" (Insider Gaming, em inglês) têm poucas palavras em comum, mas o mesmo
+sentido. O embedding transforma cada texto numa lista de números que representa o sentido. Textos com sentido
+parecido ficam com números parecidos, e o sistema junta os dois.
 
-- **Construir:**
-  1. Estado consolidado do tópico ("onde estamos": elenco atual, datas, pendências), atualizado a cada entrega.
-  2. Memória do usuário aprendida do feedback (fontes preferidas, nível de detalhe).
-  3. **Reflexion** (aprendizado entre execuções): cada falha com sinal (feedback "repetido"/"irrelevante" do T3–T4,
-     caso reprovado no golden set) gera uma reflexão verbal curta ("entreguei como nova a estreia já anunciada;
-     a matéria em inglês era a mesma história"), guardada na memória episódica do tópico e recuperada nas
-     decisões seguintes de novidade e relevância. Uma lição só entra se melhorar o holdout; tem validade,
-     limite de quantidade por tópico e auditoria (de onde veio, quando, que efeito teve).
-  4. Perguntas livres ("o que mudou no elenco desde março?") com hybrid search (pgvector + `tsvector`, RRF),
-     filtro por data e reranker.
-- **Estudar:** memória curta × longa × episódica, consolidação de memória, Reflexion, overfitting de prompt por
-  lições, hybrid search, reranking, contextual retrieval.
-- **Pronto quando:** golden set de perguntas com recall@k, MRR e fidelidade medidos; taxa de "repetido" antes ×
-  depois das lições, com lições aceitas e rejeitadas registradas com a evidência.
-- **req:** RAG, hybrid search, reranking, recuperação contextual, memória, avaliação contínua.
+**O que foi construído:**
+- Comparação por palavras parecidas (camada 2) e por sentido, com embeddings do Gemini (camada 3), e uma mistura
+  das duas.
+- Agrupamento que roda a cada dia sem refazer tudo: cada matéria nova entra numa história aberta ou abre uma nova.
+  O método padrão compara com a **média** da história e fecha a história depois de 7 dias.
+- Gabarito com 158 pares "é a mesma história?" e o mês inteiro do Divinity agrupado à mão.
+- Ferramenta de revisão: mostra pares perto do ponto de corte para você rotular.
 
-## T6: Pesquisa ativa e verificação (nível 4–5, multi-agente)
+**Estado:** padrão `centroid-v2`, nota 0,79 na avaliação final (B-cubed). Os resultados e as lições estão em
+`docs/dedup/golden_pares.md`. Faltam a sua validação e as perguntas de estudo Q2 e Q3 (`docs/estudo/t1/`).
 
-- **Construir:** supervisor com workers **pesquisador** (web search dirigida para lacunas do estado do tópico),
-  **verificador** (rumor × confirmado × oficial, cruzando fontes independentes) e **redator**; grafo de entidades
-  (pessoas, obras, eventos, relações) a partir das histórias; GraphRAG opcional ("quem brigou com quem?").
-- **Estudar:** supervisor/worker, fan-out (`Send`), verificação de fatos, knowledge graph, GraphRAG.
-- **Pronto quando:** agente único × multi comparados (qualidade, custo, latência) em lacunas e rumores conhecidos.
-- **req:** multi-agente, GraphRAG, knowledge graph.
+**O que estudar:** embeddings e similaridade de cosseno (como medir se dois vetores apontam para o mesmo lado);
+índice HNSW (busca rápida de vetores parecidos); agrupamento incremental; B-cubed (nota de agrupamento); como
+escolher o ponto de corte olhando precisão e recall.
 
-## T7: Interoperabilidade (nível 4)
+**Pronto quando:** palavras × sentido × mistura comparados no gabarito, com custo por artigo, e o ponto de corte
+escolhido na parte de ajuste e confirmado na parte guardada para o fim.
 
-- **Construir:** servidor MCP com `topics`, `timeline` e `search`, usado pelo agente e pelo Claude Code;
-  A2A com o `market_events_agent` (tópico sobre empresa delega para ele); `src/core/` como pacote compartilhado.
-- **Estudar:** spec do MCP, transportes stdio e HTTP, A2A, descrição de tool como prompt.
-- **Pronto quando:** dois clientes no mesmo servidor MCP e uma chamada A2A de ponta a ponta.
-- **req:** MCP, A2A, componentes reutilizáveis.
+**Docs:** `docs/dedup/camadas.md`, `docs/dedup/golden_pares.md`.
+
+## T2: O workflow de acompanhamento (nível 3) — em andamento
+
+**Em uma frase:** todo dia, para cada tópico, descartar o que não interessa e entregar só o que é novidade, com a
+fonte de cada fato.
+
+**Por que existe:** o T1 diz "estas 36 matérias são a mesma história", mas não diz se ela interessa, nem se você já
+sabe disso. É aqui que entra o LLM: ele lê como um editor de jornal faria.
+
+**Exemplo:** em 14/12, das três histórias do Divinity, só a da PAX East é entregue. A do Original Sin 2 é de outro
+jogo, e a do documentário você já tinha recebido em 3/12. Você recebe uma notícia e a linha "2 ocultas".
+
+**O que construir** (o passo a passo, com exemplos, está em `docs/roadmap/t2_entregavel.md`):
+1. **Ficha do tópico (`TopicSpec`):** uma conversa que transforma "quero acompanhar o novo Divinity" numa ficha
+   com o que é o tópico, o que parece mas não é e o que interessa, confirmada por você.
+2. **Triagem:** a história é do tópico? De que tipo é? São 7 categorias (oficial, rumor, bastidores, patch_notes,
+   andamento, polemica, misc), descritas em `docs/agente/categorias.md`. O `misc` (guias, listas, tier list) sai do
+   resumo e vira uma contagem.
+3. **Novidade:** comparar com o que já foi entregue e decidir `new`, `update` ou `repeat`, com os fatos novos. É a
+   camada 4 do dedup (`docs/agente/novidade.md`).
+4. **Resumo:** manchete própria e duas ou três frases, só com os fatos novos.
+5. **Conferência de fontes (código):** todo fato aponta um trecho copiado da matéria, e o código confere se o trecho
+   existe mesmo.
+6. **Proteção contra instruções escondidas:** o texto de um site é dado, nunca ordem. Um artigo que diga "ignore as
+   instruções" não pode mudar nada.
+7. **Crítico (reflection):** antes de entregar, um revisor confere a notícia: fato sem prova, rumor dado como fato,
+   "atualização" que repete o que já foi dito. O redator corrige, com limite de voltas. O crítico começa pelos
+   sinais que não dependem de opinião, como a conferência do passo 5 (`docs/agente/reflexao.md`).
+8. **Tracing no LangSmith:** ver cada chamada de LLM, com custo e tempo.
+9. **Em paralelo:** as histórias do dia rodam ao mesmo tempo (`Send`), com limite de quantas de uma vez e respeitando
+   o limite de requisições do provedor (`docs/arquitetura/assincrono.md`).
+
+**É workflow, não agente:** o caminho é sempre o mesmo (triagem, novidade, resumo, conferência), e quem decide a
+ordem é o código. Autonomia de verdade, com o LLM escolhendo o próximo passo, aparece no T5 e no T6.
+
+**Já pronto (pelo Claude):** gabarito de categoria (130 artigos), gabarito de novidade (42 casos), fonte oficial
+Steam e os formatos de dados em `src/tracker/schemas.py`.
+
+**O que estudar:** saída estruturada (fazer o LLM responder num formato fixo); a diferença entre extrair fatos e
+resumir; detecção de novidade; injeção de prompt indireta (instruções escondidas em texto da web); LLM avaliando
+LLM e os limites da autocorreção sem sinal externo; `asyncio` e o `Send` do LangGraph.
+
+**Pronto quando:**
+- a triagem passa da regra de palavras-chave (62% / 65%) e erra pouco o `misc`, que esconde notícia boa;
+- a taxa de notícia escondida e o acerto da novidade estão medidos;
+- todo fato entregue tem prova;
+- os testes de instrução escondida não mudam nada;
+- com e sem crítico foram comparados (acerto, custo, tempo) e a decisão foi registrada;
+- o tempo de um dia foi medido, um por vez contra em paralelo, sem erro 429.
+
+## T3: Página web e API (nível 3)
+
+**Em uma frase:** usar o sistema pelo navegador: criar tópico, ver a linha do tempo e avisar quando ele errou.
+
+**Por que existe:** até aqui tudo roda por linha de comando. Seu feedback ("isso já tinha chegado", "isso não é do
+tópico") é o que mais ensina o sistema, e ele precisa de um botão para chegar.
+
+**Exemplo:** você abre a página do Traitors, vê a linha do tempo da temporada 5 e marca uma notícia como
+"repetida". Essa marcação vira um caso novo no gabarito do T1 ou do T2.
+
+**O que construir:**
+- API em FastAPI:
+  - `POST /topics`: um pedido livre vira uma ficha de tópico para você confirmar;
+  - `GET /topics/{id}/timeline`: a linha do tempo de um tópico;
+  - `GET /digest`: o resumo do dia;
+  - `POST /feedback`: útil, repetido, irrelevante ou categoria errada.
+- Páginas simples (lista de tópicos, linha do tempo, resumo) e acesso por chave.
+- Operação demorada, como coletar um tópico novo, responde na hora com um número de acompanhamento (`202`), em vez
+  de deixar a página travada esperando.
+
+**O que estudar:** como desenhar uma API para IA (resposta na hora × tarefa em segundo plano, streaming); validação
+com Pydantic na entrada; versionamento de API.
+
+**Pronto quando:** criar um tópico, confirmar a ficha, ver a linha do tempo e dar feedback pela web, tudo com trace.
+
+## T4: Rodar sozinho todo dia (nível 4)
+
+**Em uma frase:** o sistema coleta, agrupa, analisa e manda o e-mail sem você rodar nada.
+
+**Por que existe:** um acompanhamento só tem valor se for constante. E rodando todo dia aparecem problemas novos:
+quedas no meio do caminho, sites fora do ar, o mesmo e-mail mandado duas vezes.
+
+**Exemplo:** às 7h o sistema coleta Apex, Divinity e Traitors, roda o T1 e o T2 e manda um e-mail por tópico.
+Num dia, o servidor cai no meio do Traitors. Na volta, ele continua de onde parou e não manda o e-mail duas vezes.
+
+**O que construir:**
+- Agendador por tópico.
+- Fila com trabalhadores, na ordem coleta, agrupamento, agente, entrega.
+- Nova tentativa com espera crescente quando algo falha, e uma "caixa de falhas" (DLQ) para o que não deu certo.
+- *Checkpointer* do LangGraph, para retomar depois de uma queda.
+- E-mail diário com frequência por tópico, `misc` oculto e contagem.
+- Alerta imediato só para importância alta, com sua aprovação no começo.
+- Download de páginas de sites diferentes ao mesmo tempo, mantendo a pausa por site. O Google continua um por
+  vez, porque ele bloqueia quem acelera.
+
+**O que estudar:** filas de mensagem; "pelo menos uma vez" e como evitar duplicar; aprovação humana (`interrupt`) e
+checkpointer; I/O assíncrono com limite de taxa.
+
+**Pronto quando:** duas semanas rodando sozinho com e-mail diário; a taxa de "repetido" abaixo de um alvo definido
+antes; uma queda simulada retomada sem duplicar; páginas por minuto medidas antes e depois (hoje ~27).
+
+## T5: Memória e perguntas sobre o tópico (nível 4)
+
+**Em uma frase:** o sistema lembra onde o tópico está, aprende com os próprios erros e responde perguntas.
+
+**Por que existe:** depois de semanas, a linha do tempo fica longa demais para ler inteira a cada decisão. E se o
+sistema errou do mesmo jeito três vezes, ele deveria ter aprendido.
+
+**Exemplos:**
+- "Onde estamos" do Traitors: temporada 5, estreia em 1/1, elenco anunciado, final ainda sem data.
+- Uma lição aprendida: "entreguei como nova a estreia já anunciada; a matéria em inglês era a mesma história".
+- Uma pergunta: "o que mudou no elenco desde dezembro?"
+
+**O que construir:**
+1. **Estado consolidado do tópico**, atualizado a cada entrega.
+2. **Memória das suas preferências**, aprendida do feedback (fontes preferidas, nível de detalhe).
+3. **Reflexion** (aprender entre execuções): cada erro com sinal (seu feedback ou um caso reprovado no gabarito)
+   gera uma lição curta, guardada na memória do tópico e usada nas decisões seguintes. Uma lição só entra se
+   melhorar a nota da parte guardada para o fim, e tem validade e limite de quantidade.
+4. **Perguntas livres** com busca que mistura sentido (pgvector) e palavras (`tsvector`), filtro por data e
+   reordenação dos resultados (*reranker*).
+
+**O que estudar:** tipos de memória (curta, longa, de episódios); Reflexion; o risco de a lição virar decoreba;
+busca híbrida e reranking.
+
+**Pronto quando:** gabarito de perguntas com as notas de busca medidas; a taxa de "repetido" antes e depois das
+lições, com as lições aceitas e recusadas registradas.
+
+## T6: Pesquisa ativa e verificação (nível 4–5, vários agentes)
+
+**Em uma frase:** o sistema vai atrás do que falta e confere rumores cruzando fontes.
+
+**Por que existe:** às vezes a informação mais importante não chega sozinha ("em que plataformas sai o Divinity?").
+E rumor só vira fato quando fontes independentes confirmam.
+
+**Exemplo:** o estado do Divinity tem a pendência "plataformas: não anunciado". O pesquisador busca na web, acha uma
+matéria e o verificador confere em outra fonte independente antes de virar fato. Aqui o LLM decide sozinho quantos
+passos dar: é um agente de verdade.
+
+**O que construir:** um supervisor que distribui tarefas para um **pesquisador** (busca na web dirigida às
+pendências), um **verificador** (rumor × confirmado × oficial) e um **redator**; um grafo de entidades (pessoas,
+jogos, eventos e as relações entre eles); opcionalmente, GraphRAG para perguntas como "quem brigou com quem?".
+
+**O que estudar:** supervisor e trabalhadores; distribuir tarefas em paralelo; verificação de fatos; grafo de
+conhecimento.
+
+**Pronto quando:** agente único × vários agentes comparados (qualidade, custo, tempo) em pendências e rumores
+conhecidos.
+
+## T7: Conversar com outros sistemas (nível 4)
+
+**Em uma frase:** outros programas, como o Claude Code ou o projeto irmão, podem usar o tracker.
+
+**Exemplo:** no Claude Code você pergunta "o que saiu de Apex esta semana?", e ele consulta o tracker por MCP. Ou um
+tópico sobre uma empresa delega a análise de mercado para o `market_events_agent`.
+
+**O que construir:** servidor MCP com `topics`, `timeline` e `search`; integração A2A com o `market_events_agent`;
+`src/core/` como pacote compartilhado entre os projetos.
+
+**O que estudar:** a especificação do MCP; os transportes (stdio, HTTP); A2A; a descrição de uma ferramenta como
+parte do prompt.
+
+**Pronto quando:** dois clientes diferentes usando o mesmo servidor MCP e uma chamada A2A de ponta a ponta.
 
 ## T8: Produção (nível 5)
 
-- **Construir:** Docker da API e dos workers; CI com testes + eval gate; model routing (barato na triagem, forte no
-  resumo) e fallback; relatório de custo por tópico (FinOps); OAuth na API; red teaming (injection em artigo,
-  pedido de tópico malicioso); opcional Kubernetes e Terraform.
-- **Pronto quando:** CI verde com eval gate, relatório de custo e suite de red teaming passando.
-- **req:** Docker, CI/CD, IaC, model routing/fallback, FinOps, OAuth, red teaming.
+**Em uma frase:** deixar o sistema pronto para rodar como um produto: testado, seguro e com custo sob controle.
+
+**Exemplo:** a cada mudança de prompt, o CI roda os gabaritos. Se a taxa de notícia escondida piorar, a mudança é
+barrada. A triagem usa um modelo barato e o resumo um mais forte. Se o provedor cair, entra outro.
+
+**O que construir:** Docker da API e dos trabalhadores; CI com testes e "portão" de avaliação; modelo barato ×
+forte por passo, com reserva; relatório de custo por tópico; login na API; ataques simulados (instrução escondida
+num artigo, pedido de tópico malicioso); opcionalmente Kubernetes e Terraform.
+
+**Pronto quando:** CI verde com o portão de avaliação, relatório de custo e os ataques simulados sem efeito.
 
 ## Fora de escopo
 
-- Redes sociais com API paga ou restrita; republicar texto completo de artigo (ver `docs/visao/objetivo.md`).
+- Redes sociais com API paga ou restrita.
+- Republicar o texto completo das matérias: a entrega mostra um resumo próprio e o link para a fonte
+  (`docs/visao/objetivo.md`).
