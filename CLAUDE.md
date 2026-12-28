@@ -88,6 +88,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |
 | `docs/estudo/regras.md` | Regra das 3 tentativas e formato das perguntas de estudo |
 | `docs/estudo/t1/q*.md` | Perguntas de estudo do T1 (limiar, líder × centroide, precisão), tentativas e respostas |
+| `docs/estudo/t2/q*.md` | Perguntas de estudo do T2 (state do grafo, ...), tentativas e respostas |
 | `docs/referencias.md` | Fontes, artigos de dedup/clustering, LangGraph, RAG, projetos irmãos |
 
 Doc novo: um tópico por arquivo, curto, e sempre adicionado a este índice.
