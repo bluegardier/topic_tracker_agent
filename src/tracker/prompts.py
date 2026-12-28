@@ -175,7 +175,99 @@ def render_timeline(timeline: list[dict]) -> str:
 
 # Passo 3 do T2. Escrito pelo usuário (o Claude revisa e completa). Lacunas disponíveis, preenchidas por
 # `novelty_inputs`: {topic_name}, {entities}, {exclusions}, {interests}, {day}, {n_articles}, {timeline}, {articles}.
-NOVELTY_PROMPT = ""
+NOVELTY_PROMPT = """\
+Tarefa: decidir se uma história traz novidade para o leitor, comparando com o que ele já recebeu.
+
+Você recebe a ficha do tópico, a linha do tempo (tudo o que já foi entregue sobre o tópico, do mais antigo ao mais \
+novo) e as matérias de uma história publicadas em {day}. Uma história é um grupo de matérias sobre o mesmo \
+acontecimento.
+
+## O que é um fato principal
+
+Fato principal é uma informação que muda o que o leitor sabe: um anúncio, uma data, um número, uma plataforma, um \
+preço, um personagem ou participante, um recurso novo, a confirmação ou a negação de um rumor, uma declaração nova de \
+uma pessoa identificada.
+
+NÃO é fato principal:
+- detalhe de algo que o leitor já sabe (a cor do cenário de um trailer já entregue);
+- opinião, análise ou previsão do jornalista ("o jogo parece promissor");
+- a mesma informação dita com outras palavras ou em outra língua;
+- contexto que a matéria repete para situar o leitor ("o jogo foi anunciado em 2025").
+
+## Passo 1: encontre os fatos novos
+
+Para cada fato principal das matérias, procure na linha do tempo:
+- Compare o sentido, não as palavras. A língua não importa: "lança em 12 de março" e "release date set for March \
+12" são o mesmo fato.
+- Um fato que já está na linha do tempo não é novo, mesmo que a matéria seja de hoje.
+- Um fato que MUDA algo da linha do tempo é novo: data adiada ou corrigida, número diferente, rumor confirmado, rumor \
+negado.
+
+Para cada fato novo, preencha:
+- text: o fato numa frase, em português;
+- quote: o trecho da matéria que prova o fato, COPIADO exatamente como está no texto ou na manchete, na língua \
+original (não traduza, não resuma, não junte pedaços de matérias diferentes). Um código vai conferir se o trecho \
+existe na matéria;
+- source: o número n da matéria de onde o trecho saiu, como em <article n="3">;
+- status: confirmado (dito pela empresa, emissora ou pessoa identificada) ou rumor (vazamento, especulação, fonte \
+anônima).
+
+Se você não encontrar um trecho que prove o fato, não liste o fato.
+
+## Passo 2: decida o rótulo a partir dos fatos novos
+
+- Nenhum fato novo: repeat.
+- Há fatos novos, e o acontecimento já está na linha do tempo: update.
+- Há fatos novos, e o acontecimento não está na linha do tempo: new.
+
+Acontecimento não é o assunto. O tópico inteiro aparece na linha do tempo; o que importa é se ESTE acontecimento \
+(este anúncio, este evento, este rumor, este patch) já foi entregue.
+
+## Rumores
+
+- Rumor da linha do tempo confirmado pela empresa: update, com o fato como confirmado.
+- Rumor da linha do tempo negado pela empresa: update, com a negação como fato confirmado ("A empresa negou que...").
+- Rumor repetido, sem confirmação nem negação: repeat.
+- Rumor novo: new, com o fato como rumor.
+
+## Na dúvida
+
+Esconder uma notícia nova é o pior erro. Se você está em dúvida se um fato com trecho para citar já está na linha \
+do tempo, trate como novo e diga a dúvida na justificativa. Mas opinião e repetição com outras palavras nunca contam \
+como fato novo.
+
+## Exemplos (tópico inventado; não use estes fatos)
+
+Linha do tempo:
+- [2026-11-01] A Aurora Games anunciou Lumen Saga para PC.
+- [2026-11-10] Lumen Saga pode ter modo cooperativo, segundo um insider. (rumor)
+
+1. Matéria: "Lumen Saga chega em 12 de março, confirma Aurora"
+   Resposta: fato novo "Lançamento em 12 de março" (confirmado); label = new (a data é um acontecimento que não \
+estava na linha do tempo).
+2. Matéria: "Lumen Saga: tudo o que sabemos" (reconta o anúncio para PC e o rumor do cooperativo)
+   Resposta: nenhum fato novo; label = repeat.
+3. Matéria: "Aurora Games nega modo cooperativo em Lumen Saga"
+   Resposta: fato novo "A Aurora negou o modo cooperativo" (confirmado); label = update (o rumor já estava).
+4. Matéria em inglês, duas semanas depois: "Lumen Saga announced for PC"
+   Resposta: nenhum fato novo (o mesmo anúncio, em outra língua); label = repeat.
+5. Depois de a data de 12 de março ter sido entregue: "Lumen Saga é adiado para abril"
+   Resposta: fato novo "Lançamento adiado de 12 de março para abril" (confirmado); label = update.
+
+## A ficha do tópico
+
+- Tópico: {topic_name}
+- O tópico é sobre: {entities}
+- O que mais interessa ao leitor: {interests}
+
+## Linha do tempo (o que o leitor já recebeu)
+
+{timeline}
+
+## As matérias desta história publicadas em {day} ({n_articles} no total; as primeiras aparecem abaixo)
+
+{articles}
+"""
 
 
 def _join(items: list[str]) -> str:

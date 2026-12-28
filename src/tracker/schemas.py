@@ -90,8 +90,10 @@ class Novelty(BaseModel):
     Matéria de 4/12 recontando o documentário de 3/12: label="repeat", new_facts=[].
     """
 
-    label: NoveltyLabel = Field(description="new = assunto novo; update = assunto já entregue com fato novo; repeat = nada novo.")
-    new_facts: list[NewFact] = Field(default_factory=list, description="Só os fatos que NÃO estão na linha do tempo. Vazio se repeat.")
+    # Ordem dos campos = ordem em que o LLM escreve: primeiro procura os fatos novos, depois decide o rótulo a partir
+    # deles. Com o rótulo primeiro, ele decidiria antes de olhar e depois procuraria fatos que justificassem.
+    new_facts: list[NewFact] = Field(default_factory=list, description="Só os fatos principais que NÃO estão na linha do tempo. Vazio se não houver nenhum.")
+    label: NoveltyLabel = Field(description="repeat = nenhum fato novo; update = fatos novos sobre um acontecimento que já está na linha do tempo; new = fatos novos sobre um acontecimento que não está.")
     reason: str = Field(description="Uma frase explicando a decisão.")
 
 

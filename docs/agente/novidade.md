@@ -54,6 +54,13 @@ sozinha; o par "escondidas" × "repetidas entregues" decide.
 Medido hoje: itens 1, 2, 4 e 5 abaixo (o 5 por heurística de palavras em comum, a conferir lendo o relatório).
 O item 3 sai no relatório para leitura (fatos do ouro ao lado dos previstos); a medida automática fica para depois.
 
+**LLM, prompt v1** (2026-12-28, rascunho do usuário completado pelo Claude; Gemini 3.5 Flash-Lite; versão
+`f432c9a8d201`), dev: escondidas **2/13**, repetidas entregues 1/20, acurácia 0,91, fontes 18/18 conferidas,
+injection 0. Os 3 erros: duas declarações de pessoa identificada sem informação concreta (Vincke promete "algo
+especial"; artista da Larian provoca sobre o companheiro) viraram `repeat`, e uma retrospectiva (`misc`, que a
+triagem já esconderia) virou `update`. Decisão pendente do usuário: declaração sem informação concreta é fato
+principal? Holdout não rodado.
+
 ### Métricas
 
 
