@@ -27,6 +27,9 @@ estão no próprio banco (`\d+ core.article` no psql).
   (nossa primeira coleta). `text` + `text_status` (só artigos com URL têm página baixada).
 - `core.topic_source` (0008): fonte oficial do tópico, ex.: `(apex, steam, 1172470)`. Artigo vindo dela tem
   `official = true` e texto da própria fonte (`text_status = feed`, sem baixar página).
+- `agent.delivery` (0009): notícia entregue (`StoryUpdate`), uma por (tópico, história, dia); rodar o dia de novo
+  substitui. `agent.delivered_fact`: os fatos de cada entrega, com o trecho e o artigo. A linha do tempo do tópico
+  (`tracker.story_input.topic_timeline`) sai daqui. `agent_rw` grava e lê; apaga só fatos (para regravar um dia).
 - `core.article_sighting`: cada item de cada busca, com o que a fonte informou. É a base para medir
   sobreposição entre buscas e fontes e o efeito do dedup.
 
@@ -36,7 +39,7 @@ estão no próprio banco (`\d+ core.article` no psql).
 |---|---|
 | `ingestor_rw` | ler e escrever em `raw` e `core` (coleta e transform) |
 | `agent_ro` | só `SELECT` em `core`; sessão read-only, timeout 10 s; não vê `raw` (testado) |
-| `agent_rw` | `SELECT` em `core`; `SELECT/INSERT/UPDATE` em `agent`; timeout 30 s |
+| `agent_rw` | `SELECT` em `core`; `SELECT/INSERT/UPDATE` em `agent`, `DELETE` só em `agent.delivered_fact`; timeout 30 s |
 
 ## Transformação
 

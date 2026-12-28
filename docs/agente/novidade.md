@@ -39,7 +39,23 @@ Por isso a métrica principal é a **taxa de notícia escondida**, e não só a 
 - `uv run python -m tracker.golden.novelty` mostra o resumo e confere as regras (repeat sem fato principal, update
   só em história já entregue, fontes dentro do caso).
 
-## Métricas do corretor (a escrever)
+## Corretor (2026-12-28)
+
+`uv run python -m tracker.golden.novelty_score --method <método> --split dev`. A entrada de cada caso tem o mesmo
+formato do workflow (`tracker.story_input`): artigos do dia numerados (`n`), texto cortado em 1.500 caracteres,
+no máximo 15 artigos, e a linha do tempo do gabarito (teacher forcing). Métodos: `sempre_entrega` e
+`sempre_repeat` (as réguas dos extremos) e `llm` (usa o `NOVELTY_PROMPT` de `src/tracker/prompts.py`, com cache
+por versão do prompt em `data/golden/novelty_cache/`).
+
+Réguas no dev (33 casos): `sempre_entrega` esconde 0/13 e entrega 20/20 repetidas (acurácia 0,39);
+`sempre_repeat` esconde 13/13 (acurácia 0,61). **A acurácia premia esconder tudo**: por isso ela não decide nada
+sozinha; o par "escondidas" × "repetidas entregues" decide.
+
+Medido hoje: itens 1, 2, 4 e 5 abaixo (o 5 por heurística de palavras em comum, a conferir lendo o relatório).
+O item 3 sai no relatório para leitura (fatos do ouro ao lado dos previstos); a medida automática fica para depois.
+
+### Métricas
+
 
 1. Acurácia e matriz de confusão de `novelty`, separadas entre dev e holdout e por recorte (`tags`).
 2. **Taxa de notícia escondida:** casos `new`/`update` previstos como `repeat`, sobre o total de `new`/`update`.

@@ -144,8 +144,56 @@ def render_articles(articles: list[dict], text_chars: int = TRIAGE_TEXT_CHARS,
     return "\n\n".join(blocks)
 
 
+def render_articles_full(articles: list[dict]) -> str:
+    """Matérias para a novidade: texto como veio do `story_input` (já cortado lá), sem cortar de novo, para que a
+    conferência de fontes compare o trecho com exatamente o que o LLM leu. `n` é o número que o LLM cita."""
+    blocks = []
+    for i, art in enumerate(articles, start=1):
+        source = _defuse(art.get("source") or "?").replace('"', "'")
+        official = ' official="true"' if art.get("official") else ""
+        blocks.append(
+            f'<article n="{art.get("n", i)}" source="{source}" language="{art.get("language") or "?"}" '
+            f'published_at="{art.get("published_at") or "?"}"{official}>\n'
+            f"Manchete: {_defuse(art.get('title') or '')}\n"
+            f"Texto: {_defuse(art.get('text') or '(texto indisponível)')}\n"
+            "</article>"
+        )
+    return "\n\n".join(blocks)
+
+
+def render_timeline(timeline: list[dict]) -> str:
+    """O que já foi entregue, um fato por linha, do mais antigo ao mais novo."""
+    if not timeline:
+        return "(nada entregue ainda sobre este tópico)"
+    lines = []
+    for t in timeline:
+        day = t.get("day") or "antes do acompanhamento"
+        status = " (rumor)" if t.get("status") == "rumor" else ""
+        lines.append(f"- [{day}] {t['text']}{status}")
+    return "\n".join(lines)
+
+
+# Passo 3 do T2. Escrito pelo usuário (o Claude revisa e completa). Lacunas disponíveis, preenchidas por
+# `novelty_inputs`: {topic_name}, {entities}, {exclusions}, {interests}, {day}, {n_articles}, {timeline}, {articles}.
+NOVELTY_PROMPT = ""
+
+
 def _join(items: list[str]) -> str:
     return "; ".join(items) if items else "(nada informado)"
+
+
+def novelty_inputs(spec: TopicSpec, story: dict) -> dict[str, str]:
+    """Valores das lacunas do `NOVELTY_PROMPT`. `story`: o JSON do `story_input` (com `timeline`)."""
+    return {
+        "topic_name": spec.name,
+        "entities": _join(spec.entities),
+        "exclusions": _join(spec.exclusions),
+        "interests": _join(spec.interests),
+        "day": story["day"],
+        "n_articles": str(story.get("n_articles", len(story["articles"]))),
+        "timeline": render_timeline(story.get("timeline", [])),
+        "articles": render_articles_full(story["articles"]),
+    }
 
 
 def triage_inputs(spec: TopicSpec, articles: list[dict]) -> dict[str, str]:

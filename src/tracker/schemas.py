@@ -71,13 +71,15 @@ class NewFact(BaseModel):
     """Um fato novo, com a prova: o trecho copiado do artigo e de qual artigo ele saiu.
 
     Exemplo: text="Primeira demonstração de gameplay em 22/4/2027, na PAX East.",
-    quote="The Divinity gameplay reveal will occur on April 22, 2027", source="gn:CBMi...", status="confirmado".
+    quote="The Divinity gameplay reveal will occur on April 22, 2027", source="3", status="confirmado".
     A conferência de fontes (código) checa se `quote` existe mesmo no texto do artigo `source`.
     """
 
     text: str = Field(description="O fato em uma frase, em português.")
     quote: str = Field(description="Trecho copiado do artigo, sem alterar uma palavra, que comprova o fato.")
-    source: str = Field(description="O `key` do artigo de onde o trecho foi copiado (ex.: gn:CBMi...).")
+    # O LLM cita o número da caixa <article n="3">, não a chave gn:CBMi... (200 caracteres: erro de cópia certo).
+    # O código troca o número pela chave (tracker.grounding.resolve_source) antes de gravar.
+    source: str = Field(description='Número do artigo de onde o trecho foi copiado, como em <article n="3"> (ex.: "3").')
     status: FactStatus = Field(description="confirmado (dito pela empresa ou pessoa citada) ou rumor (vazamento, especulação).")
 
 

@@ -45,8 +45,8 @@ O que você recebe no fim:
 
 ## O que entra no workflow
 
-Cada história chega do banco neste formato. Quem entrega esse JSON é uma ferramenta que o Claude vai escrever
-("artigos de uma história"), então os nomes ainda podem mudar na revisão.
+Cada história chega do banco neste formato, entregue por `tracker.story_input.story_input` (pronto). Cada artigo
+ganha também `n` (o número que o LLM cita), `article_id` e `official`.
 
 ```json
 {
@@ -175,7 +175,12 @@ monta o `StoryUpdate`.
 
 **Como saber que está bom:** a conferência de fontes (passo 5) e a sua leitura de uma amostra.
 
-### Passo 5: a conferência de fontes — Claude
+### Passo 5: a conferência de fontes — Claude (pronto: `tracker.grounding`)
+
+O LLM cita o **número** do artigo (`"source": "3"`, o `n` da caixa `<article n="3">`), não a chave `gn:CBMi...`,
+que tem 200 caracteres e sairia copiada errada. O código troca o número pela chave ao gravar. Na saída do dia, o
+`source` já aparece como chave.
+
 
 **O que faz:** é código, sem LLM. Para cada fato, confere se o trecho citado existe mesmo no texto da matéria
 citada. Se o resumo diz "lança em 2027" e o trecho não fala de data, a conferência acusa. Esse é o sinal mais
@@ -199,6 +204,9 @@ melhorar o resultado, fica desligado. Essa decisão precisa ser registrada.
 **O que faz:** liga os passos 2 a 6. Uma execução por história, todas ao mesmo tempo.
 
 ### Passo 8: gravar e rastrear — Claude (a tabela) e você (a chamada)
+
+Tabela pronta: `agent.delivery` e `agent.delivered_fact` (migration 0009), gravadas por
+`tracker.delivery.save_delivery` e lidas por `tracker.story_input.topic_timeline`.
 
 **O que faz:** grava as notícias entregues no banco (esquema `agent`). É isso que vira a linha do tempo do dia
 seguinte. Também liga o tracing no LangSmith, para você ver cada chamada de LLM, quanto custou e quanto demorou.
