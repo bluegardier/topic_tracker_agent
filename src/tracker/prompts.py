@@ -173,7 +173,8 @@ def render_timeline(timeline: list[dict]) -> str:
     return "\n".join(lines)
 
 
-# Passo 3 do T2. Escrito pelo usuário (o Claude revisa e completa). Lacunas disponíveis, preenchidas por
+# Passo 3 do T2. Escrito pelo usuário (o Claude revisa e completa). v3 congelada em 2026-12-28 (fca1c37def0c):
+# fatos em citação, listar todos, new × update, especulação = rumor, reação vazia não é fato (docs/agente/novidade.md). Lacunas disponíveis, preenchidas por
 # `novelty_inputs`: {topic_name}, {entities}, {exclusions}, {interests}, {day}, {n_articles}, {timeline}, {articles}.
 NOVELTY_PROMPT = """\
 Tarefa: decidir se uma história traz novidade para o leitor, comparando com o que ele já recebeu.
@@ -186,15 +187,27 @@ acontecimento.
 
 Fato principal é uma informação que muda o que o leitor sabe: um anúncio, uma data, um número, uma plataforma, um \
 preço, um personagem ou participante, um recurso novo, a confirmação ou a negação de um rumor, uma declaração nova de \
-uma pessoa identificada.
+uma pessoa identificada. Também conta como fato:
+- uma afirmação concreta de quem faz o jogo ou o programa, mesmo dentro de uma citação: como algo vai funcionar, o \
+que vai ter, uma comparação de tamanho ou escopo ("o mapa é menor que o anterior", "o mundo muda conforme as \
+escolhas");
+- o próprio evento onde algo foi mostrado ou reconhecido (um documentário, uma transmissão, o primeiro lugar numa \
+lista).
 
 NÃO é fato principal:
 - detalhe de algo que o leitor já sabe (a cor do cenário de um trailer já entregue);
-- opinião, análise ou previsão do jornalista ("o jogo parece promissor");
+- opinião: juízo de valor sem conteúdo que se possa conferir, do jornalista ou de qualquer pessoa ("o jogo parece \
+promissor", "é o melhor elenco que já tivemos"). Especulação de fãs ou da imprensa sobre algo concreto (um \
+personagem, uma data, um modo) NÃO é opinião: é fato com status rumor;
+- reação ou provocação que não confirma nem nega nada (emojis, "espero que gostem", "aguardem") de quem faz o jogo \
+ou o programa;
 - a mesma informação dita com outras palavras ou em outra língua;
 - contexto que a matéria repete para situar o leitor ("o jogo foi anunciado em 2025").
 
 ## Passo 1: encontre os fatos novos
+
+Percorra as matérias uma por uma. Numa história com várias matérias, cada uma costuma trazer um fato diferente \
+além da manchete. Liste TODOS os fatos principais novos, um por item; não escolha só os mais importantes.
 
 Para cada fato principal das matérias, procure na linha do tempo:
 - Compare o sentido, não as palavras. A língua não importa: "lança em 12 de março" e "release date set for March \
@@ -217,8 +230,10 @@ Se você não encontrar um trecho que prove o fato, não liste o fato.
 ## Passo 2: decida o rótulo a partir dos fatos novos
 
 - Nenhum fato novo: repeat.
-- Há fatos novos, e o acontecimento já está na linha do tempo: update.
-- Há fatos novos, e o acontecimento não está na linha do tempo: new.
+- Há fatos novos que mudam, completam, confirmam ou negam um item específico da linha do tempo (a mesma data, o \
+mesmo rumor, o mesmo anúncio, o mesmo número): update.
+- Há fatos novos sobre um acontecimento que não está na linha do tempo: new. Vale mesmo quando o assunto já está lá: \
+uma entrevista nova, um trailer novo, um patch novo ou um evento novo da mesma temporada são new.
 
 Acontecimento não é o assunto. O tópico inteiro aparece na linha do tempo; o que importa é se ESTE acontecimento \
 (este anúncio, este evento, este rumor, este patch) já foi entregue.
@@ -253,6 +268,9 @@ estava na linha do tempo).
    Resposta: nenhum fato novo (o mesmo anúncio, em outra língua); label = repeat.
 5. Depois de a data de 12 de março ter sido entregue: "Lumen Saga é adiado para abril"
    Resposta: fato novo "Lançamento adiado de 12 de março para abril" (confirmado); label = update.
+6. Matéria: entrevista com o diretor, que diz "o combate é por turnos, e cada classe tem uma árvore de magias própria"
+   Resposta: dois fatos novos (combate por turnos; árvore de magias por classe), confirmados; label = new (a \
+entrevista é um acontecimento novo, mesmo com Lumen Saga já na linha do tempo).
 
 ## A ficha do tópico
 

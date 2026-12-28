@@ -200,3 +200,18 @@ def test_novelty_cases_cover_relevant_story_days_in_db():
     days = {(s, items[k].published_at.astimezone(timezone.utc).date().isoformat())
             for s in relevant for k in members[s] if k in items}
     assert days == {(c.story, c.day) for c in g.cases}  # toda história relevante em todo dia tem caso
+
+
+def test_volume_cases_are_deterministic_and_facts_fit_in_what_the_workflow_reads():
+    from tracker.golden.volume_cases import CASES, build_articles, render
+    from tracker.story_input import TEXT_CHARS
+
+    assert render() == render()
+    for case in CASES:
+        articles, sources = build_articles(case)
+        by_key = {f"syn:{a['id']}": a for a in articles}
+        assert len(sources[case.headline.id]) == case.n_articles  # a manchete está em todas
+        for f in case.extras:
+            [key] = sources[f.id]  # cada fato secundário em uma matéria só
+            art = by_key[key]
+            assert getattr(f, art["language"]) in art["text"][:TEXT_CHARS]

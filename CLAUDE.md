@@ -56,10 +56,10 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   escondidas 0/4 (`docs/agente/novidade.md`).
   Resumo: `SUMMARY_PROMPT` v3 congelado, verificador `tracker.golden.summary_check` (holdout 4/4 sem problema).
   Grafos do dia e da história prontos (`tracker.graph`, `python -m tracker.daily`); crítico ainda não medido.
-  Recall de fatos da novidade v1 no dev: 0,67 (`tracker.golden.fact_recall`). Ficha do tópico no banco (0010,
+  Novidade v3 congelada (`fca1c37def0c`): recall de fatos 0,93 dev / 0,83 holdout; PAX East real ainda 3/8. Ficha do tópico no banco (0010,
   `tracker.topic_spec`: validação, lacunas, aprovação); o grafo de conversa é do usuário.
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 105 testes.
+- 106 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 

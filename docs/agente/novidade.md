@@ -124,6 +124,35 @@ Os fatos que faltaram **estão na entrada** (conferido: "Most Wanted", "document
 artigos. O holdout (onde está a PAX East, com 8 fatos) não foi medido: fica para quando houver uma v2 congelada.
 O dev tem só um caso rico; uma v2 deve ganhar casos de muitos fatos no dev antes de ser ajustada.
 
+### Casos novos e novidade v3 (2026-12-28)
+
+**Gabarito:** 28 casos sintéticos novos de "muitos fatos" (9 escritos à mão, 3 gerados por
+`tracker.golden.volume_cases`, 2 com fatos dentro de citações), todos em dias depois dos casos antigos do mesmo
+tópico, para não mudar a linha do tempo deles. Agora são 54 casos e 98 fatos principais. Recortes novos:
+`muitos_fatos`, `fatos_espalhados`, `mistura_velho_novo`, `lista_numerica`, `fato_em_citacao`.
+
+**O que os casos novos mostraram:** a v1 pega quase todos os fatos dos sintéticos (curtos, longos, com enchimento,
+com citação): 1,00 nos curtos, 6/6 e 5/6 no volume. **A falha do div_01 não se reproduz em dado sintético.** Nos
+casos reais (div_01, PAX East), os fatos que faltam são afirmações de desenvolvedor, detalhes de produção e o
+próprio evento, que a v1 descarta como opinião, detalhe ou contexto. Os sintéticos novos revelaram outro erro:
+acontecimento novo de um assunto já conhecido (entrevista nova, trailer novo) marcado como `update` (5 de 9).
+
+| Versão (dev) | Hash | Escondidas | Repetidas entregues | Acerto | Recall de fatos |
+|---|---|---|---|---|---|
+| v1 | `f432c9a8d201` | 0/21 | 1/22 | 0,86 | 0,87 |
+| v2: afirmação concreta é fato; listar todos; new × update | `548fe02f82d0` | **1/21** (div_24) | 2/22 | 0,91 | 0,93 |
+| v3: + especulação concreta é rumor; reação vazia não é fato | `fca1c37def0c` | 0/21 | 2/22 | 0,91 | 0,93 |
+
+**Holdout (uma vez, v1 e v3 congeladas):** escondidas 0/8 nas duas; repetidas entregues 0/5 nas duas; acerto 1,00
+(v1) e 0,92 (v3, syn_12 update → new, as duas são entregues); recall 0,79 (v1) e 0,83 (v3). **A PAX East continua
+ruim: 2/8 na v1, 3/8 na v3.** O ganho no dev veio em parte do div_01, que é justamente o caso que guiou a v2; no
+holdout o ganho é pequeno. A v3 fica (não piora o erro caro e melhora o recall), mas o problema do caso real não
+está resolvido.
+
+**Próximo experimento (a decidir):** extrair fatos matéria por matéria (uma chamada por matéria, depois juntar e
+tirar repetidos contra a linha do tempo), como método `llm_por_materia` no corretor, antes de mexer no grafo. Custa
+uma chamada por matéria (até 15 por história).
+
 **O que fazer (a decidir):**
 1. ~~Métrica de recall de fatos.~~ Feito.
 2. Só então mexer no prompt (v2 da novidade, só no dev), por exemplo pedindo "todos os fatos principais, um por

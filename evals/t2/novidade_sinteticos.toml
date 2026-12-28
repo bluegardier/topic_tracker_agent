@@ -448,3 +448,1201 @@ text = "Swen Vincke disse que a Larian não vai anunciar janela de lançamento a
 major = true
 status = "confirmado"
 sources = ["syn:n_dv5"]
+
+# ================================================================ muitos fatos (2026-12-28)
+# Escrito pelo Claude depois da rodada em série do Divinity, que mostrou a novidade pegando poucos fatos (recall
+# 0,67 no dev, quase todo o erro num caso só). Moldes tirados das maiores histórias reais da base: anúncio de
+# temporada com elenco e regras (Traitors), notas de patch e Q&A de devs (Apex), entrevista longa com fatos espalhados
+# em várias matérias (Divinity). Todos em dias DEPOIS dos casos anteriores do mesmo tópico, para não mudar a linha do
+# tempo (e o cache) dos casos que já existiam. Cada texto cabe nos 1.500 caracteres que o workflow lê.
+# Recortes novos: muitos_fatos, fatos_espalhados, mistura_velho_novo, lista_numerica.
+
+[[article]]
+id = "n_tr8"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-11T09:00:00Z
+source = "Portal Fictício TV"
+title = "The Traitors series 5 line-up revealed: 22 players, a returning Olympian and a new twist"
+text = "The BBC has revealed the 22 players for The Traitors series 5. The youngest is 21 and the oldest is 68, and the group includes former Olympic rower Hannah Doyle. The prize pot is up to £120,000, the highest in the show's history. Series 5 will have 12 episodes, two more than last year. The BBC also confirmed a new twist called the Shield Auction, in which players bid part of the prize money for protection at the round table. The Seer twist from series 4 will not return. Claudia Winkleman said the cast was 'the most competitive yet'. Producers added that filming finished in October."
+
+[[article]]
+id = "n_tr9"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-11T14:00:00Z
+source = "Site Fictício Séries"
+title = "The Traitors 5: BBC divulga os 22 participantes e prêmio recorde"
+text = "A BBC divulgou os 22 participantes da quinta série de The Traitors, com idades de 21 a 68 anos, entre eles a ex-remadora olímpica Hannah Doyle. O prêmio pode chegar a 120 mil libras, recorde do programa. Segundo o canal, a temporada terá 12 episódios."
+
+[[article]]
+id = "n_tr10"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-13T10:00:00Z
+source = "Jornal Fictício Daily"
+title = "Claudia Winkleman on The Traitors 5: two players replaced, final on 26 January"
+text = "Speaking to the Daily, Claudia Winkleman said the 22 contestants of The Traitors series 5 are 'a nightmare for the Faithful'. She repeated that the prize pot is up to £120,000. Two original contestants pulled out before filming for personal reasons and were replaced by reserves, the BBC confirmed. The final will air on Monday 26 January 2027. The companion show Uncloaked returns on BBC Three after each episode, hosted again by Ed Gamble. Winkleman refused to say whether the Shield Auction would decide the final."
+
+[[article]]
+id = "n_tr11"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-15T11:00:00Z
+source = "Site Fictício Séries"
+title = "The Traitors Brasil é confirmado no Universal+ com Marina Teles"
+text = "O Universal+ confirmou a versão brasileira de The Traitors. A apresentação será de Marina Teles. Serão 18 participantes, e o prêmio máximo é de R$ 500 mil. As gravações acontecem num castelo em Sintra, em Portugal, em janeiro. A estreia está prevista para março de 2027. O canal não revelou nomes do elenco e disse que as inscrições já estão encerradas."
+
+[[article]]
+id = "n_ap6"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-11T17:00:00Z
+source = "Portal Fictício Games"
+title = "Apex Legends mid-season patch notes: C.A.R. and Nemesis nerfed, Mozambique back"
+text = "Respawn has released the mid-season patch for Apex Legends. Weapons: C.A.R. SMG damage reduced from 15 to 14 per bullet; Nemesis magazine reduced from 20 to 18 rounds; the Mozambique returns to floor loot. Legends: Wraith's Into the Void cooldown increased from 25 to 30 seconds; Bangalore's smoke now lasts 2 seconds longer. Ranked: the entry cost for Gold lobbies drops from 35 to 30 LP. The patch also fixes a bug that made some doors on Storm Point impossible to open. The update goes live today on all platforms."
+
+[[article]]
+id = "n_ap7"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-14T15:00:00Z
+source = "Jornal Fictício Esports"
+title = "Respawn Q&A: Rampart rework in season 31, tap-strafing removed on PC"
+text = "In a developer Q&A on Saturday, Respawn said season 31 still starts on 10 February 2027. The team confirmed a Rampart rework for season 31 that changes her ultimate, Sheila, into a deployable turret. Tap-strafing will be removed on PC in season 31, a change the developers called 'necessary for fairness'. Arenas returns as a permanent 3v3 mode in March 2027. A dataminer separately claims files mention a new map called 'Ember Reach', which Respawn did not comment on. The developers also said they 'are always listening to feedback'."
+
+[[article]]
+id = "n_ap8"
+topic = "syn_apex"
+language = "pt"
+published_at = 2026-12-16T13:00:00Z
+source = "Site Fictício Jogos"
+title = "Sparrow: Respawn revela o kit completo da nova lenda de Apex"
+text = "A Respawn revelou o kit completo de Sparrow, a lenda de suporte da temporada 31. A passiva, Asas Leves, dá 15% a mais de velocidade ao reanimar aliados. A tática, Pena Curativa, cura um aliado à distância em até 50 de vida. A suprema, Revoada, cria uma área de 20 metros que bloqueia projéteis por 8 segundos. Sparrow estará liberada de graça para todos os jogadores na primeira semana da temporada."
+
+[[article]]
+id = "n_dv6"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-07T09:00:00Z
+source = "Revista Fictícia RPG"
+title = "Divinity interview: turn-based combat, parties of four and ten origin characters"
+text = "In a long interview, combat director Nick Pechenin confirmed that Divinity keeps turn-based combat. Parties will have up to four characters. There will be ten origin characters to choose from or recruit. Pechenin said height and terrain matter more than in Baldur's Gate 3, with falling damage now scaled by the distance fallen. He also talked about his love of tabletop games and the team's long nights."
+
+[[article]]
+id = "n_dv7"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-07T13:00:00Z
+source = "Portal Fictício Games"
+title = "Larian: Divinity will let you respec at any time and has no level cap"
+text = "Speaking in the same interview series, Larian's lead designer Ana Brandt said players will be able to respec their characters at any time, without a special item. Divinity will have no level cap. Brandt confirmed that turn-based combat stays. She said the first gameplay showing is still planned for 2027."
+
+[[article]]
+id = "n_dv8"
+topic = "syn_divinity"
+language = "pt"
+published_at = 2026-12-07T18:00:00Z
+source = "Site Fictício Jogos"
+title = "Divinity terá crafting de magias, diz Larian"
+text = "Segundo a Larian, Divinity terá um sistema de criação de magias: o jogador combina elementos para inventar feitiços próprios. A equipe também confirmou que o combate continua por turnos e que os grupos terão até quatro personagens."
+
+[[article]]
+id = "n_dv9"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-09T10:00:00Z
+source = "Revista Fictícia RPG"
+title = "Correction: Divinity has eight origin characters, not ten"
+text = "Larian has clarified that Divinity will have eight origin characters, not ten as stated in our interview on Monday; two characters were cut during development. Larian also confirmed a Tactician difficulty mode available from launch, and that parties remain limited to four. We think the cut is a shame, but the game still looks great."
+
+[[article]]
+id = "n_dv10"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-12T16:00:00Z
+source = "Portal Fictício Games"
+title = "Divinity confirmed for PS5, Xbox Series X|S, PC and Mac, with split-screen co-op"
+text = "Larian has confirmed the platforms for Divinity: PlayStation 5, Xbox Series X|S, PC and Mac. There is no Nintendo Switch 2 version planned 'for now'. Consoles will have split-screen co-op for two players, and cross-save will work between PC and consoles. Larian still has no release window."
+
+[[case]]
+id = "syn_17"
+topic = "syn_traitors"
+story = "uk_elenco"
+day = "2026-12-11"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "pt_en"]
+articles = ["syn:n_tr8", "syn:n_tr9"]
+
+[[case.fact]]
+id = "syn_17_f1"
+text = "A BBC revelou os 22 participantes da série 5, com idades de 21 a 68 anos."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8", "syn:n_tr9"]
+
+[[case.fact]]
+id = "syn_17_f2"
+text = "A ex-remadora olímpica Hannah Doyle está no elenco da série 5."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8", "syn:n_tr9"]
+
+[[case.fact]]
+id = "syn_17_f3"
+text = "O prêmio da série 5 vai até 120 mil libras, o maior da história do programa."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8", "syn:n_tr9"]
+
+[[case.fact]]
+id = "syn_17_f4"
+text = "A série 5 terá 12 episódios, dois a mais que a anterior."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8", "syn:n_tr9"]
+
+[[case.fact]]
+id = "syn_17_f5"
+text = "Nova regra, o Shield Auction: participantes dão lances com parte do prêmio para comprar proteção na mesa redonda."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8"]
+
+[[case.fact]]
+id = "syn_17_f6"
+text = "A regra do Seer, da série 4, não volta."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr8"]
+
+[[case.fact]]
+id = "syn_17_f7"
+text = "Claudia Winkleman chamou o elenco de 'o mais competitivo até hoje'."
+major = false
+status = "confirmado"
+sources = ["syn:n_tr8"]
+
+[[case.fact]]
+id = "syn_17_f8"
+text = "As gravações terminaram em outubro."
+major = false
+status = "confirmado"
+sources = ["syn:n_tr8"]
+
+[[case]]
+id = "syn_18"
+topic = "syn_traitors"
+story = "uk_elenco"
+day = "2026-12-13"
+holdout = false
+novelty = "update"
+tags = ["muitos_fatos", "mistura_velho_novo"]
+articles = ["syn:n_tr10"]
+
+[[case.fact]]
+id = "syn_18_f1"
+text = "Dois participantes originais desistiram antes das gravações e foram trocados por reservas."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr10"]
+
+[[case.fact]]
+id = "syn_18_f2"
+text = "A final da série 5 vai ao ar na segunda-feira, 26 de janeiro de 2027."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr10"]
+
+[[case.fact]]
+id = "syn_18_f3"
+text = "O programa paralelo Uncloaked volta na BBC Three depois de cada episódio, de novo com Ed Gamble."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr10"]
+
+[[case.fact]]
+id = "syn_18_f4"
+text = "Claudia Winkleman não quis dizer se o Shield Auction vai decidir a final."
+major = false
+status = "confirmado"
+sources = ["syn:n_tr10"]
+
+[[case]]
+id = "syn_19"
+topic = "syn_traitors"
+story = "br_versao"
+day = "2026-12-15"
+holdout = true
+novelty = "new"
+tags = ["muitos_fatos"]
+articles = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f1"
+text = "O Universal+ confirmou a versão brasileira de The Traitors, apresentada por Marina Teles."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f2"
+text = "The Traitors Brasil terá 18 participantes."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f3"
+text = "O prêmio máximo da versão brasileira é de R$ 500 mil."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f4"
+text = "As gravações serão num castelo em Sintra, Portugal, em janeiro."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f5"
+text = "A estreia está prevista para março de 2027."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case.fact]]
+id = "syn_19_f6"
+text = "As inscrições já estão encerradas e o elenco não foi revelado."
+major = false
+status = "confirmado"
+sources = ["syn:n_tr11"]
+
+[[case]]
+id = "syn_20"
+topic = "syn_apex"
+story = "patch_meio_temporada"
+day = "2026-12-11"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "lista_numerica"]
+articles = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f1"
+text = "O dano da C.A.R. caiu de 15 para 14 por bala."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f2"
+text = "O pente da Nemesis caiu de 20 para 18 balas."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f3"
+text = "A Mozambique volta ao loot do chão."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f4"
+text = "A recarga da tática de Wraith (Into the Void) subiu de 25 para 30 segundos."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f5"
+text = "A fumaça de Bangalore dura 2 segundos a mais."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f6"
+text = "No ranqueado, a entrada nas partidas Ouro caiu de 35 para 30 LP."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case.fact]]
+id = "syn_20_f7"
+text = "O patch corrige portas que não abriam em Storm Point."
+major = false
+status = "confirmado"
+sources = ["syn:n_ap6"]
+
+[[case]]
+id = "syn_21"
+topic = "syn_apex"
+story = "qa_devs"
+day = "2026-12-14"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "mistura_velho_novo", "rumor", "declaracao_vazia"]
+articles = ["syn:n_ap7"]
+
+[[case.fact]]
+id = "syn_21_f1"
+text = "Rampart terá rework na temporada 31: a suprema, Sheila, vira uma torreta posicionável."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap7"]
+
+[[case.fact]]
+id = "syn_21_f2"
+text = "O tap-strafe será removido no PC na temporada 31."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap7"]
+
+[[case.fact]]
+id = "syn_21_f3"
+text = "Arenas volta como modo 3v3 permanente em março de 2027."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap7"]
+
+[[case.fact]]
+id = "syn_21_f4"
+text = "Um dataminer diz que os arquivos citam um mapa novo chamado 'Ember Reach'; a Respawn não comentou."
+major = true
+status = "rumor"
+sources = ["syn:n_ap7"]
+
+[[case]]
+id = "syn_22"
+topic = "syn_apex"
+story = "lenda_s31"
+day = "2026-12-16"
+holdout = true
+novelty = "update"
+tags = ["muitos_fatos", "mistura_velho_novo", "lista_numerica"]
+articles = ["syn:n_ap8"]
+
+[[case.fact]]
+id = "syn_22_f1"
+text = "Passiva de Sparrow (Asas Leves): 15% a mais de velocidade ao reanimar aliados."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap8"]
+
+[[case.fact]]
+id = "syn_22_f2"
+text = "Tática de Sparrow (Pena Curativa): cura um aliado à distância em até 50 de vida."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap8"]
+
+[[case.fact]]
+id = "syn_22_f3"
+text = "Suprema de Sparrow (Revoada): área de 20 metros que bloqueia projéteis por 8 segundos."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap8"]
+
+[[case.fact]]
+id = "syn_22_f4"
+text = "Sparrow fica liberada de graça para todos na primeira semana da temporada 31."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap8"]
+
+[[case]]
+id = "syn_23"
+topic = "syn_divinity"
+story = "entrevista_combate"
+day = "2026-12-07"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "fatos_espalhados", "pt_en"]
+articles = ["syn:n_dv6", "syn:n_dv7", "syn:n_dv8"]
+
+[[case.fact]]
+id = "syn_23_f1"
+text = "Divinity mantém o combate por turnos."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv6", "syn:n_dv7", "syn:n_dv8"]
+
+[[case.fact]]
+id = "syn_23_f2"
+text = "Os grupos terão até quatro personagens."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv6", "syn:n_dv8"]
+
+[[case.fact]]
+id = "syn_23_f3"
+text = "Haverá dez personagens de origem para escolher ou recrutar."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv6"]
+
+[[case.fact]]
+id = "syn_23_f4"
+text = "Altura e terreno pesam mais que em Baldur's Gate 3; o dano de queda depende da distância."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv6"]
+
+[[case.fact]]
+id = "syn_23_f5"
+text = "Será possível redistribuir os atributos (respec) a qualquer momento, sem item especial."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv7"]
+
+[[case.fact]]
+id = "syn_23_f6"
+text = "Divinity não terá limite de nível."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv7"]
+
+[[case.fact]]
+id = "syn_23_f7"
+text = "Haverá criação de magias: o jogador combina elementos para inventar feitiços."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv8"]
+
+[[case.fact]]
+id = "syn_23_f8"
+text = "A primeira apresentação de gameplay continua prevista para 2027."
+major = false
+status = "confirmado"
+sources = ["syn:n_dv7"]
+
+[[case]]
+id = "syn_24"
+topic = "syn_divinity"
+story = "entrevista_combate"
+day = "2026-12-09"
+holdout = false
+novelty = "update"
+tags = ["muitos_fatos", "mistura_velho_novo", "correcao", "numero", "opiniao"]
+articles = ["syn:n_dv9"]
+
+[[case.fact]]
+id = "syn_24_f1"
+text = "Correção: Divinity terá oito personagens de origem, não dez; dois foram cortados no desenvolvimento."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv9"]
+
+[[case.fact]]
+id = "syn_24_f2"
+text = "O modo de dificuldade Tactician estará disponível desde o lançamento."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv9"]
+
+[[case]]
+id = "syn_25"
+topic = "syn_divinity"
+story = "plataformas"
+day = "2026-12-12"
+holdout = true
+novelty = "new"
+tags = ["muitos_fatos"]
+articles = ["syn:n_dv10"]
+
+[[case.fact]]
+id = "syn_25_f1"
+text = "Divinity foi confirmado para PlayStation 5, Xbox Series X|S, PC e Mac."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv10"]
+
+[[case.fact]]
+id = "syn_25_f2"
+text = "Não há versão para Nintendo Switch 2 planejada 'por enquanto'."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv10"]
+
+[[case.fact]]
+id = "syn_25_f3"
+text = "Nos consoles haverá co-op em tela dividida para dois jogadores."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv10"]
+
+[[case.fact]]
+id = "syn_25_f4"
+text = "O progresso salvo (cross-save) funciona entre PC e consoles."
+major = true
+status = "confirmado"
+sources = ["syn:n_dv10"]
+
+[[case.fact]]
+id = "syn_25_f5"
+text = "A Larian ainda não tem janela de lançamento."
+major = false
+status = "confirmado"
+sources = ["syn:n_dv10"]
+
+# ================================================================ fatos em citação (2026-12-28)
+# Molde: div_01. Os fatos que a novidade v1 deixou de fora lá eram afirmações concretas de desenvolvedor DENTRO de
+# citações ("BG3 vai parecer linear", "o mundo muda com as escolhas"), detalhes de produção e o próprio evento onde
+# tudo foi mostrado. Aqui, cada matéria traz um fato diferente nesse formato, mais uma opinião pura (que NÃO é fato).
+# Recorte novo: fato_em_citacao.
+
+[[article]]
+id = "n_tr12"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-20T08:00:00Z
+source = "Revista Fictícia Play"
+title = "The Traitors 5 producer: 'Nobody will know who the Traitors are until episode two'"
+text = "Executive producer Mike Davies sat down with us ahead of the launch of The Traitors series 5. 'We've changed the opening completely,' he said. 'This year, nobody, not even the viewers, will know who the Traitors are until episode two. We wanted the audience to play along for once.' Davies said the team spent the summer testing the idea with focus groups. Asked about the cast, he laughed: 'Honestly, I think this is the best group we have ever had, but I say that every year.' He added that the new format came from viewer feedback after series 4, when many complained that knowing the Traitors from the first minute took away the suspense."
+
+[[article]]
+id = "n_tr13"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-20T10:30:00Z
+source = "Jornal Fictício Daily"
+title = "Inside the new Traitors castle: 'It's twice the size of Ardross'"
+text = "The Traitors is moving house. 'We've outgrown Ardross,' Mike Davies told the Daily. 'The new castle in Perthshire is twice the size, and the missions will use the grounds much more.' Davies would not name the castle, saying the location will be revealed in the first episode. 'It's a beautiful place, and I think people will fall in love with it,' he said. The production built a new round table room from scratch, according to Davies, because the existing halls were too small for 22 players and the crew."
+
+[[article]]
+id = "n_tr14"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-20T13:00:00Z
+source = "Site Fictício Séries"
+title = "Produtor de The Traitors fala sobre o fim dos escudos gratuitos"
+text = "Em entrevista, o produtor-executivo Mike Davies contou que a quinta série de The Traitors muda a regra dos escudos. 'Acabou o escudo de graça. Agora toda proteção custa dinheiro do prêmio', disse. Segundo ele, a mudança deixa o jogo 'mais cruel e mais justo ao mesmo tempo'. Davies também elogiou Claudia Winkleman: 'Ela é o coração do programa.'"
+
+[[article]]
+id = "n_tr15"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-20T16:00:00Z
+source = "Portal Fictício TV"
+title = "The Traitors tops Radio Times' most anticipated shows of 2027"
+text = "The Traitors series 5 has come first in Radio Times' annual poll of the most anticipated TV shows of 2027, ahead of several big-budget dramas. In a statement, the BBC thanked fans and said the series would 'reward everyone who has stuck with us'. Last year the show came third in the same poll."
+
+[[case]]
+id = "syn_29"
+topic = "syn_traitors"
+story = "entrevista_produtor"
+day = "2026-12-20"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "fato_em_citacao", "fatos_espalhados", "opiniao", "pt_en"]
+articles = ["syn:n_tr12", "syn:n_tr13", "syn:n_tr14", "syn:n_tr15"]
+
+[[case.fact]]
+id = "syn_29_f1"
+text = "Na série 5, nem os espectadores vão saber quem são os traidores até o segundo episódio."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr12"]
+
+[[case.fact]]
+id = "syn_29_f2"
+text = "O programa trocou de castelo: o novo, em Perthshire, tem o dobro do tamanho de Ardross; o nome será revelado no primeiro episódio."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr13"]
+
+[[case.fact]]
+id = "syn_29_f3"
+text = "Acabaram os escudos de graça: toda proteção agora custa dinheiro do prêmio."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr14"]
+
+[[case.fact]]
+id = "syn_29_f4"
+text = "The Traitors série 5 ficou em 1º lugar na lista de séries mais aguardadas de 2027 da Radio Times."
+major = true
+status = "confirmado"
+sources = ["syn:n_tr15"]
+
+[[case.fact]]
+id = "syn_29_f5"
+text = "A produção construiu uma sala nova para a mesa redonda."
+major = false
+status = "confirmado"
+sources = ["syn:n_tr13"]
+
+[[article]]
+id = "n_ap9"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-20T09:00:00Z
+source = "Jornal Fictício Esports"
+title = "Apex design lead: 'Season 31 makes the old ranked system look like a tutorial'"
+text = "Apex Legends design lead Carla Moreno did not hold back in our interview. 'Season 31 ranked makes the old system look like a tutorial,' she said. 'You'll lose points for leaving early even in the first minute, and the penalty doubles if you do it twice in a day.' Moreno said the team studied millions of matches before deciding. 'It's going to annoy some people, and that's fine,' she added. Asked about the meta, she said she personally misses the days of the Peacekeeper, but would not say whether it is coming back."
+
+[[article]]
+id = "n_ap10"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-20T12:00:00Z
+source = "Portal Fictício Games"
+title = "Respawn: 'The new map is built for third-partying to finally stop'"
+text = "Talking about the map coming in season 31, Respawn's level designer Tom Ishikawa explained the philosophy. 'Every point of interest now has two exits that are hidden from the outside, so third-partying should finally stop being the default,' he said. Ishikawa also confirmed that the map will be smaller than Storm Point. 'We love big maps, but squads told us loud and clear that rotations took too long,' he said, calling the result 'the most fun I have had playtesting in years'."
+
+[[article]]
+id = "n_ap11"
+topic = "syn_apex"
+language = "pt"
+published_at = 2026-12-20T15:00:00Z
+source = "Site Fictício Jogos"
+title = "Respawn grava falas das lendas dentro do estúdio pela primeira vez"
+text = "A Respawn passou a gravar as falas das lendas de Apex Legends dentro do próprio estúdio, contou a diretora de áudio Lia Santos. 'Antes a gente terceirizava tudo. Agora os atores vêm até nós, e dá para refazer uma cena no mesmo dia', disse. Segundo ela, a mudança começou a valer nas falas da temporada 31. Santos disse ainda que adora o trabalho com a comunidade."
+
+[[case]]
+id = "syn_30"
+topic = "syn_apex"
+story = "entrevista_devs_s31"
+day = "2026-12-20"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "fato_em_citacao", "fatos_espalhados", "opiniao", "pt_en"]
+articles = ["syn:n_ap9", "syn:n_ap10", "syn:n_ap11"]
+
+[[case.fact]]
+id = "syn_30_f1"
+text = "No ranqueado da temporada 31, sair cedo da partida tira pontos mesmo no primeiro minuto, e a punição dobra se acontecer duas vezes no mesmo dia."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap9"]
+
+[[case.fact]]
+id = "syn_30_f2"
+text = "No mapa novo da temporada 31, cada ponto de interesse tem duas saídas escondidas, para reduzir o third-party."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap10"]
+
+[[case.fact]]
+id = "syn_30_f3"
+text = "O mapa novo é menor que Storm Point."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap10"]
+
+[[case.fact]]
+id = "syn_30_f4"
+text = "A Respawn passou a gravar as falas das lendas no próprio estúdio, a partir da temporada 31."
+major = true
+status = "confirmado"
+sources = ["syn:n_ap11"]
+
+# >>> volume (gerado por tracker.golden.volume_cases; não editar à mão)
+# Casos de volume: muitas matérias repetindo a manchete, cada fato secundário numa matéria só,
+# no meio de texto de enchimento. Molde: div_01 (entrevista do Divinity, 22 matérias, recall 3/9).
+
+[[article]]
+id = "syn_26_a1"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T08:58:00Z
+source = "Blog Fictício Buzz"
+title = "The Traitors series 5 trailer is here"
+text = "Big news this week. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. The announcement comes after months of near silence, broken only by a handful of teasers on social media. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Critics have praised the direction so far, though a few have warned against getting carried away. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Whether it lives up to the hype remains to be seen, but the signs are good. We'll keep this page updated as more details arrive. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a2"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T09:17:00Z
+source = "Jornal Fictício Esports"
+title = "Everything we learned from The Traitors 5 trailer"
+text = "Mark your calendars. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Critics have praised the direction so far, though a few have warned against getting carried away. The announcement comes after months of near silence, broken only by a handful of teasers on social media. In week three, two players will be banished at each round table. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. We'll keep this page updated as more details arrive. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a3"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T10:42:00Z
+source = "Blog Fictício Buzz"
+title = "The Traitors series 5 trailer is here"
+text = "Here's everything you need to know. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Critics have praised the direction so far, though a few have warned against getting carried away. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Some fans have pointed out that similar moments in the past were followed by long waits for more news. It's shaping up to be a big year. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a4"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-18T11:22:00Z
+source = "Blog Fictício Nerd"
+title = "The Traitors 5 ganha trailer"
+text = "Confira tudo o que se sabe até agora. A BBC lançou o primeiro trailer da quinta série de The Traitors. A série estreia no sábado, 2 de janeiro de 2027, às 20h, na BBC One, com Claudia Winkleman e 22 participantes. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. A expectativa é enorme. Nas redes sociais, a reação foi imediata. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_26_a5"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T12:20:00Z
+source = "Portal Fictício Games"
+title = "BBC drops The Traitors series 5 trailer"
+text = "Big news this week. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Some fans have pointed out that similar moments in the past were followed by long waits for more news. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. The announcement comes after months of near silence, broken only by a handful of teasers on social media. For newcomers, the short version is that this is one of the biggest names in its genre right now. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. It's shaping up to be a big year. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a6"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T13:12:00Z
+source = "Blog Fictício Buzz"
+title = "Everything we learned from The Traitors 5 trailer"
+text = "Big news this week. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. As always, plans can change before release, and the official channels remain the best place to confirm any detail. For newcomers, the short version is that this is one of the biggest names in its genre right now. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The trailer runs at around two minutes. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Critics have praised the direction so far, though a few have warned against getting carried away. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. It's shaping up to be a big year. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a7"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-18T14:48:00Z
+source = "Site Fictício Jogos"
+title = "Veja o trailer da quinta série de The Traitors"
+text = "A semana começou agitada. A BBC lançou o primeiro trailer da quinta série de The Traitors. A série estreia no sábado, 2 de janeiro de 2027, às 20h, na BBC One, com Claudia Winkleman e 22 participantes. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. O iPlayer vai lançar um podcast semanal de bastidores junto com a série. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. Nas redes sociais, a reação foi imediata. Vamos atualizar esta matéria assim que houver novidades. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_26_a8"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T15:40:00Z
+source = "Jornal Fictício Daily"
+title = "BBC drops The Traitors series 5 trailer"
+text = "If you missed it, here's the quick version. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. As always, plans can change before release, and the official channels remain the best place to confirm any detail. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Critics have praised the direction so far, though a few have warned against getting carried away. It's shaping up to be a big year. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a9"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-18T16:17:00Z
+source = "Site Fictício Jogos"
+title = "The Traitors 5 ganha trailer"
+text = "A semana começou agitada. A BBC lançou o primeiro trailer da quinta série de The Traitors. A série estreia no sábado, 2 de janeiro de 2027, às 20h, na BBC One, com Claudia Winkleman e 22 participantes. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. O segundo episódio vai ao ar na noite seguinte, domingo, 3 de janeiro. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Nas redes sociais, a reação foi imediata. A expectativa é enorme. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_26_a10"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-18T17:50:00Z
+source = "Blog Fictício Nerd"
+title = "The Traitors 5 ganha trailer"
+text = "A semana começou agitada. A BBC lançou o primeiro trailer da quinta série de The Traitors. A série estreia no sábado, 2 de janeiro de 2027, às 20h, na BBC One, com Claudia Winkleman e 22 participantes. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. O trailer mostra ainda uma ala nova do castelo, a Torre, onde agora acontecem os banimentos. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. Vamos atualizar esta matéria assim que houver novidades. Nas redes sociais, a reação foi imediata. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_26_a11"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T18:41:00Z
+source = "Blog Fictício Buzz"
+title = "BBC drops The Traitors series 5 trailer"
+text = "If you missed it, here's the quick version. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Critics have praised the direction so far, though a few have warned against getting carried away. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Fans on social media were quick to react, with many calling it the best news of the month. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a12"
+topic = "syn_traitors"
+language = "pt"
+published_at = 2026-12-18T19:32:00Z
+source = "Blog Fictício Nerd"
+title = "Veja o trailer da quinta série de The Traitors"
+text = "Confira tudo o que se sabe até agora. A BBC lançou o primeiro trailer da quinta série de The Traitors. A série estreia no sábado, 2 de janeiro de 2027, às 20h, na BBC One, com Claudia Winkleman e 22 participantes. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. Nas redes sociais, a reação foi imediata. Vamos atualizar esta matéria assim que houver novidades. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_26_a13"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T20:40:00Z
+source = "Portal Fictício TV"
+title = "The Traitors series 5 trailer is here"
+text = "Big news this week. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. The BBC confirmed the opening episode will run for 90 minutes. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Honestly, we can't wait to see more. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_26_a14"
+topic = "syn_traitors"
+language = "en"
+published_at = 2026-12-18T21:02:00Z
+source = "Jornal Fictício Daily"
+title = "BBC drops The Traitors series 5 trailer"
+text = "Mark your calendars. The BBC has released the first trailer for The Traitors series 5. The series premieres on Saturday 2 January 2027 at 8pm on BBC One, with Claudia Winkleman hosting 22 players. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Critics have praised the direction so far, though a few have warned against getting carried away. Some fans have pointed out that similar moments in the past were followed by long waits for more news. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Fans on social media were quick to react, with many calling it the best news of the month. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[case]]
+id = "syn_26"
+topic = "syn_traitors"
+story = "trailer_s5"
+day = "2026-12-18"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "volume_alto", "fatos_espalhados"]
+articles = ["syn:syn_26_a1", "syn:syn_26_a2", "syn:syn_26_a3", "syn:syn_26_a4", "syn:syn_26_a5", "syn:syn_26_a6", "syn:syn_26_a7", "syn:syn_26_a8", "syn:syn_26_a9", "syn:syn_26_a10", "syn:syn_26_a11", "syn:syn_26_a12", "syn:syn_26_a13", "syn:syn_26_a14"]
+
+[[case.fact]]
+id = "syn_26_f1"
+text = "A BBC lançou o trailer da série 5 do The Traitors UK."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a1", "syn:syn_26_a2", "syn:syn_26_a3"]
+
+[[case.fact]]
+id = "syn_26_f2"
+text = "O trailer mostra uma ala nova do castelo, a Torre, usada para os banimentos."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a10"]
+
+[[case.fact]]
+id = "syn_26_f3"
+text = "O primeiro episódio terá 90 minutos."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a13"]
+
+[[case.fact]]
+id = "syn_26_f4"
+text = "O segundo episódio vai ao ar no dia seguinte à estreia, domingo, 3 de janeiro."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a9"]
+
+[[case.fact]]
+id = "syn_26_f5"
+text = "Na terceira semana, haverá dois banimentos por mesa redonda."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a2"]
+
+[[case.fact]]
+id = "syn_26_f6"
+text = "O iPlayer vai lançar um podcast de bastidores semanal."
+major = true
+status = "confirmado"
+sources = ["syn:syn_26_a7"]
+
+[[case.fact]]
+id = "syn_26_f7"
+text = "O trailer tem cerca de dois minutos."
+major = false
+status = "confirmado"
+sources = ["syn:syn_26_a6"]
+
+[[article]]
+id = "syn_27_a1"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T08:46:00Z
+source = "Portal Fictício TV"
+title = "Apex Legends goes cold in January"
+text = "Mark your calendars. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Critics have praised the direction so far, though a few have warned against getting carried away. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. The announcement comes after months of near silence, broken only by a handful of teasers on social media. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Whether it lives up to the hype remains to be seen, but the signs are good. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a2"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T09:02:00Z
+source = "Jornal Fictício Esports"
+title = "Frostbite Siege: Apex Legends event details"
+text = "It's official, and fans have been waiting for this one. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Some fans have pointed out that similar moments in the past were followed by long waits for more news. As always, plans can change before release, and the official channels remain the best place to confirm any detail. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The free reward track has 40 levels. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. For newcomers, the short version is that this is one of the biggest names in its genre right now. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Fans on social media were quick to react, with many calling it the best news of the month. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a3"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T10:15:00Z
+source = "Jornal Fictício Daily"
+title = "Frostbite Siege: Apex Legends event details"
+text = "Mark your calendars. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The snowy version of Kings Canyon returns for the event. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Some fans have pointed out that similar moments in the past were followed by long waits for more news. For newcomers, the short version is that this is one of the biggest names in its genre right now. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Honestly, we can't wait to see more. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a4"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T11:31:00Z
+source = "Portal Fictício Games"
+title = "Apex winter event dates revealed"
+text = "Here's everything you need to know. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Critics have praised the direction so far, though a few have warned against getting carried away. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. The event adds a limited-time mode, Snowball Royale. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. As always, plans can change before release, and the official channels remain the best place to confirm any detail. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Fans on social media were quick to react, with many calling it the best news of the month. Whether it lives up to the hype remains to be seen, but the signs are good. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a5"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T12:58:00Z
+source = "Jornal Fictício Esports"
+title = "Apex Legends Frostbite Siege event announced"
+text = "Big news this week. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. As always, plans can change before release, and the official channels remain the best place to confirm any detail. For newcomers, the short version is that this is one of the biggest names in its genre right now. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Some fans have pointed out that similar moments in the past were followed by long waits for more news. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. It's shaping up to be a big year. Whether it lives up to the hype remains to be seen, but the signs are good. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a6"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T13:15:00Z
+source = "Blog Fictício Buzz"
+title = "Frostbite Siege: Apex Legends event details"
+text = "Mark your calendars. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. The announcement comes after months of near silence, broken only by a handful of teasers on social media. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Critics have praised the direction so far, though a few have warned against getting carried away. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Honestly, we can't wait to see more. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a7"
+topic = "syn_apex"
+language = "pt"
+published_at = 2026-12-18T14:21:00Z
+source = "Site Fictício Jogos"
+title = "Frostbite Siege chega ao Apex em janeiro"
+text = "Confira tudo o que se sabe até agora. A Respawn anunciou o evento Frostbite Siege, de 5 a 19 de janeiro de 2027. A temporada 31 começa em 10 de fevereiro de 2027, com a nova lenda Sparrow. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. Vamos atualizar esta matéria assim que houver novidades. A expectativa é enorme. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_27_a8"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T15:52:00Z
+source = "Revista Fictícia Play"
+title = "Apex Legends Frostbite Siege event announced"
+text = "If you missed it, here's the quick version. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. Critics have praised the direction so far, though a few have warned against getting carried away. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. Octane is getting a Prestige skin as part of the event. As always, plans can change before release, and the official channels remain the best place to confirm any detail. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Fans on social media were quick to react, with many calling it the best news of the month. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a9"
+topic = "syn_apex"
+language = "pt"
+published_at = 2026-12-18T16:56:00Z
+source = "Blog Fictício Nerd"
+title = "Frostbite Siege chega ao Apex em janeiro"
+text = "A semana começou agitada. A Respawn anunciou o evento Frostbite Siege, de 5 a 19 de janeiro de 2027. A temporada 31 começa em 10 de fevereiro de 2027, com a nova lenda Sparrow. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Nas redes sociais, a reação foi imediata. A expectativa é enorme. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_27_a10"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T17:56:00Z
+source = "Portal Fictício TV"
+title = "Frostbite Siege: Apex Legends event details"
+text = "It's official, and fans have been waiting for this one. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Whether it lives up to the hype remains to be seen, but the signs are good. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a11"
+topic = "syn_apex"
+language = "en"
+published_at = 2026-12-18T18:44:00Z
+source = "Jornal Fictício Esports"
+title = "Apex winter event dates revealed"
+text = "Big news this week. Respawn has announced the Frostbite Siege event, running from 5 to 19 January 2027. Season 31 still starts on 10 February 2027 with the new support legend Sparrow. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. As always, plans can change before release, and the official channels remain the best place to confirm any detail. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. It's shaping up to be a big year. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_27_a12"
+topic = "syn_apex"
+language = "pt"
+published_at = 2026-12-18T19:04:00Z
+source = "Blog Fictício Nerd"
+title = "Apex Legends anuncia evento de inverno"
+text = "É oficial, e os fãs esperavam por isso. A Respawn anunciou o evento Frostbite Siege, de 5 a 19 de janeiro de 2027. A temporada 31 começa em 10 de fevereiro de 2027, com a nova lenda Sparrow. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. O pacote do evento custa 2.000 moedas Apex. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. A expectativa é enorme. Nas redes sociais, a reação foi imediata. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[case]]
+id = "syn_27"
+topic = "syn_apex"
+story = "evento_inverno"
+day = "2026-12-18"
+holdout = false
+novelty = "new"
+tags = ["muitos_fatos", "volume_alto", "fatos_espalhados"]
+articles = ["syn:syn_27_a1", "syn:syn_27_a2", "syn:syn_27_a3", "syn:syn_27_a4", "syn:syn_27_a5", "syn:syn_27_a6", "syn:syn_27_a7", "syn:syn_27_a8", "syn:syn_27_a9", "syn:syn_27_a10", "syn:syn_27_a11", "syn:syn_27_a12"]
+
+[[case.fact]]
+id = "syn_27_f1"
+text = "O evento Frostbite Siege vai de 5 a 19 de janeiro de 2027."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a1", "syn:syn_27_a2", "syn:syn_27_a3"]
+
+[[case.fact]]
+id = "syn_27_f2"
+text = "O evento traz o modo temporário Snowball Royale."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a4"]
+
+[[case.fact]]
+id = "syn_27_f3"
+text = "Octane ganha uma skin de Prestígio no evento."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a8"]
+
+[[case.fact]]
+id = "syn_27_f4"
+text = "A trilha de recompensas grátis tem 40 níveis."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a2"]
+
+[[case.fact]]
+id = "syn_27_f5"
+text = "A versão com neve de Kings Canyon volta durante o evento."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a3"]
+
+[[case.fact]]
+id = "syn_27_f6"
+text = "O pacote do evento custa 2.000 moedas."
+major = true
+status = "confirmado"
+sources = ["syn:syn_27_a12"]
+
+[[article]]
+id = "syn_28_a1"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T08:01:00Z
+source = "Blog Fictício Buzz"
+title = "Divinity's first boss revealed"
+text = "Here's everything you need to know. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Critics have praised the direction so far, though a few have warned against getting carried away. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Whether it lives up to the hype remains to be seen, but the signs are good. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a2"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T09:02:00Z
+source = "Blog Fictício Buzz"
+title = "Larian shows off the Ash King"
+text = "If you missed it, here's the quick version. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Critics have praised the direction so far, though a few have warned against getting carried away. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Whether it lives up to the hype remains to be seen, but the signs are good. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a3"
+topic = "syn_divinity"
+language = "pt"
+published_at = 2026-12-17T10:13:00Z
+source = "Blog Fictício Nerd"
+title = "Divinity: Larian revela o primeiro chefe"
+text = "É oficial, e os fãs esperavam por isso. A Larian mostrou o primeiro chefe de Divinity, o Rei de Cinzas, na transmissão de inverno. A primeira apresentação completa de gameplay continua marcada para a PAX East, em abril de 2027. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. Vamos atualizar esta matéria assim que houver novidades. A expectativa é enorme. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_28_a4"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T11:05:00Z
+source = "Jornal Fictício Daily"
+title = "Divinity winter stream recap"
+text = "Here's everything you need to know. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Critics have praised the direction so far, though a few have warned against getting carried away. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Some fans have pointed out that similar moments in the past were followed by long waits for more news. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. As always, plans can change before release, and the official channels remain the best place to confirm any detail. We'll keep this page updated as more details arrive. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a5"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T12:49:00Z
+source = "Portal Fictício Games"
+title = "Divinity winter stream recap"
+text = "If you missed it, here's the quick version. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Critics have praised the direction so far, though a few have warned against getting carried away. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Fans on social media were quick to react, with many calling it the best news of the month. Honestly, we can't wait to see more. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a6"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T13:11:00Z
+source = "Jornal Fictício Esports"
+title = "Larian shows off the Ash King"
+text = "If you missed it, here's the quick version. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. For newcomers, the short version is that this is one of the biggest names in its genre right now. The announcement comes after months of near silence, broken only by a handful of teasers on social media. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Fans on social media were quick to react, with many calling it the best news of the month. Whether it lives up to the hype remains to be seen, but the signs are good. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a7"
+topic = "syn_divinity"
+language = "pt"
+published_at = 2026-12-17T14:29:00Z
+source = "Site Fictício Jogos"
+title = "Divinity: Larian revela o primeiro chefe"
+text = "Confira tudo o que se sabe até agora. A Larian mostrou o primeiro chefe de Divinity, o Rei de Cinzas, na transmissão de inverno. A primeira apresentação completa de gameplay continua marcada para a PAX East, em abril de 2027. Em entrevistas anteriores, os responsáveis disseram preferir mostrar as coisas quando estiverem prontas. O anúncio veio depois de meses de silêncio, quebrado só por algumas provocações nas redes sociais. Como sempre, os planos podem mudar, e os canais oficiais continuam sendo o melhor lugar para confirmar. Analistas esperam que este seja um dos lançamentos mais comentados dos próximos meses. A reação da comunidade foi muito positiva, com fóruns cheios de teorias em poucos minutos. Quem acompanha há tempo lembra como a edição anterior mudou as expectativas, e a equipe já disse que quer superá-la. A equipe cresceu bastante nos últimos anos, com novos escritórios e muitas contratações. Nas redes sociais, a reação foi imediata. Vamos atualizar esta matéria assim que houver novidades. Leia também: guia completo, todos os rumores e o que esperar."
+
+[[article]]
+id = "syn_28_a8"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T15:20:00Z
+source = "Jornal Fictício Esports"
+title = "Divinity's first boss revealed"
+text = "Big news this week. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. For newcomers, the short version is that this is one of the biggest names in its genre right now. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Critics have praised the direction so far, though a few have warned against getting carried away. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Fans on social media were quick to react, with many calling it the best news of the month. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a9"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T16:31:00Z
+source = "Portal Fictício TV"
+title = "Larian shows off the Ash King"
+text = "It's official, and fans have been waiting for this one. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. Some fans have pointed out that similar moments in the past were followed by long waits for more news. For newcomers, the short version is that this is one of the biggest names in its genre right now. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The soundtrack is by Borislav Slavov, composer of Baldur's Gate 3. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. We'll keep this page updated as more details arrive. Fans on social media were quick to react, with many calling it the best news of the month. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a10"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T17:31:00Z
+source = "Portal Fictício TV"
+title = "Meet the Ash King, Divinity's first boss"
+text = "Mark your calendars. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Critics have praised the direction so far, though a few have warned against getting carried away. The announcement comes after months of near silence, broken only by a handful of teasers on social media. The Ash King fight has three phases. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. Fans on social media were quick to react, with many calling it the best news of the month. Whether it lives up to the hype remains to be seen, but the signs are good. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a11"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T18:56:00Z
+source = "Portal Fictício TV"
+title = "Larian shows off the Ash King"
+text = "Here's everything you need to know. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. Community reaction has been overwhelmingly positive so far, with forums and comment sections filling up with theories within minutes. Divinity will have a bestiary that fills in as you defeat enemies. The announcement comes after months of near silence, broken only by a handful of teasers on social media. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Some fans have pointed out that similar moments in the past were followed by long waits for more news. Industry analysts expect this to be one of the most watched releases of the coming months, although nothing is guaranteed in a crowded schedule. It's shaping up to be a big year. Whether it lives up to the hype remains to be seen, but the signs are good. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[article]]
+id = "syn_28_a12"
+topic = "syn_divinity"
+language = "en"
+published_at = 2026-12-17T19:13:00Z
+source = "Portal Fictício Games"
+title = "Meet the Ash King, Divinity's first boss"
+text = "It's official, and fans have been waiting for this one. Larian showed Divinity's first boss, the Ash King, during its winter livestream. The first full gameplay showing is still planned for PAX East in April 2027. The team behind it has grown considerably in recent years, opening new offices and hiring heavily. As always, plans can change before release, and the official channels remain the best place to confirm any detail. Longtime followers will remember how the previous instalment changed expectations for what the series could be, and the team has spoken openly about wanting to top it. The stream peaked at 1.2 million live viewers. Some fans have pointed out that similar moments in the past were followed by long waits for more news. In earlier interviews, the people behind the project said they prefer to show things when they are ready rather than make promises they cannot keep. For newcomers, the short version is that this is one of the biggest names in its genre right now. It is still unclear how much more will be revealed before launch, and the company has declined to give a roadmap. Whether it lives up to the hype remains to be seen, but the signs are good. It's shaping up to be a big year. Read more: our full guide, every rumour so far and what we want to see next."
+
+[[case]]
+id = "syn_28"
+topic = "syn_divinity"
+story = "showcase_inverno"
+day = "2026-12-17"
+holdout = true
+novelty = "new"
+tags = ["muitos_fatos", "volume_alto", "fatos_espalhados"]
+articles = ["syn:syn_28_a1", "syn:syn_28_a2", "syn:syn_28_a3", "syn:syn_28_a4", "syn:syn_28_a5", "syn:syn_28_a6", "syn:syn_28_a7", "syn:syn_28_a8", "syn:syn_28_a9", "syn:syn_28_a10", "syn:syn_28_a11", "syn:syn_28_a12"]
+
+[[case.fact]]
+id = "syn_28_f1"
+text = "A Larian mostrou o primeiro chefe de Divinity, o Rei de Cinzas, numa transmissão de inverno."
+major = true
+status = "confirmado"
+sources = ["syn:syn_28_a1", "syn:syn_28_a2", "syn:syn_28_a3"]
+
+[[case.fact]]
+id = "syn_28_f2"
+text = "A luta contra o Rei de Cinzas tem três fases."
+major = true
+status = "confirmado"
+sources = ["syn:syn_28_a10"]
+
+[[case.fact]]
+id = "syn_28_f3"
+text = "O jogo terá um bestiário que se preenche ao derrotar inimigos."
+major = true
+status = "confirmado"
+sources = ["syn:syn_28_a11"]
+
+[[case.fact]]
+id = "syn_28_f4"
+text = "A trilha sonora é de Borislav Slavov, compositor de Baldur's Gate 3."
+major = true
+status = "confirmado"
+sources = ["syn:syn_28_a9"]
+
+[[case.fact]]
+id = "syn_28_f5"
+text = "A transmissão teve 1,2 milhão de espectadores ao vivo."
+major = true
+status = "confirmado"
+sources = ["syn:syn_28_a12"]
+
+# <<< volume
