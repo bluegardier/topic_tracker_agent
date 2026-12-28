@@ -76,3 +76,20 @@ def check_facts(facts: list[NewFact], articles: list[dict]) -> list[str]:
             where = "no artigo" if art.get("text") else "na manchete (o artigo não tem texto)"
             errors.append(f"fato {i}: trecho não está {where} {n}: {f.quote[:80]!r}")
     return errors
+
+
+def fact_confidence(facts: list[NewFact], articles: list[dict], grounding_errors: list[str] | None = None) -> float:
+    """Confiança da notícia, calculada (não pedida ao LLM): média por fato, menos uma penalidade por fato sem prova.
+
+    Por fato: confirmado vindo de fonte oficial 1,0; confirmado 0,8; rumor 0,4.
+    Ex.: PAX East (3 fatos confirmados, um da Steam oficial) -> (1,0 + 0,8 + 0,8) / 3 = 0,87.
+    Rumor do companheiro (1 fato rumor) -> 0,4. Cada erro da conferência de fontes tira 0,2.
+    """
+    if not facts:
+        return 0.0
+    scores = []
+    for f in facts:
+        art = resolve_source(f.source, articles) or {}
+        scores.append(0.4 if f.status == "rumor" else 1.0 if art.get("official") else 0.8)
+    value = sum(scores) / len(scores) - 0.2 * len(grounding_errors or [])
+    return round(max(0.0, min(1.0, value)), 2)

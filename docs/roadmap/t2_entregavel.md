@@ -175,6 +175,10 @@ monta o `StoryUpdate`.
 
 **Como saber que está bom:** a conferência de fontes (passo 5) e a sua leitura de uma amostra.
 
+**Pronto (2026-12-28):** `SUMMARY_PROMPT` v3 e o verificador `tracker.golden.summary_check`. A `confidence`
+do `StoryUpdate` é calculada pelo código (`tracker.grounding.fact_confidence`), não pedida ao LLM. Ver
+`docs/agente/resumo.md`.
+
 ### Passo 5: a conferência de fontes — Claude (pronto: `tracker.grounding`)
 
 O LLM cita o **número** do artigo (`"source": "3"`, o `n` da caixa `<article n="3">`), não a chave `gn:CBMi...`,

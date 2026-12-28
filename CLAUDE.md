@@ -53,8 +53,9 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   Prontos para a novidade: `tracker.story_input`, `tracker.grounding`, `tracker.delivery` (`agent.delivery`) e o
   corretor `tracker.golden.novelty_score`. `NOVELTY_PROMPT` v1 congelado: holdout 9/9,
   escondidas 0/4 (`docs/agente/novidade.md`).
+  Resumo: `SUMMARY_PROMPT` v3 congelado, verificador `tracker.golden.summary_check` (holdout 4/4 sem problema).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 87 testes.
+- 89 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -94,6 +95,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/dados/fontes.md` | Google News RSS, GDELT, RSS, web search: como acessar, limites, texto completo, datas |
 | `docs/agente/categorias.md` | Categorias de notícia (`categories-v2`), regras de desempate, golden e baseline |
 | `docs/agente/novidade.md` | Novidade (camada 4): new/update/repeat, fato principal, golden e métricas |
+| `docs/agente/resumo.md` | Trabalhar no resumo do T2 (prompt, confiança calculada, verificador, resultados) |
 | `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
 | `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |

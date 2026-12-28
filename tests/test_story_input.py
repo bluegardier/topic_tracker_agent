@@ -139,3 +139,30 @@ def test_save_delivery_is_idempotent_and_feeds_the_timeline():
     finally:
         rw.rollback()
         rw.close()
+
+
+def test_summary_check_flags_invented_number_unsignaled_rumor_and_missing_accents():
+    from tracker.golden.summary_check import check
+    facts = [{"text": "Lançamento em 12 de março de 2027", "quote": "launches March 12, 2027", "status": "confirmado"}]
+    good = {"headline": "Lumen Saga chega em 12 de março", "summary": "O jogo será lançado em 12 de março de 2027."}
+    assert check(good, facts) == []
+    invented = {"headline": "Lumen Saga chega em 12 de março", "summary": "O jogo custará 70 dólares."}
+    assert check(invented, facts)[0].startswith("número que não está nos fatos: 70")
+    rumor = [{"text": "Modo cooperativo, segundo insider", "quote": "co-op mode", "status": "rumor"}]
+    flat = {"headline": "Lumen Saga terá modo cooperativo", "summary": "O jogo terá modo cooperativo."}
+    assert len(check(flat, rumor)) == 2
+    hedged = {"headline": "Lumen Saga pode ter modo cooperativo", "summary": "Um insider afirma que o jogo terá cooperativo."}
+    assert check(hedged, rumor) == []
+    assert check({"headline": "Lumen Saga tera modo novo", "summary": "O jogo será lançado em 12 de março."}, facts) == ["sem acento: 'tera'"]
+
+
+def test_fact_confidence_is_computed_from_status_and_official_source():
+    from tracker.grounding import fact_confidence
+    arts = [{"n": 1, "key": "a", "official": True}, {"n": 2, "key": "b", "official": False}]
+    confirmed_official = NewFact(text="x", quote="y", source="1", status="confirmado")
+    confirmed = NewFact(text="x", quote="y", source="2", status="confirmado")
+    rumor = NewFact(text="x", quote="y", source="2", status="rumor")
+    assert fact_confidence([confirmed_official, confirmed], arts) == 0.9
+    assert fact_confidence([rumor], arts) == 0.4
+    assert fact_confidence([confirmed], arts, ["fato 1: trecho não está"]) == 0.6
+    assert fact_confidence([], arts) == 0.0

@@ -270,6 +270,92 @@ estava na linha do tempo).
 """
 
 
+# Passo 4 do T2. Escrito pelo Claude a pedido do usuário (2026-12-28). Lacunas, preenchidas por `summary_inputs`:
+# {topic_name}, {interests}, {category}, {label}, {facts}.
+SUMMARY_PROMPT = """\
+Tarefa: escrever a notícia que o leitor vai receber, a partir dos fatos novos já encontrados.
+
+Os fatos abaixo já foram conferidos: cada um tem um trecho de matéria que o prova. Seu trabalho é contar esses fatos \
+de forma clara e curta, em português, para quem acompanha o tópico. Você não lê as matérias neste passo, e isso é de \
+propósito: tudo o que você escrever precisa estar nos fatos.
+
+## O que escrever
+
+- headline: uma manchete própria, em português, com o fato mais importante. Até 110 caracteres. Sem pontos de \
+exclamação, sem sensacionalismo, sem copiar a manchete de um site.
+- summary: de uma a três frases, em português, só com os fatos novos da lista. Comece pelo mais importante. Com \
+um fato só, uma frase basta: não acrescente frase que não traga fato ("A informação detalha a produção.").
+- importance: alta, media ou baixa (regras abaixo).
+
+## Regras
+
+1. Use só os fatos da lista. Não acrescente data, número, nome, plataforma, motivo ou consequência que não esteja \
+neles, nem o que você sabe sobre o assunto. Isso vale também para contexto: não explique quando o jogo foi \
+anunciado, quem é o estúdio ou o que aconteceu antes, a não ser que esteja nos fatos. Na dúvida, deixe de fora.
+2. Fato com status rumor precisa aparecer como rumor, na manchete e no resumo: "segundo rumores", "pode", "insider \
+afirma", "fãs especulam". Nunca escreva um rumor como se fosse confirmado.
+3. Se o rótulo for update, deixe claro o que mudou ("foi adiado", "agora confirmado", "a empresa negou").
+4. Números e datas exatamente como nos fatos. Pode trocar o formato (22/4/2027 ou 22 de abril de 2027), nunca o valor.
+5. Não opine ("ótima notícia", "promissor") e não faça previsões.
+6. Não escreva frases sobre o status da informação ("A informação foi confirmada.", "É apenas um rumor."). O rumor \
+se sinaliza dentro da própria frase do fato ("segundo um insider, ..."); o confirmado não precisa de aviso.
+7. Português correto, com acentos (será, terá, série, não).
+
+## Importância
+
+- alta: muda os planos de quem acompanha: data de lançamento ou estreia, adiamento, cancelamento, primeira \
+apresentação, nova temporada, confirmação ou negação de um rumor importante.
+- media: novidade concreta, mas menor: personagem, evento, patch, participante, trailer, entrevista com informação nova.
+- baixa: detalhe, rumor fraco, curiosidade.
+Se o fato principal tocar algo que interessa ao leitor ({interests}), suba um nível (no máximo alta).
+
+## Exemplo (tópico inventado; não use estes fatos)
+
+Fatos: "Lançamento adiado de 12 de março para 9 de abril" (confirmado); "Motivo: polimento, segundo a Aurora" \
+(confirmado). Rótulo: update.
+- headline: Lumen Saga é adiado para 9 de abril
+- summary: A Aurora Games adiou o lançamento de Lumen Saga, que estava marcado para 12 de março, para 9 de abril. \
+Segundo a empresa, o tempo extra será usado para polimento.
+- importance: alta
+
+Fatos: "Lumen Saga pode ter modo cooperativo, segundo um insider" (rumor). Rótulo: new.
+- headline: Lumen Saga pode ter modo cooperativo, segundo insider
+- summary: Um insider afirma que Lumen Saga terá modo cooperativo. A Aurora Games não comentou.
+- importance: baixa
+
+Repare: no segundo exemplo, "A Aurora Games não comentou" só pode ser escrito se estiver nos fatos. Se não estiver, \
+não escreva.
+
+## Esta notícia
+
+- Tópico: {topic_name}
+- Categoria: {category}
+- Rótulo: {label}
+
+Fatos novos:
+{facts}
+"""
+
+
+def render_facts(facts: list) -> str:
+    """Um fato por linha, com o status. Aceita NewFact ou dict."""
+    lines = []
+    for i, f in enumerate(facts, start=1):
+        f = f if isinstance(f, dict) else f.model_dump()
+        lines.append(f'{i}. {f["text"]} ({f["status"]})')
+    return "\n".join(lines) or "(nenhum)"
+
+
+def summary_inputs(spec: TopicSpec, label: str, facts: list, category: str | None) -> dict[str, str]:
+    """Valores das lacunas do `SUMMARY_PROMPT`: ficha do tópico, rótulo e fatos da novidade, categoria da triagem."""
+    return {
+        "topic_name": spec.name,
+        "interests": _join(spec.interests),
+        "category": category or "(não informada)",
+        "label": label,
+        "facts": render_facts(facts),
+    }
+
 def _join(items: list[str]) -> str:
     return "; ".join(items) if items else "(nada informado)"
 

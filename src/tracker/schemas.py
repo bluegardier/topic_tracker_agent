@@ -11,8 +11,8 @@ Dois tipos de classe aparecem aqui:
 Exemplo de ponta a ponta (Divinity, 14/12, história da PAX East):
     Triage(relevant=True, category="oficial", reason="Larian anuncia data do primeiro gameplay")
     Novelty(label="new", new_facts=[NewFact(text="Gameplay em 22/4/2027 na PAX East", ...)], reason="...")
-    Summary(headline="Divinity terá 90 minutos de gameplay na PAX East", summary="...", importance="alta", confidence=0.9)
-    StoryUpdate(...)  # montado pelo código juntando os três acima
+    Summary(headline="Divinity terá 90 minutos de gameplay na PAX East", summary="...", importance="alta")
+    StoryUpdate(...)  # montado pelo código juntando os três acima; confidence calculada pelo código
 """
 
 import operator
@@ -101,9 +101,10 @@ class Summary(BaseModel):
     """O que o LLM escreve no passo de resumo. O resto do `StoryUpdate` já veio dos passos anteriores."""
 
     headline: str = Field(description="Manchete própria, em português, com o fato principal.")
-    summary: str = Field(description="Duas ou três frases, em português, só com os fatos novos.")
-    importance: Importance = Field(description="alta: muda planos (data, lançamento, cancelamento); baixa: detalhe.")
-    confidence: float = Field(ge=0, le=1, description="0 a 1: quanto os fatos estão bem sustentados pelas fontes.")
+    summary: str = Field(description="De uma a três frases, em português, só com os fatos novos.")
+    importance: Importance = Field(description="alta: muda os planos do leitor; media: novidade concreta menor; baixa: detalhe ou rumor fraco.")
+    # Sem `confidence` aqui: número de 0 a 1 inventado por LLM é mal calibrado. O código calcula a partir dos fatos
+    # (confirmado × rumor, fonte oficial, conferência de fontes): tracker.grounding.fact_confidence.
 
 
 class Critique(BaseModel):
