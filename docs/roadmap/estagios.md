@@ -96,7 +96,8 @@ jogo, e a do documentário você já tinha recebido em 3/12. Você recebe uma no
 
 **O que construir** (o passo a passo, com exemplos, está em `docs/roadmap/t2_entregavel.md`):
 1. **Ficha do tópico (`TopicSpec`):** uma conversa que transforma "quero acompanhar o novo Divinity" numa ficha
-   com o que é o tópico, o que parece mas não é e o que interessa, confirmada por você.
+   com o que é o tópico, o que parece mas não é e o que interessa, confirmada por você. No máximo 6 voltas; só grava
+   com "sim" explícito (`docs/agente/conversa_topico.md`).
 2. **Triagem:** a história é do tópico? De que tipo é? São 7 categorias (oficial, rumor, bastidores, patch_notes,
    andamento, polemica, misc), descritas em `docs/agente/categorias.md`. O `misc` (guias, listas, tier list) sai do
    resumo e vira uma contagem.
@@ -113,6 +114,9 @@ jogo, e a do documentário você já tinha recebido em 3/12. Você recebe uma no
 8. **Tracing no LangSmith:** ver cada chamada de LLM, com custo e tempo.
 9. **Em paralelo:** as histórias do dia rodam ao mesmo tempo (`Send`), com limite de quantas de uma vez e respeitando
    o limite de requisições do provedor (`docs/arquitetura/assincrono.md`).
+10. **Tratamento de erros dos nós:** separar falha passageira (429, timeout: tentar de novo com espera), resposta
+    malformada (tentar uma vez mostrando o erro), dado ruim (não chamar o LLM) e erro permanente (parar o dia).
+    Plano em `docs/agente/erros_grafo.md`.
 
 **É workflow, não agente:** o caminho é sempre o mesmo (triagem, novidade, resumo, conferência), e quem decide a
 ordem é o código. Autonomia de verdade, com o LLM escolhendo o próximo passo, aparece no T5 e no T6.
@@ -130,7 +134,8 @@ LLM e os limites da autocorreção sem sinal externo; `asyncio` e o `Send` do La
 - todo fato entregue tem prova;
 - os testes de instrução escondida não mudam nada;
 - com e sem crítico foram comparados (acerto, custo, tempo) e a decisão foi registrada;
-- o tempo de um dia foi medido, um por vez contra em paralelo, sem erro 429.
+- o tempo de um dia foi medido, um por vez contra em paralelo, sem erro 429;
+- cada tipo de erro dos nós tem um teste com LLM falso, e nenhum deles esconde uma história em silêncio.
 
 ## T3: Página web e API (nível 3)
 
@@ -147,7 +152,11 @@ tópico") é o que mais ensina o sistema, e ele precisa de um botão para chegar
   - `POST /topics`: um pedido livre vira uma ficha de tópico para você confirmar;
   - `GET /topics/{id}/timeline`: a linha do tempo de um tópico;
   - `GET /digest`: o resumo do dia;
-  - `POST /feedback`: útil, repetido, irrelevante ou categoria errada.
+  - `POST /feedback`: útil, repetido, irrelevante ou categoria errada;
+  - `PATCH /topics/{id}` (`active = false`): **parar de rastrear** um tópico. A coleta e o grafo do dia param, mas
+    a linha do tempo fica para consulta. Reativar é só voltar o `active`;
+  - `DELETE /topics/{id}`: **apagar** de vez o tópico e o que só ele trouxe (já existe na CLI: `topic-delete`).
+    Pede confirmação, porque não tem volta.
 - Páginas simples (lista de tópicos, linha do tempo, resumo) e acesso por chave.
 - Operação demorada, como coletar um tópico novo, responde na hora com um número de acompanhamento (`202`), em vez
   de deixar a página travada esperando.
@@ -201,13 +210,21 @@ sistema errou do mesmo jeito três vezes, ele deveria ter aprendido.
 3. **Reflexion** (aprender entre execuções): cada erro com sinal (seu feedback ou um caso reprovado no gabarito)
    gera uma lição curta, guardada na memória do tópico e usada nas decisões seguintes. Uma lição só entra se
    melhorar a nota da parte guardada para o fim, e tem validade e limite de quantidade.
-4. **Perguntas livres** com busca que mistura sentido (pgvector) e palavras (`tsvector`), filtro por data e
-   reordenação dos resultados (*reranker*).
+4. **Perguntas livres** sobre notícias passadas. São dois tipos de pergunta, e cada um pede uma ferramenta:
+   - **"O que se sabe sobre o elenco do Traitors?"** é busca por assunto: misturar sentido (pgvector) e palavras
+     (`tsvector`), filtrar por data e reordenar os resultados (*reranker*). A resposta cita as notícias entregues.
+   - **"Quantas notícias de rumor do Apex chegaram em dezembro?"** ou **"quais adiamentos o Divinity teve?"** é
+     pergunta de tabela: o LLM escreve SQL a partir do texto (*text-to-SQL*) sobre `agent.delivery` e
+     `agent.delivered_fact`. Segurança: usuário do banco só de leitura, só `SELECT`, só as views liberadas, tempo
+     máximo por consulta e `LIMIT`. O SQL é conferido em código antes de rodar.
+   Um roteador decide qual das duas ferramentas usar (aqui o LLM escolhe o caminho: é o primeiro pedaço de agente).
+5. **Gerenciar tópicos pela conversa:** "para de acompanhar o Apex" vira `active = false`, com confirmação antes.
 
 **O que estudar:** tipos de memória (curta, longa, de episódios); Reflexion; o risco de a lição virar decoreba;
 busca híbrida e reranking.
 
-**Pronto quando:** gabarito de perguntas com as notas de busca medidas; a taxa de "repetido" antes e depois das
+**Pronto quando:** gabarito de perguntas com as notas de busca medidas; gabarito de text-to-SQL (pergunta + o
+resultado esperado, comparado pelo resultado e não pelo texto do SQL) e nenhum SQL de escrita passa pela conferência; a taxa de "repetido" antes e depois das
 lições, com as lições aceitas e recusadas registradas.
 
 ## T6: Pesquisa ativa e verificação (nível 4–5, vários agentes)

@@ -98,6 +98,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/agente/categorias.md` | Categorias de notícia (`categories-v2`), regras de desempate, golden e baseline |
 | `docs/agente/novidade.md` | Novidade (camada 4): new/update/repeat, fato principal, golden e métricas |
 | `docs/agente/resumo.md` | Trabalhar no resumo do T2 (prompt, confiança calculada, verificador, resultados) |
+| `docs/agente/conversa_topico.md` | Escrever o grafo de conversa (pedido livre → TopicSpec, 6 voltas, aprovação) |
+| `docs/agente/erros_grafo.md` | Tratar erros dos nós (tipos de falha e reação de cada um) |
 | `docs/agente/reflexao.md` | Reflection (T2) × Reflexion (T5): diferença, exemplos do projeto, riscos |
 | `docs/dedup/camadas.md` | As 4 camadas de dedup, exemplos e métricas |
 | `docs/dedup/golden_pares.md` | Golden set do T1: regra de "mesma história", sorteio dos pares, holdout, baseline |
