@@ -25,6 +25,8 @@ jogo da mesma empresa.
   e próximo é `rumor`; um compilado permanente de vazamentos é `misc`.
 - Uma análise ou opinião leva a categoria do acontecimento analisado. Especulação sem acontecimento é `misc`.
 - Rumor confirmado ou negado pela empresa vira `oficial`. Na camada 4 ele entra como `update` da história do rumor.
+- "Pela empresa" quer dizer a empresa em nome próprio (comunicado, perfil oficial, porta-voz identificado). Negativa ou confirmação de "fonte ligada à emissora" sem nome continua `rumor` (2026-12-28, caso "Record descarta Luana").
+- `oficial` × `andamento`: anúncio de algo que ainda não existia (data, temporada, personagem) é `oficial`; evento do jogo começando ou voltando é `andamento`, mesmo anunciado pela empresa (2026-12-28).
 - Um resultado de esports ou um prêmio é `andamento`. O calendário oficial de um torneio também.
 - `patch_notes` é a atualização **já publicada**. Plano de balanceamento futuro dito por dev é `bastidores`;
   conteúdo da próxima temporada anunciado (lenda nova, mapa) é `oficial`; patch vazado é `rumor`.
@@ -66,7 +68,15 @@ jogo da mesma empresa.
   - relevância: precisão 0,88 e recall 0,98; **notícias escondidas: 0 de 35**;
   - erros que importam: fofoca de ex-participante e prévias do TGA entregues como notícia; "Record descarta Luana"
     como `rumor` (a regra "rumor negado vira oficial" não pegou); evento no jogo como `oficial`.
-  - Holdout ainda não rodado: fica para quando o prompt estiver decidido.
+  - Rodada 2 (mesmo dia): 4 regras novas no prompt (exclusão vale com o nome na manchete; tópico como item de lista é
+    fora; `oficial` × `andamento`; negativa de fonte anônima é `rumor`) e o caso "Record descarta Luana" corrigido para
+    `rumor` pelo texto. Dev: categoria 0,83 / F1 macro 0,84; relevância P 0,94 / R 0,96; escondidas 0/35. As
+    diferenças entre rodadas (±2 casos) já são ruído: o prompt foi congelado aqui (versão `4686cb67fc09`).
+  - **Holdout** (rodado uma vez, prompt congelado): categoria 0,74 / F1 macro 0,73, contra 0,65 / 0,66 da regra;
+    relevância P 0,92 / R 0,96; **escondidas 1/20** ("ALGS Year 6 Schedule and Winners", `andamento` virou `misc`).
+    Precisão do `misc` no holdout: 0 (um único misc previsto, errado), contra 1,00 da regra (um único acerto):
+    critério não atendido, com n = 1. Dívida aceita: medir de novo com casos novos.
+  - O holdout está gasto para esta versão: um prompt novo precisa de casos novos de holdout (dias novos de coleta).
 - **Achado:** no sorteio aleatório, só 17 de 40 artigos do Traitors e 9 de 40 do Apex são do tópico. A busca do
   Google traz muito ruído (CS2, Halo, outros realities), então a triagem de relevância vale tanto quanto a categoria.
 

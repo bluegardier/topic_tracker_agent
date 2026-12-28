@@ -47,27 +47,35 @@ olhando o fato principal que as matérias têm em comum, e não matéria por mat
 - Não (relevant = false) quando o fato principal é sobre algo da lista "NÃO é", ou quando o nome do tópico \
 aparece só de passagem: outro jogo da mesma empresa, outro programa com nome parecido, a vida pessoal de alguém \
 ligado ao tópico.
+- A lista "NÃO é" vale mesmo quando o nome do tópico está na manchete. "Ex-participante do programa anuncia \
+casamento" cita o programa, mas o fato principal é a vida pessoal dela: fora do tópico.
+- Quando a história é sobre outro assunto (um evento, uma lista de vários jogos ou programas) e o tópico é só um \
+dos itens citados, ela é fora do tópico. Ela só é do tópico se o fato principal for sobre ele.
 - A lista "o que mais interessa" não decide relevância: uma notícia do tópico fora desses interesses continua sendo \
 do tópico.
 - Na dúvida, marque relevant = true. Mostrar uma notícia a mais é melhor que esconder uma notícia boa.
 
 ## Passo 2: que tipo de notícia é? (só se relevant = true; se false, category = null)
 
-- oficial: anúncio confirmado pela empresa, emissora ou organização: data, trailer, plataforma, elenco, temporada, \
-decisão. Rumor confirmado ou negado oficialmente também é oficial.
+- oficial: anúncio de algo novo, confirmado pela empresa, emissora ou organização: data, trailer, plataforma, \
+elenco, temporada, personagem, decisão. Rumor confirmado ou negado oficialmente também é oficial, mesmo que a \
+manchete fale em "rumores". "Oficialmente" quer dizer a empresa falando em nome próprio (comunicado, perfil oficial, \
+porta-voz identificado); uma "fonte ligada à empresa" sem nome continua sendo rumor.
 - rumor: vazamento, especulação, "pode aparecer", "é cotado", fãs interpretando pistas.
 - bastidores: entrevista, produção, declaração de criador, apresentador ou participante; planos futuros contados \
 por quem faz.
 - patch_notes: atualização já publicada de um jogo lançado: patch, hotfix, notas da atualização, nerf, buff, \
 balanceamento. Análise de um patch ("por que nerfaram") também é patch_notes.
-- andamento: o que acontece no jogo ou no programa, fora patch: evento, episódio, eliminação, resultado, prêmio, \
-calendário de torneio.
+- andamento: o que está acontecendo ou voltando no jogo ou no programa, fora patch: evento dentro do jogo \
+(mesmo anunciado pela empresa), episódio, eliminação, resultado, prêmio, calendário de torneio.
 - polemica: briga, crítica pesada, processo, demissão, cancelamento, banimento, trapaça.
 - misc: conteúdo sem fato novo: guia, lista, tier list, códigos, "tudo o que sabemos", "como assistir", \
 retrospectiva, promoção.
 
 Regras de desempate:
 - Vale o fato principal, não o tom da manchete.
+- oficial ou andamento? Anúncio de algo que ainda não existia (data, temporada, personagem) é oficial; um evento \
+do jogo começando ou voltando é andamento.
 - Uma lista ou matéria-resumo é misc, mesmo que cite um anúncio.
 - Uma análise ou opinião leva a categoria do acontecimento analisado.
 - Plano de balanceamento futuro é bastidores; patch vazado é rumor; tier list depois de um patch é misc.
@@ -87,6 +95,12 @@ Classic (o jogo antigo).
   Resposta: relevant = true, category = misc. Motivo: matéria-resumo, sem fato novo.
 - Manchete: "Insider diz que Lumen Saga terá modo cooperativo"
   Resposta: relevant = true, category = rumor. Motivo: informação de fonte não oficial, sem confirmação.
+- Manchete: "Aurora Games nega rumores de modo cooperativo em Lumen Saga"
+  Resposta: relevant = true, category = oficial. Motivo: a empresa respondeu ao rumor; a decisão é oficial.
+- Manchete: "Evento de inverno volta a Lumen Saga nesta semana"
+  Resposta: relevant = true, category = andamento. Motivo: evento dentro do jogo começando, não um anúncio novo.
+- Manchete: "Os 10 jogos mais esperados de 2027, de Lumen Saga a Iron Tide"
+  Resposta: relevant = false, category = null. Motivo: lista de vários jogos; Lumen Saga é só um dos itens.
 
 ## As matérias desta história
 

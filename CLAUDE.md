@@ -48,7 +48,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (7, `categories-v2`, com `patch_notes`) definidas, com golden e baseline de regras; classificador no T2.
 - **T2 começou** (2026-12-27): golden set de novidade (42 casos, 16 sintéticos; `tracker.golden.novelty`) e
-  schemas em `src/tracker/schemas.py` (Claude, a pedido). Próximo: triagem (usuário).
+  schemas em `src/tracker/schemas.py` e prompts em `src/tracker/prompts.py` (Claude, a pedido). Triagem medida
+  (`tracker.golden.triage`): holdout categoria 0,74 × regra 0,65, escondidas 1/20 (`docs/agente/categorias.md`).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
 - 76 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
