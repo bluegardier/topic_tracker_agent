@@ -1,0 +1,38 @@
+# Fichas de tópico (TopicSpec) usadas para medir a triagem enquanto a conversa de criação (passo 1 do T2) não existe.
+# Escritas pelo Claude em 2026-12-28 a partir do pedido gravado em core.topic.request, SEM olhar os casos do
+# golden (ajustar a ficha aos erros do dev é permitido; ao holdout, nunca). Quando a conversa existir, ela deve
+# produzir fichas parecidas com estas: viram casos de teste do passo 1.
+
+[[topic]]
+slug = "divinity"
+name = "Divinity (novo RPG da Larian Studios, anunciado em 2025)"
+entities = ["Divinity (o novo jogo)", "Larian Studios", "Swen Vincke"]
+exclusions = [
+  "Divinity: Original Sin e Divinity: Original Sin 2 (jogos antigos da série)",
+  "Baldur's Gate 3, quando a matéria não fala do novo Divinity",
+  "outros jogos ou produtos chamados Divinity que não são da Larian",
+]
+interests = ["revelações", "gameplay", "data de lançamento", "plataformas"]
+
+[[topic]]
+slug = "traitors"
+name = "The Traitors (reality show, todas as versões)"
+entities = ["The Traitors (versões do Reino Unido, EUA, Brasil, Austrália e outras)", "The Celebrity Traitors",
+            "apresentadores e participantes, quando o assunto é o programa"]
+exclusions = [
+  "a vida pessoal ou a carreira de ex-participantes fora do programa",
+  "outros reality shows",
+  "a carreira dos apresentadores fora do programa",
+]
+interests = ["estreia da versão brasileira (Universal+)", "elenco", "apresentação", "datas", "polêmicas"]
+
+[[topic]]
+slug = "apex"
+name = "Apex Legends (Respawn / EA)"
+entities = ["Apex Legends", "Respawn Entertainment, quando o assunto é Apex", "ALGS (esports de Apex)"]
+exclusions = [
+  "outros jogos da Respawn ou da EA (Titanfall, Star Wars Jedi, Battlefield)",
+  "outros jogos de battle royale, quando não falam de Apex",
+  "a palavra 'apex' em outro sentido (Apex Predator, carros, empresas)",
+]
+interests = ["temporadas", "eventos", "balanceamento", "esports", "polêmicas"]

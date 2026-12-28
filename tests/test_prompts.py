@@ -24,3 +24,14 @@ def test_render_articles_truncates_and_counts_hidden():
     out = render_articles(arts, text_chars=10, max_articles=12)
     assert out.count("<article") == 12 and "mais 3 matérias" in out and "aaaaaaaaaa..." in out
     assert "(texto indisponível)" in render_articles([{"title": "t", "text": None}])
+
+
+def test_topic_specs_cover_every_golden_topic():
+    import tomllib
+    from pathlib import Path
+
+    from tracker.golden.triage import load_specs
+    specs = load_specs()
+    golden = Path("evals/t2/categorias.toml").read_text(encoding="utf-8")
+    topics = {a["topic"] for a in tomllib.loads(golden)["article"]} | {"divinity"}
+    assert topics <= set(specs)

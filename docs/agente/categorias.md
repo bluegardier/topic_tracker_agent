@@ -58,6 +58,15 @@ jogo da mesma empresa.
   ("patch", "nerf") que a regra usa. O número só vale quando entrar um patch achado por sorteio.
 - **Com os avisos oficiais** (2026-12-28, 70 casos): acurácia 0,62 / 0,65, F1 macro 0,55 / 0,66. A regra erra as
   notas oficiais ("Latest Update 12/15/2026" vira `andamento`): o 1,00 de `patch_notes` caiu, como esperado.
+- **Triagem com LLM** (2026-12-28, `uv run python -m tracker.golden.triage --split dev`; Gemini 3.5 Flash-Lite,
+  prompts em `src/tracker/prompts.py`, fichas em `evals/t2/topic_specs.toml`). Mede relevância e categoria juntas,
+  em 124 casos do dev (47 do tópico):
+  - categoria: acurácia 0,81 e F1 macro 0,74, contra 0,62 e 0,55 da regra nos mesmos 47 casos;
+  - `misc`: precisão 1,00 e recall 0,58. Os erros vão para o lado seguro (misc virou `oficial`, então aparece);
+  - relevância: precisão 0,88 e recall 0,98; **notícias escondidas: 0 de 35**;
+  - erros que importam: fofoca de ex-participante e prévias do TGA entregues como notícia; "Record descarta Luana"
+    como `rumor` (a regra "rumor negado vira oficial" não pegou); evento no jogo como `oficial`.
+  - Holdout ainda não rodado: fica para quando o prompt estiver decidido.
 - **Achado:** no sorteio aleatório, só 17 de 40 artigos do Traitors e 9 de 40 do Apex são do tópico. A busca do
   Google traz muito ruído (CS2, Halo, outros realities), então a triagem de relevância vale tanto quanto a categoria.
 
