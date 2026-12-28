@@ -1,6 +1,6 @@
 """Tópicos acompanhados (core.topic) e suas buscas por edição (core.topic_query). No T0 são criados pela CLI."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import psycopg
 
@@ -16,6 +16,7 @@ class Topic:
     exclude_terms: list[str]
     active: bool
     queries: list[tuple[str, str]]  # (edição, termo)
+    official: list[tuple[str, str]] = field(default_factory=list)  # (fonte, ref), ex.: ("steam", "1172470")
 
     @property
     def editions(self) -> list[str]:
@@ -70,7 +71,18 @@ def list_topics(conn: psycopg.Connection, active_only: bool = False) -> list[Top
         """,
         (active_only,),
     ).fetchall()
-    return [Topic(*r[:6], queries=[(e, t) for e, t in r[6]]) for r in rows]
+    official: dict[int, list[tuple[str, str]]] = {}
+    for topic_id, source, ref in conn.execute("SELECT topic_id, source, ref FROM core.topic_source ORDER BY 1, 2, 3"):
+        official.setdefault(topic_id, []).append((source, ref))
+    return [Topic(*r[:6], queries=[(e, t) for e, t in r[6]], official=official.get(r[0], [])) for r in rows]
+
+
+def add_official_source(conn: psycopg.Connection, slug: str, source: str, ref: str) -> Topic:
+    """Liga uma fonte oficial ao tópico (idempotente)."""
+    topic = get_topic(conn, slug)
+    conn.execute("INSERT INTO core.topic_source (topic_id, source, ref) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
+                 (topic.topic_id, source, ref))
+    return get_topic(conn, slug)
 
 
 def get_topic(conn: psycopg.Connection, slug: str) -> Topic:

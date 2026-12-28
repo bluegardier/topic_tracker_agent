@@ -5,7 +5,8 @@
 # holdout = 20% de cada (tópico, sampled), semente fixa.
 # v2 (2026-12-27): categoria patch_notes; os 2 patches que eram andamento viraram patch_notes, e 10 artigos dirigidos
 # por palavras de patch entraram (sampled = dirigido). Todos são do mesmo patch de 10/12 (o único da coleta):
-# o holdout de patch_notes é fraco até o próximo patch do Apex entrar. Manchetes em data/golden/t2_categorias_candidatos.toml.
+# o holdout de patch_notes é fraco até o próximo patch do Apex entrar.
+# sampled = oficial (2026-12-28): avisos da Steam (fonte oficial). Holdout com o patch de 15/12, diferente dos do dev. Manchetes em data/golden/t2_categorias_candidatos.toml.
 
 [[article]]
 key = "gn:CBMiyAFBVV95cUxQT2p5VnU3czNGbVlDRzdWcV8zLWp2czhlSlF5SEZTOFBvU3ZCRkpteVpUdFhIclc0eWlkTTZCVEkyNHpQaFNfODN6VC1fV0ZQODJwemVNc2lqUHcwVnFrcERkVkhQTEx2UVFYQU1JX2ZoNkdNVFRYQnNWOHBsdGJPN0hsc25nOXYzRDhOZ0ljRjNHN3ZmbFFPUzBocUJQRU1GNEg5ZXljQ21RSXFpbXFSS3R1R3VOTGhidmgwZm1hZWhMZDBsS21vZw"
@@ -1014,3 +1015,59 @@ topic = "apex"
 sampled = "dirigido"
 relevant = false
 holdout = true
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1850460853004646"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "oficial"
+holdout = false
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1851095567593082"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "andamento"
+holdout = true
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1851729137111927"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "patch_notes"
+holdout = false
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1851729137130380"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "patch_notes"
+holdout = false
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1852363463723110"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "patch_notes"
+holdout = true
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1852363463725892"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "polemica"
+holdout = false
+
+[[article]]
+key = "url:https://store.steampowered.com/news/app/1172470/view/1852363463753330"
+topic = "apex"
+sampled = "oficial"
+relevant = true
+category = "misc"
+holdout = false

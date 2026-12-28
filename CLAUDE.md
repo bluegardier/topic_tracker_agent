@@ -42,7 +42,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   **Só notícias em pt e en** (decisão de 2026-12-26).
 - Categorias de notícia (7, `categories-v2`, com `patch_notes`) definidas, com golden e baseline de regras; classificador no T2.
 - **T2 começou** (2026-12-27): golden set de novidade (42 casos, 16 sintéticos; `tracker.golden.novelty`).
-- 72 testes.
+- Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
+- 76 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 

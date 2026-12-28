@@ -25,6 +25,8 @@ estão no próprio banco (`\d+ core.article` no psql).
   (`canonical_url` NULL). Ao resolver, ganha a URL ou é fundido no artigo que já a tem. Datas: `published_at`
   (pubDate do Google, senão seendate do GDELT), `page_published_at` (metadado da página), `first_seen_at`
   (nossa primeira coleta). `text` + `text_status` (só artigos com URL têm página baixada).
+- `core.topic_source` (0008): fonte oficial do tópico, ex.: `(apex, steam, 1172470)`. Artigo vindo dela tem
+  `official = true` e texto da própria fonte (`text_status = feed`, sem baixar página).
 - `core.article_sighting`: cada item de cada busca, com o que a fonte informou. É a base para medir
   sobreposição entre buscas e fontes e o efeito do dedup.
 

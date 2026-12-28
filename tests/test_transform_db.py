@@ -195,3 +195,22 @@ def test_assign_topic_is_idempotent(conn):
     assert total == 2
     again = assign_topic(conn, topic.topic_id, rebuild=True, commit=False)
     assert again["new_story"] == first["new_story"]
+
+
+def test_steam_official_article_gets_feed_text(conn):
+    from tracker.topics import add_official_source
+
+    topic = add_topic(conn, "teste_steam", "Jogo Exemplo", [("en", '"Jogo Exemplo"')])
+    topic = add_official_source(conn, "teste_steam", "steam", "1172470")
+    assert topic.official == [("steam", "1172470")]
+    insert_fetch(conn, topic.topic_id, "steam", (FIXTURES / "steam.json").read_text(), edition="en")
+    transform(conn, commit=False)
+    transform(conn, commit=False)  # idempotente
+    rows = conn.execute(
+        """
+        SELECT a.official, a.text_status, a.language, a.domain, left(a.text, 6)
+        FROM core.article a JOIN core.v_article_topic v USING (article_id) WHERE v.topic_id = %s
+        """,
+        (topic.topic_id,),
+    ).fetchall()
+    assert rows == [(True, "feed", "en", "store.steampowered.com", "FIXED:")]

@@ -66,6 +66,8 @@ uv run python -m tracker.cli report apex              # grava em saida/t0_cobert
 ```bash
 uv run python -m tracker.cli embed --check            # testa o modelo (precisa GOOGLE_API_KEY no .env)
 uv run python -m tracker.cli embed [--topic apex]     # só o que falta ou mudou (input_hash)
+uv run python -m tracker.cli topic-source-add apex --steam 1172470   # fonte oficial (avisos da Steam)
+uv run python -m tracker.cli collect apex --since 2026-12-28 --source steam   # já vem no padrão do collect/run
 uv run python -m tracker.cli embed --kind title_text   # manchete + texto (só artigos com texto)
 uv run python -m tracker.cli stories [--topic apex]    # agrupa em histórias (centroid-v2), incremental
 uv run python -m tracker.cli stories-report apex       # tamanho e maiores histórias (saida/)

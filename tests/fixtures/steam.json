@@ -1,0 +1,9 @@
+{"appnews": {"appid": 1172470, "newsitems": [
+  {"gid": "900001", "title": "Apex Legends: Latest Update 12/10/2026", "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/900001",
+   "is_external_url": true, "author": "Respawn", "feedlabel": "Community Announcements", "date": 1797036930,
+   "feedname": "steam_community_announcements", "feed_type": 1, "appid": 1172470,
+   "contents": "[p][img src=\"{STEAM_CLAN_IMAGE}/1/a.jpg\"][/img][/p][p]FIXED:[/p][list][*]An issue on the train in Winter Express[/list][p]ADJUSTED:[/p][p]Crypto&#8217;s EMP reduced full shield damage to [b]50[/b][/p]"},
+  {"gid": "900002", "title": "Artigo de um site de terceiros", "url": "https://exemplo.ru/apex", "is_external_url": true,
+   "author": "", "feedlabel": "PlayGround.ru", "date": 1797036000, "feedname": "playground_ru", "feed_type": 0, "appid": 1172470,
+   "contents": "texto de terceiros"}
+], "count": 2}}

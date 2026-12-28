@@ -111,7 +111,7 @@ def test_category_labels_are_consistent():
     for a in data:
         assert a["relevant"] == ("category" in a), a["key"]
         assert a.get("category", "oficial") in CATEGORIES
-        assert a["sampled"] in ("aleatorio", "dirigido")
+        assert a["sampled"] in ("aleatorio", "dirigido", "oficial")
     stories = tomllib.loads((EVALS / "clusters.toml").read_text(encoding="utf-8"))["block"]
     for b in stories:
         for st in b["story"]:

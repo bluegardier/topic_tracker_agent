@@ -18,3 +18,4 @@ class FeedItem:
     published_at: datetime | None
     language: str | None
     gn_id: str | None = None
+    text: str | None = None  # texto completo, quando a fonte já traz (Steam)

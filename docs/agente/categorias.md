@@ -43,7 +43,9 @@ jogo da mesma empresa.
   - 80 sorteados ao acaso (40 por tópico), que medem a distribuição real das categorias;
   - 40 dirigidos (20 por tópico), buscados por palavras de rumor e polêmica para ter casos raros;
   - 10 dirigidos por palavras de patch (v2): 5 `patch_notes` e os vizinhos que confundem (tier list pós-nerf,
-    plano de balanceamento, banimento, patch de outro jogo). Todos do mesmo patch de 10/12, o único da coleta;
+    plano de balanceamento, banimento, patch de outro jogo). Todos do mesmo patch de 10/12;
+  - 7 avisos oficiais da Steam (`sampled = oficial`, 2026-12-28): 3 notas de patch (a de 15/12 no holdout, patch
+    diferente dos do dev), evento, teste de matchmaking, banimentos e promoção;
   - as 7 histórias relevantes do Divinity ficam em `evals/t1/clusters.toml` (campo `category`).
 - **Corretor:** `uv run python -m tracker.golden.categories score --method regras`. Mostra acurácia, F1 macro,
   matriz de confusão e P/R por categoria, com dev e holdout separados.
@@ -54,6 +56,8 @@ jogo da mesma empresa.
 - **Baseline `regras` v2** (2026-12-27, 63 casos relevantes): acurácia 0,62 no dev e 0,67 no holdout; F1 macro
   0,57 e 0,69. `patch_notes` sai com 1,00, mas isso é viés de seleção: os casos foram buscados pelas mesmas palavras
   ("patch", "nerf") que a regra usa. O número só vale quando entrar um patch achado por sorteio.
+- **Com os avisos oficiais** (2026-12-28, 70 casos): acurácia 0,62 / 0,65, F1 macro 0,55 / 0,66. A regra erra as
+  notas oficiais ("Latest Update 12/15/2026" vira `andamento`): o 1,00 de `patch_notes` caiu, como esperado.
 - **Achado:** no sorteio aleatório, só 17 de 40 artigos do Traitors e 9 de 40 do Apex são do tópico. A busca do
   Google traz muito ruído (CS2, Halo, outros realities), então a triagem de relevância vale tanto quanto a categoria.
 

@@ -31,7 +31,7 @@ from tracker.pages import fetch_pages
 from tracker.report import coverage_report
 from tracker.resolve import resolve
 from tracker.sources.google_news import EDITIONS
-from tracker.topics import add_topic, delete_editions, delete_topic, expand_queries, get_topic, list_topics
+from tracker.topics import add_official_source, add_topic, delete_editions, delete_topic, expand_queries, get_topic, list_topics
 from tracker.transform import transform
 
 log = logging.getLogger("tracker")
@@ -64,6 +64,10 @@ def main() -> None:
     p.add_argument("--exclude", action="append", default=[], help="palavra excluída (repita)")
     p.add_argument("--request", help="pedido livre original")
 
+    p = sub.add_parser("topic-source-add", help="liga uma fonte oficial ao tópico (ex.: --steam 1172470)")
+    p.add_argument("slug")
+    p.add_argument("--steam", required=True, metavar="APPID", help="appid da Steam (avisos oficiais da produtora)")
+
     sub.add_parser("topic-list", help="lista os tópicos")
 
     p = sub.add_parser("topic-delete", help="apaga o tópico e os dados que só ele trouxe")
@@ -77,7 +81,8 @@ def main() -> None:
         p.add_argument("slug")
         p.add_argument("--since", type=date.fromisoformat, required=True)
         p.add_argument("--until", type=date.fromisoformat, default=date.today())
-        p.add_argument("--source", choices=SOURCES, action="append", help="fonte (repita); padrão só google_news")
+        p.add_argument("--source", choices=SOURCES, action="append",
+                       help="fonte (repita); padrão google_news + steam (só nos tópicos com fonte oficial)")
         p.add_argument("--force", action="store_true", help="busca de novo janelas já coletadas")
         if name == "run":
             p.add_argument("--resolve-limit", type=int, default=100, help="máximo de links do Google a resolver (~2,3 s cada)")
@@ -141,6 +146,12 @@ def main() -> None:
                 print(f"{t.slug:12} {t.name:24} ativo={t.active} exclusões={t.exclude_terms}")
                 for edition, term in t.queries:
                     print(f"{'':14}{edition:6} {term}")
+                for source, ref in t.official:
+                    print(f"{'':14}oficial {source} {ref}")
+        elif args.cmd == "topic-source-add":
+            t = add_official_source(conn, args.slug, "steam", args.steam)
+            conn.commit()
+            print(f"{t.slug}: fontes oficiais {t.official}")
         elif args.cmd == "topic-delete":
             counts = delete_topic(conn, args.slug)
             conn.commit()

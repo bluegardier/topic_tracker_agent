@@ -4,8 +4,9 @@ Passos:
 1. Aparições: cada item de cada raw.fetch válido vira uma linha em core.article_sighting.
 2. Resoluções: artigo do Google cujo link foi resolvido ganha URL canônica (ou é fundido no que já a tem).
 3. Ligação: cada aparição vira artigo, pela URL canônica ou, no Google ainda não resolvido, pelo gn_id.
-4. Agregados do artigo a partir das aparições (datas, veículo, idioma).
-5. Texto: a página mais recente em raw.page de cada artigo pendente é extraída com trafilatura.
+4. Agregados do artigo a partir das aparições (datas, veículo, idioma, se é oficial).
+5. Texto da própria fonte (Steam), sem baixar página.
+6. Texto: a página mais recente em raw.page de cada artigo pendente é extraída com trafilatura.
 """
 
 import json
@@ -17,7 +18,7 @@ from datetime import date
 import psycopg
 import trafilatura
 
-from tracker.sources import gdelt, google_news
+from tracker.sources import gdelt, google_news, steam
 from tracker.sources.items import FeedItem, SourceError
 from tracker.urls import canonicalize_url, domain_of
 
@@ -29,6 +30,8 @@ MIN_TEXT_CHARS = 300
 def parse_body(source: str, body: str, edition: str) -> list[FeedItem]:
     if source == "google_news":
         return google_news.parse_rss(body, google_news.language_of(edition))
+    if source == "steam":
+        return steam.parse_json(body)
     return gdelt.parse_json(body)
 
 
@@ -59,12 +62,13 @@ def load_sightings(conn: psycopg.Connection, full: bool) -> Counter:
             conn.execute(
                 """
                 INSERT INTO core.article_sighting (fetch_id, item_key, source, topic_id, gn_id, reported_url,
-                    reported_title, reported_source, reported_domain, reported_published_at, reported_language, fetched_at)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    reported_title, reported_source, reported_domain, reported_published_at, reported_language, fetched_at,
+                    reported_text)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (fetch_id, item_key) DO NOTHING
                 """,
                 (fetch_id, it.item_key, source, topic_id, it.gn_id, it.url, it.title, it.source_name, it.domain,
-                 it.published_at, it.language, fetched_at),
+                 it.published_at, it.language, fetched_at, it.text),
             )
             stats["sightings"] += 1
         stats["fetches"] += 1
@@ -126,14 +130,14 @@ def link_articles(conn: psycopg.Connection) -> Counter:
     ).fetchall()
     for (fetch_id, item_key, source, gn_id, reported_url, resolved_url,
          title, source_name, reported_domain, language, fetched_at) in rows:
-        url = reported_url if source == "gdelt" else resolved_url
+        url = resolved_url if source == "google_news" else reported_url
         canonical = None
         if url is not None:
             try:
                 canonical = canonicalize_url(url)
             except ValueError:
                 stats["bad_url"] += 1
-                if source == "gdelt":
+                if source != "google_news":
                     continue
                 url = None
         article_id = _find(conn, "canonical_url", canonical) or _find(conn, "gn_id", gn_id)
@@ -162,7 +166,8 @@ def refresh_aggregates(conn: psycopg.Connection) -> int:
     cur = conn.execute(
         """
         UPDATE core.article a SET
-            published_at  = coalesce(agg.gn_pub, agg.gd_seen),
+            published_at  = coalesce(agg.official_pub, agg.gn_pub, agg.gd_seen),
+            official      = agg.official_pub IS NOT NULL,
             first_seen_at = agg.first_seen,
             source_name   = coalesce(agg.gn_source, a.source_name),
             title         = coalesce(nullif(agg.gn_title, ''), nullif(a.title, ''), agg.any_title),
@@ -172,6 +177,7 @@ def refresh_aggregates(conn: psycopg.Connection) -> int:
             SELECT article_id,
                    min(reported_published_at) FILTER (WHERE source = 'google_news') AS gn_pub,
                    min(reported_published_at) FILTER (WHERE source = 'gdelt')       AS gd_seen,
+                   min(reported_published_at) FILTER (WHERE source = 'steam')       AS official_pub,
                    min(fetched_at)                                                   AS first_seen,
                    (array_agg(reported_source ORDER BY fetched_at) FILTER (WHERE source = 'google_news'))[1] AS gn_source,
                    (array_agg(reported_title ORDER BY fetched_at) FILTER (WHERE source = 'google_news'))[1]  AS gn_title,
@@ -248,13 +254,32 @@ def extract_pages(conn: psycopg.Connection, full: bool) -> Counter:
     return stats
 
 
+def feed_texts(conn: psycopg.Connection) -> Counter:
+    """Artigo cujo texto veio na própria fonte (Steam): grava o texto sem baixar página (text_status = feed)."""
+    cur = conn.execute(
+        """
+        UPDATE core.article a SET text = t.reported_text, text_status = 'feed', updated_at = now()
+        FROM (
+            SELECT DISTINCT ON (article_id) article_id, reported_text
+            FROM core.article_sighting
+            WHERE article_id IS NOT NULL AND reported_text IS NOT NULL
+            ORDER BY article_id, fetched_at DESC
+        ) t
+        WHERE t.article_id = a.article_id AND a.text_status IN ('pending', 'feed')
+          AND a.text IS DISTINCT FROM t.reported_text
+        """
+    )
+    return Counter({"feed": cur.rowcount}) if cur.rowcount else Counter()
+
+
 def transform(conn: psycopg.Connection, full: bool = False, commit: bool = True) -> dict[str, Counter | int]:
-    """Roda os 5 passos e faz um commit só no fim (erro no meio: nada é gravado). `commit=False` nos testes."""
+    """Roda os 6 passos e faz um commit só no fim (erro no meio: nada é gravado). `commit=False` nos testes."""
     result = {
         "sightings": load_sightings(conn, full),
         "resolutions": apply_resolutions(conn),
         "link": link_articles(conn),
         "aggregated": refresh_aggregates(conn),
+        "feed_text": feed_texts(conn),
         "text": extract_pages(conn, full),
     }
     if commit:
