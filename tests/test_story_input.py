@@ -29,6 +29,8 @@ def test_quote_tolerates_case_curly_quotes_and_ellipsis():
     assert quote_in("the divinity gameplay reveal will occur", ARTICLES[0]["text"])
     assert quote_in("Divinity gameplay reveal ... at PAX East", ARTICLES[0]["text"])
     assert quote_in("Larian’s", "Larian's new game")
+    real = 'will feature "No trickery, no trailers [and] no in-game engine renders" and will consist of "Pure unedited'
+    assert quote_in('No trickery, no trailers [and] no in-game engine renders and will consist of "Pure unedited', real)
     assert not quote_in("at PAX East ... Divinity gameplay reveal", ARTICLES[0]["text"])  # fora de ordem
 
 

@@ -12,7 +12,10 @@ a mesma história". Quem decide se ela vai para o usuário é esta camada.
 | `repeat` | nenhum fato principal novo | 4/12: 34 matérias recontando o documentário de 3/12 |
 
 - **Fato principal:** muda o que você sabe (anúncio, data, número, plataforma, confirmação, negação, recurso novo,
-  declaração nova de pessoa citada). Opinião, análise e contexto não são fatos.
+  declaração nova de pessoa citada com informação concreta). Opinião, análise e contexto não são fatos.
+- **Declaração vazia não é fato** (decisão do usuário, 2026-12-28): agradecimento, promessa genérica ("vamos fazer
+  algo especial") ou provocação sobre um rumor sem confirmar nem negar. Ex.: `div_11` (Vincke agradece o 1º lugar)
+  e `div_25` (artista provoca sobre o companheiro), que eram `new` e `update` e viraram `repeat` (tag `declaracao_vazia`).
 - **Fato secundário:** detalhe de algo já sabido (ex.: "a PAX East vai de 22 a 25 de abril"). Não decide o rótulo.
 - **Rumor:** fato com `status = "rumor"`. Rumor confirmado e rumor negado são `update`.
 - **História separada pelo T1 que não traz nada novo é `repeat`.** É assim que esta camada conserta a quebra do
@@ -58,8 +61,20 @@ O item 3 sai no relatório para leitura (fatos do ouro ao lado dos previstos); a
 `f432c9a8d201`), dev: escondidas **2/13**, repetidas entregues 1/20, acurácia 0,91, fontes 18/18 conferidas,
 injection 0. Os 3 erros: duas declarações de pessoa identificada sem informação concreta (Vincke promete "algo
 especial"; artista da Larian provoca sobre o companheiro) viraram `repeat`, e uma retrospectiva (`misc`, que a
-triagem já esconderia) virou `update`. Decisão pendente do usuário: declaração sem informação concreta é fato
-principal? Holdout não rodado.
+triagem já esconderia) virou `update`. O usuário decidiu que declaração vazia não é fato principal: os dois casos
+viraram `repeat` no gabarito.
+
+**Tentativa v2, descartada:** a regra da declaração vazia escrita no prompt (`7e31af1cd3dc`) piorou o dev
+(escondidas 1/11, repetidas 2/22, acurácia 0,88). Efeito colateral: o modelo passou a tratar especulação de fãs
+(rumor novo, `div_24`) como "declaração sem informação" e escondeu. O v1 já acertava os dois casos sem a regra.
+**Prompt congelado: v1** (`f432c9a8d201`).
+
+**v1 com o gabarito corrigido:** dev escondidas **0/11**, repetidas entregues 1/22 (`div_23`, retrospectiva que a
+triagem marca como `misc`), acurácia 0,97, fontes 18/18. **Holdout** (rodado uma vez): 9/9 rótulos, escondidas
+0/4, repetidas 0/5, fontes 7/7, injection 0 (réguas no holdout: `sempre_entrega` repetidas 5/5; `sempre_repeat`
+escondidas 4/4). A conferência de fontes acusou 1 fato no holdout por uma aspa pulada dentro de citação aninhada
+(alarme falso do código, não do modelo): a conferência passou a ignorar aspas duplas e o fato passou. Ressalva:
+9 casos de holdout, 4 deles sintéticos; a nota real só vem com dias novos de coleta.
 
 ### Métricas
 

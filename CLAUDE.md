@@ -51,7 +51,8 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   schemas em `src/tracker/schemas.py` e prompts em `src/tracker/prompts.py` (Claude, a pedido). Triagem medida
   (`tracker.golden.triage`): holdout categoria 0,74 × regra 0,65, escondidas 1/20 (`docs/agente/categorias.md`).
   Prontos para a novidade: `tracker.story_input`, `tracker.grounding`, `tracker.delivery` (`agent.delivery`) e o
-  corretor `tracker.golden.novelty_score`. `NOVELTY_PROMPT` v1 no dev: escondidas 2/13, acurácia 0,91.
+  corretor `tracker.golden.novelty_score`. `NOVELTY_PROMPT` v1 congelado: holdout 9/9,
+  escondidas 0/4 (`docs/agente/novidade.md`).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
 - 87 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).

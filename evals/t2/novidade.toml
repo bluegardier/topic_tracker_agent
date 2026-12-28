@@ -13,7 +13,8 @@
 #   update = acontecimento já na linha do tempo, com pelo menos um fato principal novo;
 #   repeat = nenhum fato principal novo. Vale mesmo para história separada no agrupamento (camada 4 resgata o T1).
 # Fato principal (major = true): muda o que o usuário sabe — anúncio, data, número, plataforma, confirmação,
-#   negação, recurso novo, declaração nova de pessoa citada. Opinião, análise, contexto e cor não são fatos.
+#   negação, recurso novo, declaração nova de pessoa citada com informação concreta. Opinião, análise, contexto e cor
+#   não são fatos; declaração vazia (agradecimento, promessa genérica, provocação sem confirmar) também não (2026-12-28).
 # Fato secundário (major = false): detalhe de algo já sabido. Não decide o rótulo; o agente citar ou não, tanto faz.
 # status: "confirmado" (dito pela empresa, emissora ou pessoa citada) ou "rumor" (vazamento, especulação de fãs).
 #   Rumor que vira confirmado é update; negação de rumor é update.
@@ -235,14 +236,15 @@ topic = "divinity"
 story = "swen_algo_especial"
 day = "2026-12-07"
 holdout = false
-novelty = "new"
-tags = ["baixa_importancia"]
+novelty = "repeat"
+# 2026-12-28 (decisão do usuário): declaração sem informação concreta não é fato principal; era new, virou repeat.
+tags = ["baixa_importancia", "declaracao_vazia"]
 # 4 artigos (membros da história em clusters.toml publicados neste dia, UTC)
 
 [[case.fact]]
 id = "div_11_f1"
 text = "Swen Vincke agradeceu no X o 1º lugar na lista e prometeu fazer de Divinity 'algo especial', sem novidade sobre o jogo."
-major = true
+major = false
 status = "confirmado"
 sources = ["gn:CBMihAFBVV95cUxPOUlLbVJXY0J6RjRlT3ZrZ1d5Y3I4ZV81eU1ybEZnc2lYdlkzcHVnNFF0dWVZTlVIM05Cb1VYNHZRNVdwNDBnUFVQYi1uTEplcE5pN0toTWgtalpIakZfOVJKSlAwNGE5bzZ0V1FCdHFyYlhwdXdDZ1lvcGJaZDlKcWloejE", "gn:CBMioAFBVV95cUxOLVZmWjEwWHMtZ0pUeXdlV3JjamIxU18zMjJEVUJlbHk3YUZyYUFndENHV0wwRlhfN01sWlRHTnA1d0Q2Y0o3YjBBVnJLb0xTV0JEUW1uUUtEeXl2cHhfWXFRM1B2eVZmMGNGeEFTdFRsLUZLRDk3dlJEcDlaSFgtVEdPVDUtSnE4WmhQYXJNZUY4Yk0yTGdtbk9Rek0yOVRQ", "gn:CBMiiAFBVV95cUxQQlBuT0gyOGtMeUhvVVdYbWd1NUxwZWFCTVYxdVBBS0liQ2RwSnQ4LXVpZmRwZ3FkYU5fUGtxMGdhbVJJbTZ6QU9TS3VOTU1hRmVEdmg3bm9BQkFRRlNnUUN1UGZGVGFFaGF0ODZBV0pKLTJSTnhPZ1BxUjQydy13UXBsZFJpdVNz"]
 
@@ -494,14 +496,15 @@ topic = "divinity"
 story = "primeiro_companheiro"
 day = "2026-12-17"
 holdout = false
-novelty = "update"
-tags = ["rumor"]
+novelty = "repeat"
+# 2026-12-28 (decisão do usuário): declaração sem informação concreta não é fato principal; era update, virou repeat.
+tags = ["rumor", "declaracao_vazia"]
 # 3 artigos (membros da história em clusters.toml publicados neste dia, UTC)
 
 [[case.fact]]
 id = "div_25_f1"
 text = "A artista conceitual Aki Ling e outros desenvolvedores reagiram à especulação com provocações, sem confirmar."
-major = true
+major = false
 status = "rumor"
 sources = ["gn:CBMilAFBVV95cUxOUld3SzlCdnRYZW5OTWwwVUEzcmxSblF2cUkyamNsM3JqazdKQVVWaGZuNndpY21lYkFKaURGdFFmN25GbG5MLU1HS1lXU3JZdDd1cW1ZanZmUjJDSFY4NlcteVI0M25sRzRFLXBLMEJvMWNoeDRNbUl6SW45Z3oxc09JZjBmQTlFVTVfVkJpNTNRTTgz", "gn:CBMiYkFVX3lxTE0yRElVWnFSb3lhaVVISEVuc3RJemhLUFg4clFleFFTZkktcGxMcXZMbHRNMFpMcXFLVzZZcUJETFFzXzl0TkpBcktubEZaN1RoUk43WmdTaDVhTmRwaFg4YlR3"]
 

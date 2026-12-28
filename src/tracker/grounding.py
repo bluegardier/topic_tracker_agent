@@ -7,7 +7,7 @@ Exemplo:
     -> procura o trecho no texto (e na manchete) do artigo n=3, como o LLM o viu (texto cortado).
     Achou: sem erro. Não achou: "fato 1: trecho não está no artigo 3".
 
-Tolerâncias (o que NÃO conta como erro): maiúsculas e minúsculas, aspas curvas × retas, espaços repetidos e
+Tolerâncias (o que NÃO conta como erro): maiúsculas e minúsculas, aspas curvas × retas, aspas duplas puladas, espaços repetidos e
 reticências no meio do trecho ("A ... B" vale se A e B aparecem nessa ordem).
 """
 
@@ -26,6 +26,12 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _comparable(text: str) -> str:
+    """Para comparar trecho e texto: sem aspas duplas. Ao copiar uma citação dentro de outra, o LLM costuma pular
+    uma aspa (caso real: `renders" and will` copiado como `renders and will`), e isso não muda o que o trecho prova."""
+    return re.sub(r"\s+", " ", normalize(text).replace('"', " ")).strip()
+
+
 def resolve_source(source: str, articles: list[dict]) -> dict | None:
     """Aceita o número do artigo ("3", "n=3", "artigo 3") ou a chave (gn:...). Devolve o artigo ou None."""
     s = source.strip()
@@ -41,9 +47,9 @@ def resolve_source(source: str, articles: list[dict]) -> dict | None:
 
 def quote_in(quote: str, haystack: str) -> bool:
     """O trecho está no texto? Partes separadas por reticências precisam aparecer em ordem."""
-    hay = normalize(haystack)
+    hay = _comparable(haystack)
     pos = 0
-    parts = [p.strip(" \"'.,;:") for p in _ELLIPSIS.split(normalize(quote))]
+    parts = [p.strip(" \"'.,;:") for p in _ELLIPSIS.split(_comparable(quote))]
     parts = [p for p in parts if p]
     if not parts:
         return False
