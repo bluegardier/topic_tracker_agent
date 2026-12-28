@@ -16,12 +16,13 @@ Exemplo de ponta a ponta (Divinity, 14/12, história da PAX East):
 """
 
 import operator
+import re
 from datetime import date
 from typing import Annotated, Literal, TypedDict
 
 from langchain_core.messages import AnyMessage, HumanMessage, SystemMessage
 from langgraph.graph.message import add_messages
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 # ---------------------------------------------------------------- vocabulário fixo
 
@@ -39,19 +40,87 @@ HiddenReason = Literal["fora_do_topico", "misc", "repeat", "reprovado", "erro"]
 
 # ---------------------------------------------------------------- ficha do tópico (grafo de criação)
 
+# Edições do Google News em pt/en (as únicas línguas do projeto). Ver tracker.sources.google_news.EDITIONS.
+Edition = Literal["pt", "en", "en-gb"]
+
+
+def _clean(items: list[str]) -> list[str]:
+    """Tira espaços, itens vazios e repetidos (sem diferenciar maiúsculas), mantendo a ordem."""
+    out, seen = [], set()
+    for item in items:
+        item = " ".join(item.split())
+        if item and item.casefold() not in seen:
+            seen.add(item.casefold())
+            out.append(item)
+    return out
+
+
+class SearchQuery(BaseModel):
+    """Uma busca da coleta: um termo numa edição. Ex.: SearchQuery(edition="pt", term='"Divinity" Larian')."""
+
+    edition: Edition = Field(description="Edição do Google News: pt (Brasil), en (EUA) ou en-gb (Reino Unido).")
+    term: str = Field(min_length=2, description='Termo de busca, na sintaxe do Google News. Ex.: "Divinity" Larian.')
+
+    @field_validator("term")
+    @classmethod
+    def _term(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if re.search(r"\b(after|before|when):", v):
+            raise ValueError("não use after:/before:/when: no termo; a coleta acrescenta a janela de datas sozinha")
+        return v
+
+
 class TopicSpec(BaseModel):
-    """Ficha do tópico: resultado da conversa de criação, confirmada pelo usuário e gravada no banco.
+    """Ficha do tópico: resultado da conversa de criação, confirmada pelo usuário e gravada em core.topic.
 
     Exemplo: slug="divinity", name="Divinity (novo RPG da Larian)",
     entities=["Divinity", "Larian Studios", "Swen Vincke"], exclusions=["Divinity: Original Sin 2"],
-    interests=["data de lançamento", "gameplay", "plataformas"].
+    interests=["data de lançamento", "gameplay", "plataformas"],
+    queries=[SearchQuery(edition="pt", term="Divinity Larian"), SearchQuery(edition="en", term="Divinity Larian")].
+
+    O Pydantic garante o FORMATO (e aqui também o mínimo de cada campo). Ele não garante que a ficha está COMPLETA
+    para coletar (`tracker.topic_spec.gaps`) nem que o usuário APROVOU (`tracker.topic_spec.save_spec`).
+    Uma ficha sem `queries` é um rascunho válido (a conversa ainda está montando), mas não pode ser gravada.
     """
 
-    slug: str
-    name: str
-    entities: list[str]      # ["Divinity", "Larian Studios", "Swen Vincke"]
-    exclusions: list[str]    # ["Divinity: Original Sin 2", "Baldur's Gate 3 sozinho"]
-    interests: list[str]     # ["data de lançamento", "gameplay", "plataformas"]
+    slug: str = Field(pattern=r"^[a-z0-9_]{2,40}$", description="Identificador curto, minúsculo, sem acento: divinity.")
+    name: str = Field(min_length=3, description="Nome do tópico como o usuário lê, com o que o distingue.")
+    entities: list[str] = Field(min_length=1, description="O que é o tópico: o nome, a empresa, as pessoas centrais.")
+    exclusions: list[str] = Field(default_factory=list, description="O que parece mas não é (para a triagem).")
+    interests: list[str] = Field(default_factory=list, description="O que mais interessa ao usuário.")
+    queries: list[SearchQuery] = Field(default_factory=list, description="Buscas da coleta, ao menos uma por língua.")
+    exclude_terms: list[str] = Field(default_factory=list,
+                                     description="Palavras tiradas da busca (-termo). Só quando o nome é ambíguo.")
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v: str) -> str:
+        return " ".join(v.split())
+
+    @field_validator("entities", "exclusions", "interests", "exclude_terms")
+    @classmethod
+    def _lists(cls, v: list[str]) -> list[str]:
+        return _clean(v)
+
+    @field_validator("queries")
+    @classmethod
+    def _queries(cls, v: list[SearchQuery]) -> list[SearchQuery]:
+        return list({(q.edition, q.term.casefold()): q for q in v}.values())
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "TopicSpec":
+        """Contradições que nenhuma conversa deveria aprovar."""
+        if not self.entities:
+            raise ValueError("entities ficou vazia depois da limpeza: diga o que é o tópico")
+        both = {e.casefold() for e in self.entities} & {x.casefold() for x in self.exclusions}
+        if both:
+            raise ValueError(f"o mesmo item está em entities e em exclusions: {sorted(both)}")
+        for q in self.queries:
+            words = q.term.casefold()
+            for t in self.exclude_terms:
+                if t.casefold() in words:
+                    raise ValueError(f"a busca {q.term!r} contém a exclusão {t!r}: ela nunca traria nada")
+        return self
 
 
 # ---------------------------------------------------------------- respostas do LLM, passo a passo

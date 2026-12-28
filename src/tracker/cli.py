@@ -70,6 +70,12 @@ def main() -> None:
 
     sub.add_parser("topic-list", help="lista os tópicos")
 
+    p = sub.add_parser("topic-spec-import", help="importa as fichas (TopicSpec) do arquivo de avaliação para o banco")
+    p.add_argument("--file", type=Path, default=Path("evals/t2/topic_specs.toml"))
+
+    p = sub.add_parser("topic-spec-show", help="mostra a ficha aprovada de um tópico e o que falta nela")
+    p.add_argument("slug")
+
     p = sub.add_parser("topic-delete", help="apaga o tópico e os dados que só ele trouxe")
     p.add_argument("slug")
 
@@ -152,6 +158,17 @@ def main() -> None:
             t = add_official_source(conn, args.slug, "steam", args.steam)
             conn.commit()
             print(f"{t.slug}: fontes oficiais {t.official}")
+        elif args.cmd == "topic-spec-import":
+            from tracker.topic_spec import import_specs
+            done = import_specs(conn, args.file)
+            conn.commit()
+            print(f"fichas importadas: {', '.join(done)}")
+        elif args.cmd == "topic-spec-show":
+            from tracker.topic_spec import gaps, load_spec
+            spec = load_spec(conn, args.slug)
+            print(spec.model_dump_json(indent=2))
+            for g in gaps(spec):
+                print(f"{'BLOQUEIA' if g.blocking else 'pergunta'} {g.field}: {g.message}")
         elif args.cmd == "topic-delete":
             counts = delete_topic(conn, args.slug)
             conn.commit()

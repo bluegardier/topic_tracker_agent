@@ -120,7 +120,10 @@ as peças já funcionam.
 
 **O que faz:** transforma um pedido livre ("quero acompanhar o novo Divinity") numa ficha com o que é o tópico, o
 que parece mas não é e o que mais interessa. É uma conversa: o sistema propõe, você corrige, e o loop termina quando
-você confirma. No LangGraph, esperar a sua resposta se chama `interrupt`. Ponha um limite de voltas (por exemplo, 5).
+você confirma. No LangGraph, esperar a sua resposta se chama `interrupt`. Limite de 6 voltas.
+
+Camada de dados pronta (validação, lacunas, aprovação e banco): `tracker.topic_spec`, descrita em
+`docs/agente/conversa_topico.md`. Falta o grafo.
 
 **Exemplo:** você pede "o novo Divinity"; o sistema pergunta se Original Sin 2 entra; você diz que não; ele mostra a
 ficha com `exclusions=["Divinity: Original Sin 2"]`; você confirma, e ela é gravada.

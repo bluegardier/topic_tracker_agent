@@ -1,6 +1,7 @@
 """Roda o grafo do dia para um tópico e imprime o resumo do dia (o que o usuário receberia).
 
-Por enquanto a ficha do tópico vem de `evals/t2/topic_specs.toml` (a conversa de criação ainda não existe).
+A ficha do tópico vem do banco (`core.topic`, aprovada); sem ficha aprovada, o tópico é recusado.
+Os tópicos do T0 receberam a ficha com `tracker.cli topic-spec-import`.
 Sem `--save`, nada é gravado: dá para rodar quantas vezes quiser. Com `--save`, as entregas vão para
 `agent.delivery` e viram a linha do tempo dos dias seguintes (rode os dias em ordem).
 
@@ -20,8 +21,8 @@ from pathlib import Path
 import psycopg
 
 from core.db.settings import DbSettings
-from tracker.golden.triage import load_specs
 from tracker.graph import MAX_CONCURRENCY, build_day_graph, new_day_state, render_digest
+from tracker.topic_spec import load_spec
 
 
 def main() -> None:
@@ -36,9 +37,12 @@ def main() -> None:
     for noisy in ("httpx", "google_genai", "langsmith"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
-    spec = load_specs()[args.topic]
     settings = DbSettings()
     with psycopg.connect(settings.conninfo("agent_ro")) as ro, psycopg.connect(settings.conninfo("agent_rw")) as rw:
+        try:
+            spec = load_spec(ro, args.topic)
+        except LookupError as e:
+            raise SystemExit(str(e)) from None
         graph = build_day_graph(critic=not args.no_critic)
         config = {"configurable": {"conn_ro": ro, "conn_rw": rw, "save": args.save},
                   "max_concurrency": args.concurrency, "run_name": f"dia {args.topic} {args.day}"}

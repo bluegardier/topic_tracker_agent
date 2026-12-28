@@ -111,9 +111,21 @@ como se fosse novidade. Ou seja, um fato a menos hoje vira uma **repetida entreg
 quantos dos fatos principais foram extraídos (*recall* de fatos). E, como a linha do tempo do gabarito já tem todos
 os fatos, um fato faltando no dia 14 nunca volta como "atualização" no dia 21.
 
+**Métrica criada (2026-12-28):** `uv run python -m tracker.golden.fact_recall --split dev`. Um juiz LLM casa cada
+fato do gabarito com um fato previsto (ou nenhum). Antes de usar, o juiz passou na régua (`--check-judge`): o ouro
+contra ele mesmo deu 19/19 e contra os fatos de outro caso, 1/19.
+
+| Prompt da novidade | Recall dos principais (dev) | Onde falta |
+|---|---|---|
+| v1 (`f432c9a8d201`) | 14/21 = 0,67 | quase tudo em div_01 (entrevista de 03/12): 3 de 9; os casos de um fato só acertam |
+
+Os fatos que faltaram **estão na entrada** (conferido: "Most Wanted", "documentary", "linear", "performance capture",
+"lore" aparecem nos 15 artigos lidos). Então a causa principal é o prompt pegar poucos fatos, não o corte de 15
+artigos. O holdout (onde está a PAX East, com 8 fatos) não foi medido: fica para quando houver uma v2 congelada.
+O dev tem só um caso rico; uma v2 deve ganhar casos de muitos fatos no dev antes de ser ajustada.
+
 **O que fazer (a decidir):**
-1. Métrica nova no corretor: recall dos fatos principais (`major = true`) por caso, casando fato entregue com fato
-   do gabarito (LLM juiz com saída `{fato_gabarito: fato_entregue | null}` ou conferência manual).
+1. ~~Métrica de recall de fatos.~~ Feito.
 2. Só então mexer no prompt (v2 da novidade, só no dev), por exemplo pedindo "todos os fatos principais, um por
    item". Suspeita também da entrada: a história do dia 14 tem 36 matérias e o grafo lê no máximo 15, com 1.500
    caracteres cada.

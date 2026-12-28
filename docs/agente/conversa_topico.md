@@ -70,14 +70,27 @@ gravar (código: core.topic + buscas + ficha)
 2. Usuário: "não, só o novo". `entender` põe a exclusão; `conferir` passa. `propor` mostra a ficha. (volta 2)
 3. Usuário: "sim". `interpretar` diz aprovar; `gravar` cria o tópico. Fim com 2 voltas.
 
-## Lacuna no TopicSpec (decidir antes de escrever o grafo)
+## O que já existe (camada de dados, 2026-12-28)
 
-A coleta (T0) precisa dos **termos de busca por edição** (`core.topic_query`: `pt = "Divinity Larian"`,
-`en = "Divinity Larian"`), e o `TopicSpec` atual não tem esse campo. O roadmap previa "termos por edição". Sem ele, o
-grafo produz uma ficha que o sistema não consegue coletar. Proposta: `queries: dict[str, list[str]]` (idioma →
-termos), proposto pelo LLM e mostrado na ficha para aprovação. Os campos `entities` e `interests` também não têm onde
-ficar no banco: hoje o `core.topic` guarda nome, pedido e `exclude_terms`, e a ficha completa só existe em
-`evals/t2/topic_specs.toml`. Falta uma coluna (`core.topic.spec jsonb`) na camada de dados.
+| Peça | Onde | O que faz |
+|---|---|---|
+| formato | `tracker.schemas.TopicSpec` e `SearchQuery` | slug no padrão do banco, `name` com 3+ letras, `entities` com 1+ item; listas limpas (espaços, vazios, repetidos); edição só pt, en ou en-gb; termo sem `after:`/`before:`; recusa item em `entities` e `exclusions` ao mesmo tempo e busca que contém uma exclusão de busca |
+| mensagens | `tracker.topic_spec.validation_problems` | `ValidationError` em frases ("entities: List should have at least 1 item"), para devolver ao LLM corrigir ou mostrar ao usuário |
+| completude | `tracker.topic_spec.gaps` | lacunas `blocking` (sem busca; slug que já existe) e perguntas (sem busca em pt ou en, sem exclusões, sem interesses) |
+| aprovação | `tracker.topic_spec.save_spec(..., approved=True)` | só `True` grava (um "sim" escrito pelo LLM não conta); recusa ficha com lacuna bloqueante |
+| banco | migration 0010, `load_spec` | a ficha mora em `core.topic` + `core.topic_query`; o grafo do dia lê daqui |
+
+**A lacuna dos termos de busca foi resolvida assim:** o `TopicSpec` ganhou `queries` (lista de `SearchQuery`: edição
++ termo) e `exclude_terms` (palavras tiradas da busca). Os dois tipos de exclusão não se misturam:
+`exclude_terms` é mecânico (`-"Original Sin"` na consulta), `exclusions` é uma frase para a triagem decidir. Uma
+ficha sem `queries` é um **rascunho válido** (a conversa ainda está montando), mas `save_spec` recusa.
+
+Os três tópicos do T0 receberam a ficha de `evals/t2/topic_specs.toml` (`tracker.cli topic-spec-import`, origem
+`arquivo`), com as buscas que já tinham. `tracker.cli topic-spec-show <slug>` mostra a ficha e o que falta.
+
+**O que fica para o grafo (seu):** os nós entender, conferir (chamando `gaps`), perguntar/propor (`interrupt`),
+interpretar a resposta e gravar (`save_spec` com `approved=True` só quando a interpretação for "aprovar"); o limite de
+6 voltas; e o que fazer com `validation_problems` quando o LLM devolver uma ficha fora do formato.
 
 ## Como saber que está bom
 

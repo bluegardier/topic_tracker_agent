@@ -13,7 +13,10 @@ estão no próprio banco (`\d+ core.article` no psql).
 
 ## Tabelas do T0
 
-- `core.topic`: slug, nome, pedido livre, `exclude_terms[]`.
+- `core.topic`: slug, nome, pedido livre, `exclude_terms[]` (palavras tiradas da busca).
+  Desde a 0010, também a ficha do T2 (`TopicSpec`): `entities[]`, `exclusions[]` (o que parece mas não é, em frases,
+  para a triagem), `interests[]`, `spec_approved_at` e `spec_origin` (`conversa` ou `arquivo`). Sem ficha aprovada,
+  o grafo do dia recusa o tópico. Gravada por `tracker.topic_spec.save_spec` (ingestor_rw).
 - `core.topic_query`: as buscas do tópico, uma por (edição, termo). Edição = idioma + região opcional
   (`pt`, `en`, `en-gb`, `ja`, `zh-tw`); o termo muda por idioma (Apex = エーペックスレジェンズ em ja). Migration 0004.
 - `raw.fetch`: uma linha por busca (fonte, termo, edição, janela diária UTC), com corpo e erro. Só é apagada
