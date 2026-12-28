@@ -27,7 +27,8 @@ depois (`docs/estudo/regras.md`), e explica com exemplos concretos do projeto.
 prosa didática e pouco técnica, nunca telegráfica; uma analogia do dia a dia; um exemplo real de ponta a ponta
 (ex.: Divinity em 14/12); cada campo de schema explicado com "o que é" e exemplo; termo técnico só depois do exemplo.
 
-**Exceção (2026-12-28):** a pedido do usuário, o Claude escreveu os schemas do T2 em `src/tracker/schemas.py`.
+**Exceção (2026-12-28):** a pedido do usuário, o Claude escreveu os schemas, os prompts e os grafos do dia e da
+história do T2 (`schemas.py`, `prompts.py`, `graph.py`). O grafo de conversa (TopicSpec) continua com o usuário.
 
 ## Validação de entregas
 
@@ -54,8 +55,9 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   corretor `tracker.golden.novelty_score`. `NOVELTY_PROMPT` v1 congelado: holdout 9/9,
   escondidas 0/4 (`docs/agente/novidade.md`).
   Resumo: `SUMMARY_PROMPT` v3 congelado, verificador `tracker.golden.summary_check` (holdout 4/4 sem problema).
+  Grafos do dia e da história prontos (`tracker.graph`, `python -m tracker.daily`); crítico ainda não medido.
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 89 testes.
+- 98 testes.
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 

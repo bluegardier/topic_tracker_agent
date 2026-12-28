@@ -190,7 +190,7 @@ que tem 200 caracteres e sairia copiada errada. O código troca o número pela c
 citada. Se o resumo diz "lança em 2027" e o trecho não fala de data, a conferência acusa. Esse é o sinal mais
 confiável que o crítico vai ter, porque não depende da opinião do LLM.
 
-### Passo 6: o crítico — você
+### Passo 6: o crítico — Claude, a pedido (pronto: `CRITIC_PROMPT` em `src/tracker/prompts.py`)
 
 **O que faz:** lê a notícia pronta, o resultado da conferência e a linha do tempo, e dá um parecer (`Critique`).
 Se reprovar, a notícia volta para ser corrigida. O contador `rounds` limita esse vaivém (por exemplo, a 2 voltas),
@@ -203,9 +203,18 @@ porque cada volta é uma chamada de LLM a mais.
 **Como saber que está bom:** rodar o gabarito **com e sem** o crítico e comparar acertos, custo e tempo. Se ele não
 melhorar o resultado, fica desligado. Essa decisão precisa ser registrada.
 
-### Passo 7: o grafo — você
+**Como ficou (2026-12-28):** o crítico começa pelos sinais em código (`tracker.summary_rules`: número inventado,
+rumor sem sinal, tamanho, idioma, acento, opinião). Se eles reprovam, o LLM crítico nem é chamado. Se passam, o LLM
+confere o que código não vê: afirmação fora dos fatos, rumor como confirmado, update sem dizer o que mudou,
+exagero e importância fora da regra. Duas reprovações seguidas (`MAX_ROUNDS = 2`) levam ao **resumo seguro**, montado
+em código só com os textos dos fatos: a notícia nunca é escondida por causa do texto. `--no-critic` desliga só o
+LLM crítico, para a comparação. Ainda não medido.
 
-**O que faz:** liga os passos 2 a 6. Uma execução por história, todas ao mesmo tempo.
+### Passo 7: o grafo — Claude, a pedido (pronto: `src/tracker/graph.py`)
+
+**O que faz:** liga os passos 2 a 6. Uma execução por história, todas ao mesmo tempo. Para rodar um dia:
+`uv run python -m tracker.daily --topic divinity --day 2026-12-14` (sem gravar; `--save` grava). Em 14/12: 3
+histórias em 4,4 s, a PAX East entregue e duas fora do tópico (Zelda, Dungeons of DUSK) ocultas.
 
 ### Passo 8: gravar e rastrear — Claude (a tabela) e você (a chamada)
 
@@ -223,20 +232,27 @@ uma história, que um repórter vai preenchendo. O **`Send`** é o editor entreg
 mesmo tempo.
 
 ```
-quadro do dia (DayState)
-   │  Send: uma ficha (StoryState) por história, todas ao mesmo tempo
+grafo do dia (DayState):  START -> load_day -> Send: process_story × N (paralelo, até 4) -> save_day -> END
+
+grafo da história (StoryState):
+triagem ── fora do tópico ──> hidden "fora_do_topico"
+   │    └─ misc ───────────> hidden "misc"
    ▼
-triagem ── fora do tópico ou misc ──> deixa na caixa hidden
-   │ do tópico
-   ▼
-novidade ── repeat ──> deixa na caixa hidden
+novidade ── repeat ──> hidden "repeat"
    │ new ou update
    ▼
-resumo ──> conferência de fontes ──> crítico ── reprovou e rounds < limite ──> volta para o resumo
-   │ aprovou (ou bateu o limite)
+conferência de fontes (código) ── nenhum fato com prova ──> hidden "reprovado"
+   │ descarta só os fatos sem prova
    ▼
-deixa o StoryUpdate na caixa updates
+resumo ──> crítico (regras em código; depois LLM) ── reprovou e rounds < 2 ──> volta para o resumo
+   │ aprovou                                    └─ reprovou e rounds = 2 ──> resumo seguro (código)
+   ▼
+StoryUpdate na caixa updates (uma falha técnica vai para hidden "erro" e para errors)
 ```
+
+**Mudança em relação ao desenho inicial:** a conferência de fontes veio para **antes** do resumo. Um trecho errado
+não se conserta reescrevendo a manchete; então o fato sem prova sai antes, o resumo só recebe fatos com prova e o
+crítico só precisa olhar o texto.
 
 Quando várias histórias terminam quase juntas, cada uma deixa seu resultado na caixa. O `operator.add` no
 `DayState` é a regra da caixa: **acrescentar**, nunca trocar. Sem ele, o resultado de cada história substituiria o
@@ -249,8 +265,8 @@ Como a ficha de uma história vai sendo preenchida (PAX East):
 | início | `topic_spec`, `story` (o JSON acima); o resto vazio, `rounds = 0` |
 | triagem | `triage = {relevant: true, category: "oficial", ...}` |
 | novidade | `novelty = {label: "new", new_facts: [3 fatos]}` |
-| resumo | `draft = StoryUpdate(...)` |
 | conferência | `grounding_errors = []` (todos os trechos existem) |
+| resumo | `draft = StoryUpdate(...)` |
 | crítico | `critique = {approved: true}`, `rounds = 1` |
 | fim | devolve `{"updates": [draft]}` para o quadro do dia |
 

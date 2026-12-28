@@ -33,7 +33,8 @@ NoveltyLabel = Literal["new", "update", "repeat"]
 FactStatus = Literal["confirmado", "rumor"]
 Importance = Literal["alta", "media", "baixa"]
 # Por que uma história não foi entregue (vira a linha "N notícias ocultas").
-HiddenReason = Literal["fora_do_topico", "misc", "repeat", "reprovado"]
+# reprovado = nenhum fato novo com prova (a conferência de fontes descartou todos); erro = falha técnica na história.
+HiddenReason = Literal["fora_do_topico", "misc", "repeat", "reprovado", "erro"]
 
 
 # ---------------------------------------------------------------- ficha do tópico (grafo de criação)
@@ -147,6 +148,7 @@ class StoryState(TypedDict):
     grounding_errors: list[str]           # preenchido pela conferência de fontes (código)
     critique: Critique | None             # preenchido pelo crítico
     rounds: int                           # quantas vezes o crítico já avaliou; para o vaivém não ser infinito
+    hidden_reason: HiddenReason | None    # preenchido quando a história sai do caminho (não é entregue)
 
 
 class DayState(TypedDict):
@@ -161,3 +163,4 @@ class DayState(TypedDict):
     stories: list[dict]
     updates: Annotated[list[StoryUpdate], operator.add]
     hidden: Annotated[list[HiddenReason], operator.add]
+    errors: Annotated[list[str], operator.add]   # falhas técnicas, uma por história (a história vai para hidden "erro")

@@ -61,22 +61,22 @@ def quote_in(quote: str, haystack: str) -> bool:
     return True
 
 
+def fact_problem(fact: NewFact, articles: list[dict]) -> str | None:
+    """O problema de um fato, ou None se o trecho está no artigo citado."""
+    art = resolve_source(fact.source, articles)
+    if art is None:
+        return f"cita o artigo {fact.source!r}, que não existe nesta história"
+    if len(normalize(fact.quote)) < 12:
+        return f"trecho curto demais para provar alguma coisa ({fact.quote!r})"
+    if not quote_in(fact.quote, f"{art.get('title') or ''}\n{art.get('text') or ''}"):
+        where = "no artigo" if art.get("text") else "na manchete (o artigo não tem texto)"
+        return f"trecho não está {where} {art.get('n', fact.source)}: {fact.quote[:80]!r}"
+    return None
+
+
 def check_facts(facts: list[NewFact], articles: list[dict]) -> list[str]:
     """Um erro por fato sem prova. Lista vazia = todos os fatos têm trecho no artigo citado."""
-    errors = []
-    for i, f in enumerate(facts, start=1):
-        art = resolve_source(f.source, articles)
-        if art is None:
-            errors.append(f"fato {i}: cita o artigo {f.source!r}, que não existe nesta história")
-            continue
-        n = art.get("n", f.source)
-        if len(normalize(f.quote)) < 12:
-            errors.append(f"fato {i}: trecho curto demais para provar alguma coisa ({f.quote!r})")
-        elif not quote_in(f.quote, f"{art.get('title') or ''}\n{art.get('text') or ''}"):
-            where = "no artigo" if art.get("text") else "na manchete (o artigo não tem texto)"
-            errors.append(f"fato {i}: trecho não está {where} {n}: {f.quote[:80]!r}")
-    return errors
-
+    return [f"fato {i}: {p}" for i, f in enumerate(facts, start=1) if (p := fact_problem(f, articles))]
 
 def fact_confidence(facts: list[NewFact], articles: list[dict], grounding_errors: list[str] | None = None) -> float:
     """Confiança da notícia, calculada (não pedida ao LLM): média por fato, menos uma penalidade por fato sem prova.

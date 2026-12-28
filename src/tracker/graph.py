@@ -1,22 +1,311 @@
-from dotenv import load_dotenv 
-from langsmith import traceable 
-from langchain_core.messages import HumanMessage, SystemMessage
-from langgraph.graph import StateGraph, START, END 
-from langchain_google_genai import ChatGoogleGenerativeAI
-from tracker.schemas import Triage
+"""Grafos do T2: o do dia (um tópico, um dia) e o da história (uma história, passo a passo).
 
+Analogia: o grafo do dia é o editor-chefe; ele distribui uma ficha por história (`Send`) e junta o que volta. O grafo
+da história é o repórter com a ficha: triagem, novidade, conferência de fontes, resumo e crítico.
+
+    grafo do dia:      START -> load_day -> [process_story × N, em paralelo] -> save_day -> END
+    grafo da história: START -> triage -> novelty -> ground -> summarize -> critique -> END
+                       (com saídas para "ocultar" depois da triagem, da novidade e da conferência)
+
+Escrito pelo Claude a pedido do usuário (2026-12-28). Ordem diferente do desenho inicial do t2_entregavel: a
+conferência de fontes vem ANTES do resumo. Assim o resumo só recebe fatos com prova, e o crítico só precisa olhar o
+texto (um trecho errado não se conserta reescrevendo a manchete).
+
+Uso: `uv run python -m tracker.daily --topic divinity --day 2026-12-14` (sem gravar) ou com `--save`.
+"""
+
+import json
+import logging
+import textwrap
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date
+from typing import Any
+
+from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
+
+from tracker.grounding import fact_confidence, fact_problem, resolve_source
+from tracker.prompts import (
+    CRITIC_PROMPT,
+    NOVELTY_PROMPT,
+    REVISION_PROMPT,
+    SUMMARY_PROMPT,
+    SYSTEM_PROMPT,
+    TRIAGE_PROMPT,
+    critic_inputs,
+    novelty_inputs,
+    summary_inputs,
+    triage_inputs,
+)
+from tracker.schemas import Critique, DayState, Novelty, StoryState, StoryUpdate, Summary, TopicSpec, Triage
+from tracker.summary_rules import check as summary_rules
 
 load_dotenv()
+log = logging.getLogger(__name__)
 
 base_llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     timeout=60,
     max_retries=3,
-    temperature=0
-    )
-
+    temperature=0,
+)
 
 triage_llm = base_llm.with_structured_output(Triage)
 
+# Quantas vezes o crítico avalia no máximo. Com 2: avalia, reprova, o redator reescreve, avalia de novo. Se reprovar
+# de novo, entra o resumo seguro (montado em código só com os textos dos fatos), em vez de esconder a notícia.
+MAX_ROUNDS = 2
+# Quantas histórias do dia rodam ao mesmo tempo (cada uma faz de 2 a 5 chamadas de LLM).
+MAX_CONCURRENCY = 4
 
-    
+
+@dataclass
+class Llms:
+    """Os quatro LLMs do grafo. Nos testes, entram objetos falsos com `ainvoke`."""
+
+    triage: Any
+    novelty: Any
+    summary: Any
+    critic: Any
+
+
+def default_llms() -> Llms:
+    return Llms(
+        triage=triage_llm,
+        novelty=base_llm.with_structured_output(Novelty),
+        summary=base_llm.with_structured_output(Summary),
+        critic=base_llm.with_structured_output(Critique),
+    )
+
+
+def new_story_state(spec: TopicSpec, story: dict) -> StoryState:
+    return StoryState(topic_spec=spec, story=story, triage=None, novelty=None, draft=None, grounding_errors=[],
+                      critique=None, rounds=0, hidden_reason=None)
+
+
+def build_update(story: dict, triage: Triage, novelty: Novelty, summary: Summary,
+                 grounding_errors: list[str]) -> StoryUpdate:
+    """Monta a notícia: o LLM escreveu só manchete, resumo e importância; o resto vem dos passos anteriores."""
+    articles = story["articles"]
+    facts = [f.model_copy(update={"source": resolve_source(f.source, articles)["key"]}) for f in novelty.new_facts]
+    return StoryUpdate(
+        story_id=story["story_id"],
+        headline=summary.headline,
+        summary=summary.summary,
+        new_facts=facts,
+        sources=list(dict.fromkeys(f.source for f in facts)),
+        category=triage.category,
+        novelty=novelty.label,
+        importance=summary.importance,
+        confidence=fact_confidence(facts, articles, grounding_errors),
+    )
+
+
+def safe_update(draft: StoryUpdate) -> StoryUpdate:
+    """Resumo seguro, sem LLM: os próprios textos dos fatos (todos com prova). Usado quando o crítico reprova até o
+    limite. Esconder a notícia seria o pior erro; entregar texto reprovado, também."""
+    texts = [f.text for f in draft.new_facts]
+    return draft.model_copy(update={"headline": textwrap.shorten(texts[0], 110, placeholder="..."),
+                                    "summary": " ".join(texts[:3])})
+
+
+# ---------------------------------------------------------------- grafo da história
+
+def build_story_graph(llms: Llms | None = None, critic: bool = True):
+    """`critic=False` desliga só o crítico LLM; as regras em código continuam (é a comparação "com × sem crítico")."""
+    llms = llms or default_llms()
+
+    async def triage(state: StoryState) -> dict:
+        prompt = TRIAGE_PROMPT.format(**triage_inputs(state["topic_spec"], state["story"]["articles"]))
+        return {"triage": await llms.triage.ainvoke([SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)])}
+
+    def after_triage(state: StoryState) -> str:
+        if not state["triage"].relevant:
+            return "hide_off_topic"
+        if state["triage"].category == "misc":
+            return "hide_misc"
+        return "novelty"
+
+    async def novelty(state: StoryState) -> dict:
+        prompt = NOVELTY_PROMPT.format(**novelty_inputs(state["topic_spec"], state["story"]))
+        return {"novelty": await llms.novelty.ainvoke([SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)])}
+
+    def after_novelty(state: StoryState) -> str:
+        return "hide_repeat" if state["novelty"].label == "repeat" else "ground"
+
+    def ground(state: StoryState) -> dict:
+        """Conferência de fontes (código): fica só o fato cujo trecho está na matéria citada."""
+        kept, errors = [], []
+        for i, fact in enumerate(state["novelty"].new_facts, start=1):
+            problem = fact_problem(fact, state["story"]["articles"])
+            if problem:
+                errors.append(f"fato {i}: {problem}")
+            else:
+                kept.append(fact)
+        if errors:
+            log.info("história %s: %d fato(s) sem prova descartado(s)", state["story"]["story_id"], len(errors))
+        return {"novelty": state["novelty"].model_copy(update={"new_facts": kept}), "grounding_errors": errors}
+
+    def after_ground(state: StoryState) -> str:
+        return "summarize" if state["novelty"].new_facts else "hide_unproven"
+
+    async def summarize(state: StoryState) -> dict:
+        nov, tri = state["novelty"], state["triage"]
+        prompt = SUMMARY_PROMPT.format(**summary_inputs(state["topic_spec"], nov.label, nov.new_facts, tri.category))
+        messages = [SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)]
+        previous, critique = state.get("draft"), state.get("critique")
+        if previous and critique and not critique.approved:  # segunda volta: a versão anterior e o que corrigir
+            messages += [
+                AIMessage(json.dumps({"headline": previous.headline, "summary": previous.summary,
+                                      "importance": previous.importance}, ensure_ascii=False)),
+                HumanMessage(REVISION_PROMPT.format(problems="\n".join(f"- {p}" for p in critique.problems))),
+            ]
+        summary = await llms.summary.ainvoke(messages)
+        return {"draft": build_update(state["story"], tri, nov, summary, state["grounding_errors"])}
+
+    async def critique(state: StoryState) -> dict:
+        """Sinais externos primeiro: as regras em código. O crítico LLM só é chamado se elas passarem."""
+        draft, rounds = state["draft"], state["rounds"] + 1
+        facts = [f.model_dump() for f in draft.new_facts]
+        problems = summary_rules({"headline": draft.headline, "summary": draft.summary}, facts)
+        if problems:
+            return {"critique": Critique(approved=False, problems=problems), "rounds": rounds}
+        if not critic:
+            return {"critique": Critique(approved=True), "rounds": rounds}
+        prompt = CRITIC_PROMPT.format(**critic_inputs(state["topic_spec"], draft))
+        result = await llms.critic.ainvoke([SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)])
+        return {"critique": result, "rounds": rounds}
+
+    def after_critique(state: StoryState) -> str:
+        if state["critique"].approved:
+            return END
+        return "summarize" if state["rounds"] < MAX_ROUNDS else "fallback"
+
+    def fallback(state: StoryState) -> dict:
+        log.info("história %s: crítico reprovou %d vezes, resumo seguro", state["story"]["story_id"], state["rounds"])
+        return {"draft": safe_update(state["draft"])}
+
+    def hide(reason: str) -> Callable[[StoryState], dict]:
+        return lambda state: {"hidden_reason": reason}
+
+    g = StateGraph(StoryState)
+    g.add_node("triage", triage)
+    g.add_node("novelty", novelty)
+    g.add_node("ground", ground)
+    g.add_node("summarize", summarize)
+    g.add_node("critique", critique)
+    g.add_node("fallback", fallback)
+    hides = {"hide_off_topic": "fora_do_topico", "hide_misc": "misc", "hide_repeat": "repeat",
+             "hide_unproven": "reprovado"}
+    for node, reason in hides.items():
+        g.add_node(node, hide(reason))
+        g.add_edge(node, END)
+    g.add_edge(START, "triage")
+    g.add_conditional_edges("triage", after_triage, ["novelty", "hide_off_topic", "hide_misc"])
+    g.add_conditional_edges("novelty", after_novelty, ["ground", "hide_repeat"])
+    g.add_conditional_edges("ground", after_ground, ["summarize", "hide_unproven"])
+    g.add_edge("summarize", "critique")
+    g.add_conditional_edges("critique", after_critique, [END, "summarize", "fallback"])
+    g.add_edge("fallback", END)
+    return g.compile(name="story")
+
+
+# ---------------------------------------------------------------- grafo do dia
+
+Loader = Callable[[TopicSpec, date, RunnableConfig], list[dict]]
+
+
+def db_loader(spec: TopicSpec, day: date, config: RunnableConfig) -> list[dict]:
+    """Histórias do dia, do banco. Precisa de `conn_ro` (agent_ro) e, para a linha do tempo, `conn_rw` (agent_rw)."""
+    from tracker.story_input import stories_of_day, story_input, topic_timeline
+
+    cfg = config.get("configurable", {})
+    conn, rw = cfg["conn_ro"], cfg.get("conn_rw")
+    timeline = topic_timeline(rw, spec.slug, day) if rw is not None else []
+    return [story_input(conn, sid, day, timeline=timeline) for sid in stories_of_day(conn, spec.slug, day)]
+
+
+def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loader = db_loader):
+    story_graph = build_story_graph(llms, critic)
+
+    def load_day(state: DayState, config: RunnableConfig) -> dict:
+        stories = loader(state["topic_spec"], state["day"], config)
+        log.info("%s %s: %d histórias", state["topic_spec"].slug, state["day"], len(stories))
+        return {"stories": stories}
+
+    def fan_out(state: DayState):
+        if not state["stories"]:
+            return "save_day"
+        return [Send("process_story", new_story_state(state["topic_spec"], s)) for s in state["stories"]]
+
+    async def process_story(state: StoryState, config: RunnableConfig) -> dict:
+        """Roda o grafo da história e devolve ao quadro do dia só o resultado (as caixas updates/hidden)."""
+        story_id = state["story"]["story_id"]
+        try:
+            out = await story_graph.ainvoke(state, config)
+        except Exception as e:  # uma história com falha não derruba o dia: vai para hidden "erro" e para errors
+            log.exception("história %s falhou", story_id)
+            return {"hidden": ["erro"], "errors": [f"história {story_id}: {type(e).__name__}: {e}"[:300]]}
+        if out.get("hidden_reason"):
+            return {"hidden": [out["hidden_reason"]]}
+        return {"updates": [out["draft"]]}
+
+    def save_day(state: DayState, config: RunnableConfig) -> dict:
+        """Grava as entregas numa transação só, no fim (um escritor, sem disputa pela conexão)."""
+        cfg = config.get("configurable", {})
+        if not cfg.get("save"):
+            return {}
+        from tracker.delivery import save_delivery
+
+        rw = cfg["conn_rw"]
+        articles = {s["story_id"]: s["articles"] for s in state["stories"]}
+        for update in state["updates"]:
+            save_delivery(rw, state["topic_spec"].slug, state["day"], update, articles[update.story_id],
+                          prompt_version=cfg.get("prompt_version"))
+        rw.commit()
+        log.info("gravadas %d entregas", len(state["updates"]))
+        return {}
+
+    g = StateGraph(DayState)
+    g.add_node("load_day", load_day)
+    g.add_node("process_story", process_story)
+    g.add_node("save_day", save_day)
+    g.add_edge(START, "load_day")
+    g.add_conditional_edges("load_day", fan_out, ["process_story", "save_day"])
+    g.add_edge("process_story", "save_day")
+    g.add_edge("save_day", END)
+    return g.compile(name="day")
+
+
+def new_day_state(spec: TopicSpec, day: date) -> DayState:
+    return DayState(topic_spec=spec, day=day, stories=[], updates=[], hidden=[], errors=[])
+
+
+HIDDEN_NAMES = {"fora_do_topico": "fora do tópico", "misc": "misc", "repeat": "repetidas",
+                "reprovado": "sem fato com prova", "erro": "com erro"}
+
+
+def render_digest(state: DayState) -> str:
+    """O que o usuário lê: as notícias do dia, da mais importante para a menos, e a linha das ocultas."""
+    names = {a["key"]: a.get("source") or "?" for s in state["stories"] for a in s["articles"]}
+    order = {"alta": 0, "media": 1, "baixa": 2}
+    updates = sorted(state["updates"], key=lambda u: order[u.importance])
+    hidden = Counter(state["hidden"])
+    hidden_line = ": " + ", ".join(f"{n} {HIDDEN_NAMES[r]}" for r, n in hidden.most_common()) if hidden else ""
+    lines = [f"{state['topic_spec'].name} — {state['day']}",
+             f"{len(updates)} notícia(s); {sum(hidden.values())} oculta(s){hidden_line}", ""]
+    for u in updates:
+        tag = "nova" if u.novelty == "new" else "atualização"
+        lines.append(f"• {u.headline}  [{tag}, {u.category}, importância {u.importance}, confiança {u.confidence:.2f}]")
+        lines.append(f"  {u.summary}")
+        lines.append("  Fontes: " + ", ".join(dict.fromkeys(names.get(k, k) for k in u.sources)))
+        lines.append("")
+    if state.get("errors"):
+        lines += ["Erros:", *(f"- {e}" for e in state["errors"])]
+    return "\n".join(lines).rstrip()

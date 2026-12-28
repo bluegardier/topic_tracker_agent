@@ -383,3 +383,81 @@ def triage_inputs(spec: TopicSpec, articles: list[dict]) -> dict[str, str]:
         "interests": _join(spec.interests),
         "articles": render_articles(articles),
     }
+
+
+# Passo 6 do T2 (reflection). Escrito pelo Claude a pedido do usuário (2026-12-28). O crítico só é chamado depois
+# que as regras em código (tracker.summary_rules) passaram: ele cuida do que código não vê. Lacunas, preenchidas por
+# `critic_inputs`: {topic_name}, {category}, {label}, {importance}, {headline}, {summary}, {facts}.
+CRITIC_PROMPT = """\
+Tarefa: revisar uma notícia antes de ela ser entregue ao leitor.
+
+Você recebe a notícia escrita (manchete, resumo e importância) e os fatos que a sustentam. Os fatos já foram \
+conferidos contra as matérias: trate-os como verdadeiros. Revise só o texto da notícia, comparando com os fatos.
+
+## Reprove (approved = false) quando
+
+1. A manchete ou o resumo afirmam algo que não está nos fatos: data, número, nome, motivo, consequência ou contexto.
+2. Um fato rumor aparece como confirmado, ou um fato confirmado aparece como rumor.
+3. O rótulo é update e o texto não deixa claro o que mudou.
+4. A manchete promete mais do que os fatos dizem (exagero, sensacionalismo).
+5. A importância não segue as regras:
+   - alta: muda os planos de quem acompanha (data de lançamento ou estreia, adiamento, cancelamento, primeira \
+apresentação, nova temporada, confirmação ou negação de um rumor importante);
+   - media: novidade concreta, mas menor (personagem, evento, patch, participante, trailer);
+   - baixa: detalhe, rumor fraco, curiosidade.
+
+## Não reprove
+
+- por estilo, escolha de palavras ou algo que você escreveria diferente;
+- por um fato que ficou de fora do resumo (o resumo pode escolher os mais importantes).
+
+Se nada da lista de reprovação acontece, responda approved = true e problems vazio.
+
+Cada problema numa frase que diga o que corrigir. Exemplo: "A manchete diz que o modo cooperativo foi confirmado, \
+mas o fato é rumor: use 'pode ter'."
+
+## Exemplos (tópico inventado; não use estes fatos)
+
+1. Fatos: "Lumen Saga pode ter modo cooperativo, segundo um insider" (rumor).
+   Manchete: "Lumen Saga terá modo cooperativo". Resposta: reprova, rumor escrito como confirmado.
+2. Fatos: "Lançamento em 12 de março" (confirmado).
+   Resumo: "Lumen Saga chega em 12 de março, mais cedo do que se esperava." Resposta: reprova, "mais cedo do que se \
+esperava" não está nos fatos.
+3. Fatos: "O evento de inverno volta ao jogo nesta semana" (confirmado). Importância: alta.
+   Resposta: reprova, evento que volta é media.
+4. Fatos: "Lançamento adiado de 12 de março para 9 de abril" (confirmado). Rótulo: update.
+   Manchete: "Lumen Saga é adiado para 9 de abril". Importância: alta. Resposta: aprova.
+
+## A notícia
+
+- Tópico: {topic_name}
+- Categoria: {category}
+- Rótulo: {label}
+- Importância: {importance}
+- Manchete: {headline}
+- Resumo: {summary}
+
+Fatos:
+{facts}
+"""
+
+# Quando o crítico reprova, o redator recebe a própria versão anterior e os problemas, e reescreve.
+REVISION_PROMPT = """\
+O revisor encontrou estes problemas na sua versão anterior:
+{problems}
+
+Reescreva a notícia corrigindo esses problemas. Todas as regras da tarefa continuam valendo: use só os fatos da lista.
+"""
+
+
+def critic_inputs(spec: TopicSpec, update) -> dict[str, str]:
+    """Valores das lacunas do `CRITIC_PROMPT`. `update`: o StoryUpdate (rascunho) a revisar."""
+    return {
+        "topic_name": spec.name,
+        "category": update.category,
+        "label": update.novelty,
+        "importance": update.importance,
+        "headline": update.headline,
+        "summary": update.summary,
+        "facts": render_facts(update.new_facts),
+    }
