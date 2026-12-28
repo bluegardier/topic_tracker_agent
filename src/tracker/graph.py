@@ -3,7 +3,7 @@ from langsmith import traceable
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END 
 from langchain_google_genai import ChatGoogleGenerativeAI
-import psycopg
+from tracker.schemas import Triage
 
 
 load_dotenv()
@@ -16,10 +16,7 @@ base_llm = ChatGoogleGenerativeAI(
     )
 
 
-agent_llm = base_llm.bind_tools(TOOLS)
-triage_llm = base_llm.with_structured_output()
+triage_llm = base_llm.with_structured_output(Triage)
 
 
-def greeting_node(state: State) -> dict:
-    pass
     
