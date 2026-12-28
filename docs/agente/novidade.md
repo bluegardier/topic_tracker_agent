@@ -92,3 +92,34 @@ escondidas 4/4). A conferência de fontes acusou 1 fato no holdout por uma aspa 
   do Traitors (temporada 5 UK × US: data, elenco em ondas, trailer, prêmio).
 - **Rotulado por uma pessoa (o Claude).** A fronteira entre fato principal e secundário é a parte mais subjetiva.
   Na dúvida, o fato foi para secundário.
+
+## Primeira rodada real em série (Divinity, 28/11 a 26/12, gravando; 2026-12-28)
+
+29 dias, 9 notícias entregues, 0 erros, de 1 a 6 s por dia. Aqui a linha do tempo é a do **próprio sistema**, não a
+do gabarito (sem *teacher forcing*). Isso mostrou um erro que o gabarito não mede: **fatos que faltam**.
+
+| Dia | Fatos principais no gabarito | Fatos entregues | Consequência |
+|---|---|---|---|
+| 03/12 (entrevista Most Wanted) | 9 | 5 (1 descartado pela conferência) | o co-op chegou como "atualização" em 10/12 |
+| 14/12 (PAX East) | 8 | 1 (só a data) | 90 minutos, sessões fechadas e "superar BG3" chegaram como "atualização" em 21/12; "plateia influencia", "transmissão ao vivo" e "não apareceu no TGA" nunca chegaram |
+
+Analogia: o repórter anota só a manchete da coletiva. Na semana seguinte, outro jornal repete o resto, e ele publica
+como se fosse novidade. Ou seja, um fato a menos hoje vira uma **repetida entregue** amanhã (erro menor) ou uma
+**notícia escondida** de vez (erro pior, no nível do fato).
+
+**Por que o gabarito não pegou:** o corretor mede o rótulo (new/update/repeat) e se cada fato tem prova, mas não
+quantos dos fatos principais foram extraídos (*recall* de fatos). E, como a linha do tempo do gabarito já tem todos
+os fatos, um fato faltando no dia 14 nunca volta como "atualização" no dia 21.
+
+**O que fazer (a decidir):**
+1. Métrica nova no corretor: recall dos fatos principais (`major = true`) por caso, casando fato entregue com fato
+   do gabarito (LLM juiz com saída `{fato_gabarito: fato_entregue | null}` ou conferência manual).
+2. Só então mexer no prompt (v2 da novidade, só no dev), por exemplo pedindo "todos os fatos principais, um por
+   item". Suspeita também da entrada: a história do dia 14 tem 36 matérias e o grafo lê no máximo 15, com 1.500
+   caracteres cada.
+3. Avaliação em série (rodar os dias em ordem com a própria linha do tempo) como segundo teste, além do caso a caso.
+
+Outros achados da série:
+- triagem: rumor do TGA (06/12) saiu como `bastidores` e a especulação de fãs (15/12) como `oficial`; os dois são
+  `rumor`. Os fatos vieram com `status = rumor`, então o texto sinalizou certo;
+- importância: entrevista (03/12) saiu `alta`, a regra diz `media`; o crítico aprovou.
