@@ -108,3 +108,20 @@ def test_bootstrap_runs_ingest_then_day_graph(db_available):
                           day_runner=day_runner, metadata={"job_id": 9})
     assert calls["ingest"] == ("divinity", date(2026, 12, 7), DAY) and calls["day"][2] == {"metadata": {"job_id": 9}}
     assert steps == ["coleta", "grafo_do_dia", "grafo_do_dia"] and out["grafo_do_dia"]["entregues"] == 1
+
+
+def test_feedback_export_builds_candidate_cases(conn):
+    import tomllib
+
+    from tracker.golden.feedback_export import candidates, to_toml
+
+    delivery_id, _ = delivery(conn)
+    add_feedback(conn, delivery_id, "util")
+    add_feedback(conn, delivery_id, "repetida", note='já veio "ontem"')
+    add_feedback(conn, delivery_id, "categoria_errada", category_suggested="rumor")
+    mine = [c for c in candidates(conn) if c["delivery_id"] == delivery_id]
+    assert [c["feedback"] for c in mine] == ["repetida", "categoria_errada"]  # útil não vira caso
+    assert mine[0]["suggested_novelty"] == "repeat" and mine[1]["suggested_category"] == "rumor"
+    assert mine[0]["articles"] and mine[0]["articles"][0].startswith(("gn:", "url:"))
+    parsed = tomllib.loads(to_toml(mine))["case"]
+    assert parsed[0]["note"] == 'já veio "ontem"' and parsed[1]["golden"] == "triagem"

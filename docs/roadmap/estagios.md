@@ -168,6 +168,23 @@ com Pydantic na entrada; versionamento de API.
 
 **Pronto quando:** criar um tópico, confirmar a ficha, ver a linha do tempo e dar feedback pela web, tudo com trace.
 
+**Fechamento (2026-12-29):** construído pelo Claude, a pedido. API em `docs/api/rotas.md`, front em
+`docs/web/front.md`, fila em `docs/infra/fila_tarefas.md`.
+- Ponta a ponta real com "Hollow Knight Silksong", 7 dias, pelas rotas que a página usa:
+  - conversa de 2 voltas até a ficha, `s`, `202`, tarefa `done` em ~10 min (274 artigos, 56 histórias);
+  - linha do tempo com a expansão Steelslayer (26/12), feedback `util` e `categoria_errada`, resumo do dia com
+    ocultas, `PATCH active=false`, `DELETE` com confirmação;
+  - o tópico de teste foi apagado no fim.
+- O ponta a ponta achou um bug que os testes não pegam: `PATCH` lia `agent.*` com `ingestor_rw`. Os testes usam a
+  conexão admin.
+- Feedback vira caso candidato: `uv run python -m tracker.golden.feedback_export` grava
+  `data/golden/feedback_candidatos.toml` (fora do git), para revisar e levar ao `evals/t2/`.
+- Dívidas aceitas:
+  - trace: com a cota do LangSmith esgotada, vale o log com `X-Request-ID`;
+  - o front foi conferido por build (`tsc`) e servido pela API, mas não clicado num navegador;
+  - fila de uma tarefa por vez, sem prazo nem cancelamento (T4);
+  - testes da API não validam privilégio dos papéis.
+
 ## T4: Rodar sozinho todo dia (nível 4)
 
 **Em uma frase:** o sistema coleta, agrupa, analisa e manda o e-mail sem você rodar nada.
