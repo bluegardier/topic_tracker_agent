@@ -23,6 +23,22 @@ Os dois se completam: no T4 o worker pega um tópico da fila e, dentro dele, bai
 | Agente (T2), 1 a 3 chamadas de LLM por história | ~1–3 s por chamada, uma história por vez | histórias em paralelo (`Send` do LangGraph, `ainvoke`) | alto: um dia com 50 histórias passa de minutos para segundos |
 | API (T3) | — | endpoint `async` não trava o servidor enquanto espera o LLM | necessário para vários usuários |
 
+## Medido no T2 (2026-12-29)
+
+`uv run python -m tracker.golden.day_bench timing`. O grafo do dia inteiro roda sem gravar, com `max_concurrency` 1
+e 4.
+
+| Dia | Histórias | 1 por vez | 4 ao mesmo tempo | 429/5xx |
+|---|---|---|---|---|
+| Divinity 09/12 | 5 | 7,6 s | 4,4 s | 0 |
+| Divinity 21/12 | 6 | 8,0 s | 4,0 s | 0 |
+| Traitors 21/12 | 44 | 49,9 s | 12,4 s | 0 |
+| Traitors 22/12 | 36 | 37,9 s | 10,3 s | 0 |
+
+Em dia grande, o paralelo é 4× mais rápido, e nenhum erro de limite de requisições aparece com 4 ao mesmo tempo. Em
+dia pequeno o ganho é menor, porque a história mais longa (triagem, novidade, resumo e crítico em sequência) dita o
+tempo. Se aparecer 429, o `RetryPolicy` dos nós espera e tenta de novo (`docs/agente/erros_grafo.md`).
+
 ## Cuidados
 
 - **Limite de taxa continua valendo:** o limitador do `core/http/ratelimit.py` ganha uma versão `async`, e a
