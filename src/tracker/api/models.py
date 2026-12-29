@@ -63,7 +63,7 @@ class JobOut(BaseModel):
     kind: str
     topic_id: int | None
     params: dict
-    status: Literal["queued", "running", "done", "failed"]
+    status: Literal["queued", "running", "done", "failed", "dead"]
     step: str | None
     progress: dict
     error: str | None
@@ -71,6 +71,7 @@ class JobOut(BaseModel):
     created_at: datetime
     started_at: datetime | None
     finished_at: datetime | None
+    not_before: datetime | None = None
 
 
 class FactOut(BaseModel):

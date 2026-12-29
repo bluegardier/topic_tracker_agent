@@ -22,8 +22,14 @@ export function JobsPage() {
           {data?.map((j) => (
             <tr key={j.job_id} className={j.status}>
               <td>{j.job_id}</td>
-              <td>{String(j.params.slug ?? "—")}</td>
-              <td>{j.status}</td>
+              <td>{String(j.params.slug ?? "—")} <span className="muted small">{j.kind === "daily_topic" ? "diária" : "novo tópico"}</span></td>
+              <td>
+                {j.status === "dead" ? "caixa de falhas" : j.status}
+                {j.attempts > 1 && <span className="muted small"> ({j.attempts} tentativas)</span>}
+                {j.status === "queued" && j.not_before && (
+                  <div className="muted small">tenta às {new Date(j.not_before).toLocaleTimeString("pt-BR")}</div>
+                )}
+              </td>
               <td>{j.step ?? "—"}</td>
               <td>{new Date(j.created_at).toLocaleString("pt-BR")}</td>
               <td className="error small">{j.error ?? ""}</td>

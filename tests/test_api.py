@@ -13,7 +13,7 @@ from core.db.settings import DbSettings
 from tracker import jobs
 from tracker.api.app import create_app
 from tracker.api.deps import ingest_conn, rw_conn
-from tracker.api.worker import run_one
+from tracker.worker import run_one
 from tracker.delivery import save_delivery
 from tracker.schemas import NewFact, SearchQuery, StoryUpdate, TopicSpec
 from tracker.topic_spec import save_spec
@@ -151,9 +151,10 @@ def test_worker_runs_job_records_steps_and_survives_failure(conn):
             raise RuntimeError("Google fora do ar")
 
     connect = lambda settings: nullcontext(conn)  # noqa: E731
-    assert run_one(None, pipeline, connect).status == "done"
-    failed = run_one(None, pipeline, connect)
-    assert failed.status == "failed" and "Google fora do ar" in failed.error
-    assert run_one(None, pipeline, connect) is None
+    runners = {"bootstrap_topic": lambda p, **kw: pipeline(p["slug"], days=p.get("days", 14), **kw)}
+    assert run_one(None, runners, connect).status == "done"
+    failed = run_one(None, runners, connect)
+    assert failed.status == "queued" and failed.not_before and "Google fora do ar" in failed.error  # nova tentativa
+    assert run_one(None, runners, connect) is None  # ainda esperando o not_before
     assert seen == [("a", 3, ok.job_id), ("b", 14, bad.job_id)]
     assert jobs.get(conn, ok.job_id).progress == {"coleta": {"google_news": 5}}

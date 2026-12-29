@@ -100,7 +100,7 @@ export interface Job {
   kind: string;
   topic_id: number | null;
   params: Record<string, unknown>;
-  status: "queued" | "running" | "done" | "failed";
+  status: "queued" | "running" | "done" | "failed" | "dead";
   step: string | null;
   progress: Record<string, unknown>;
   error: string | null;
@@ -108,6 +108,7 @@ export interface Job {
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
+  not_before: string | null;
 }
 
 export const api = {

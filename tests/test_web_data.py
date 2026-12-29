@@ -45,8 +45,9 @@ def test_job_queue_claim_fail_and_requeue(conn):
     assert got.status == "done" and set(got.progress) == {"coleta", "transform"} and got.params == {"days": 7}
     assert jobs.requeue_stale(conn) == 1  # b ficou "running" (a API caiu): volta para a fila
     assert jobs.get(conn, b.job_id).status == "queued"
-    jobs.fail(conn, jobs.claim_next(conn).job_id, "boom")
-    assert jobs.get(conn, b.job_id).status == "failed" and jobs.list_recent(conn, 2)[0].job_id == b.job_id
+    jobs.fail(conn, jobs.claim_next(conn).job_id, "boom")  # 2ª tentativa de b: volta para a fila, com espera (T4)
+    got = jobs.get(conn, b.job_id)
+    assert got.status == "queued" and got.not_before is not None and jobs.list_recent(conn, 2)[0].job_id == b.job_id
 
 
 def delivery(conn) -> tuple[int, int]:

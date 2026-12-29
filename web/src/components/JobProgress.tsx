@@ -12,7 +12,7 @@ export function JobProgress({ id, onDone }: { id: number; onDone?: (job: Job) =>
         const j = await api.job(id);
         if (stop) return;
         setJob(j);
-        if (j.status === "done" || j.status === "failed") return onDone?.(j);
+        if (j.status === "done" || j.status === "failed" || j.status === "dead") return onDone?.(j);
       } catch (e) {
         setError((e as Error).message);
       }
@@ -29,7 +29,11 @@ export function JobProgress({ id, onDone }: { id: number; onDone?: (job: Job) =>
   return (
     <div className={`job ${job.status}`}>
       <strong>Tarefa {job.job_id}</strong>: {job.status}
-      {job.step && job.status === "running" && <> — etapa: {job.step}</>}
+      {job.step && job.status === "running" && <> — última etapa concluída: {job.step}</>}
+      {job.status === "queued" && job.not_before && (
+        <> — nova tentativa às {new Date(job.not_before).toLocaleTimeString("pt-BR")}</>
+      )}
+      {job.status === "dead" && <> — desistiu depois de {job.attempts} tentativas</>}
       {steps.length > 0 && <p className="muted">feito: {steps.join(", ")}</p>}
       {job.error && <p className="error">{job.error}</p>}
     </div>

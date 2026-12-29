@@ -20,7 +20,6 @@ from fastapi.responses import FileResponse, JSONResponse
 from core.db.settings import DbSettings
 from tracker.api import routes_conversations, routes_misc, routes_topics
 from tracker.api.deps import require_key
-from tracker.api.worker import worker_loop
 
 log = logging.getLogger("tracker.api")
 WEB_DIST = Path(__file__).resolve().parents[3] / "web" / "dist"
@@ -45,8 +44,9 @@ def create_app(api_key: str | None = None, settings: DbSettings | None = None, l
             app.state.conversation = _conversation(llm, saver, taken, saver_ckpt)
         task = None
         if start_worker:
-            from tracker.pipeline import bootstrap_topic
-            task = asyncio.create_task(worker_loop(settings, pipeline or bootstrap_topic))
+            from tracker.worker import default_runners, worker_loop
+            # só o tópico recém-criado; a rodada diária é do agendador (tracker.scheduler)
+            task = asyncio.create_task(worker_loop(settings, default_runners(pipeline), ["bootstrap_topic"]))
         yield
         if task:
             task.cancel()

@@ -5,10 +5,15 @@
 
 Exemplo: a página aprova a ficha de "silksong" e enfileira `bootstrap_topic`; o worker roda, avisando cada etapa em
 `on_step("coleta", {...})`, e no fim a linha do tempo já tem as notícias de hoje.
+
+`daily_topic` (T4, agendador das 7h): coleta os dias pendentes (até `MAX_CATCHUP_DAYS` para trás) e roda o grafo de
+cada dia fechado, em ordem. Idempotente: dia com `agent.day_run` é pulado, então uma nova tentativa da tarefa só faz
+o que faltou.
 """
 
 import asyncio
 import logging
+import time
 from collections.abc import Callable
 from datetime import date, timedelta
 from typing import Any
@@ -35,13 +40,18 @@ def ingest_topic(conn: psycopg.Connection, topic: Topic, since: date, until: dat
                  force: bool = False, resolve_limit: int = 100, pages_limit: int = 500, embed: bool = True,
                  on_step: OnStep = _noop) -> dict[str, Any]:
     """Conexão ingestor_rw. Grava (commit) ao fim de cada etapa: uma falha no meio não perde o que já veio."""
-    out: dict[str, Any] = {}
+    out: dict[str, Any] = {"segundos": {}}
+    mark = time.perf_counter()
 
     def step(name: str, info: Any) -> None:
+        nonlocal mark
         out[name] = dict(info) if hasattr(info, "items") else info
         conn.commit()
-        log.info("%s: %s", name, out[name])
-        on_step(name, {name: out[name]})
+        now = time.perf_counter()
+        out["segundos"][name] = round(now - mark, 1)  # quanto a etapa levou (ex.: páginas por minuto no T4)
+        mark = now
+        log.info("%s (%.0f s): %s", name, out["segundos"][name], out[name])
+        on_step(name, {name: out[name], "segundos": out["segundos"]})
 
     step("coleta", collect(conn, topic, since, until, sources or DEFAULT_SOURCES, force=force))
     step("transform", transform(conn))
@@ -89,4 +99,53 @@ def bootstrap_topic(slug: str, days: int = 14, on_step: OnStep = _noop, today: d
     on_step("grafo_do_dia", {})
     out["grafo_do_dia"] = day_runner(slug, today, settings, config_extra={"metadata": metadata or {}})
     on_step("grafo_do_dia", {"grafo_do_dia": out["grafo_do_dia"]})
+    return out
+
+
+MAX_CATCHUP_DAYS = 7
+
+
+def pending_days(conn: psycopg.Connection, topic_id: int, run_date: date, max_days: int = MAX_CATCHUP_DAYS) -> list[date]:
+    """Dias fechados (até ontem, em UTC) que ainda não rodaram, do mais antigo ao mais novo, no máximo `max_days`.
+
+    Começa no dia seguinte ao último `day_run` (ou à última entrega, para tópicos de antes do T4). Ex.: rodada de
+    30/12, último dia rodado 26/12: [27/12, 28/12, 29/12]. Máquina desligada por 10 dias: só os 7 últimos.
+    """
+    last = conn.execute(
+        """SELECT greatest((SELECT max(day) FROM agent.day_run WHERE topic_id = %(t)s),
+                           (SELECT max(day) FROM agent.delivery WHERE topic_id = %(t)s))""", {"t": topic_id}).fetchone()[0]
+    yesterday = run_date - timedelta(days=1)
+    start = max(yesterday - timedelta(days=max_days - 1), last + timedelta(days=1) if last else date.min)
+    done = {r[0] for r in conn.execute("SELECT day FROM agent.day_run WHERE topic_id = %s AND day >= %s",
+                                       (topic_id, start))}
+    return [start + timedelta(days=i) for i in range((yesterday - start).days + 1) if start + timedelta(days=i) not in done]
+
+
+def daily_topic(slug: str, run_date: date | None = None, max_days: int = MAX_CATCHUP_DAYS, on_step: OnStep = _noop,
+                settings: DbSettings | None = None, ingest: Callable[..., dict] = ingest_topic,
+                day_runner: Callable[..., dict] = run_day, metadata: dict | None = None) -> dict[str, Any]:
+    """A rodada diária de um tópico: coleta os dias pendentes e roda o grafo de cada um, gravando.
+
+    O dia é UTC e fechado: às 7h de Brasília (10h UTC) o "ontem" já terminou, e a coleta dele fica completa.
+    """
+    settings = settings or DbSettings()
+    run_date = run_date or date.today()
+    with psycopg.connect(settings.conninfo("ingestor_rw")) as conn:
+        topic = get_topic(conn, slug)
+        with psycopg.connect(settings.conninfo("agent_rw")) as rw:
+            days = pending_days(rw, topic.topic_id, run_date, max_days)
+        on_step("dias", {"dias": [d.isoformat() for d in days]})
+        if not days:
+            return {"dias": []}
+        out = ingest(conn, topic, days[0], days[-1], on_step=on_step)
+    out["dias"] = {}
+    for day in days:
+        with psycopg.connect(settings.conninfo("agent_rw")) as rw:  # a tentativa anterior pode ter gravado o dia
+            if rw.execute("SELECT 1 FROM agent.day_run WHERE topic_id = %s AND day = %s",
+                          (topic.topic_id, day)).fetchone():
+                continue
+        started = time.perf_counter()
+        result = day_runner(slug, day, settings, config_extra={"metadata": {**(metadata or {}), "day": day.isoformat()}})
+        out["dias"][day.isoformat()] = result | {"segundos": round(time.perf_counter() - started, 1)}
+        on_step(f"dia {day.isoformat()}", {"dias_rodados": out["dias"]})
     return out
