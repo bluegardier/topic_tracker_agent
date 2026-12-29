@@ -93,3 +93,10 @@ def list_recent(conn: psycopg.Connection, limit: int = 20) -> list[Job]:
     rows = conn.execute(f"SELECT {COLUMNS} FROM agent.job ORDER BY created_at DESC, job_id DESC LIMIT %s",
                         (limit,)).fetchall()
     return [Job(*r) for r in rows]
+
+
+def find_by_param(conn: psycopg.Connection, key: str, value: str) -> Job | None:
+    """A tarefa mais recente com `params[key] = value` (ex.: a do conversation_id que criou o tópico)."""
+    row = conn.execute(f"SELECT {COLUMNS} FROM agent.job WHERE params ->> %s = %s ORDER BY job_id DESC LIMIT 1",
+                       (key, value)).fetchone()
+    return _job(row)

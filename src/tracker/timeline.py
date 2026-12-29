@@ -72,3 +72,21 @@ def day_digest(conn: psycopg.Connection, day: date) -> list[dict]:
     return [{"topic": slug, "topic_name": name, "run": runs.get(topic_id),
              "deliveries": sorted(by_topic.get(slug, []), key=lambda d: ORDER[d["importance"]])}
             for topic_id, slug, name in topics]
+
+
+def list_topics_view(conn: psycopg.Connection) -> list[dict]:
+    """Tópicos para a página: ficha, buscas, se está ativo, quantas entregas e a data da última."""
+    rows = conn.execute(
+        """
+        SELECT t.slug, t.name, t.active, t.entities, t.exclusions, t.interests, t.spec_approved_at IS NOT NULL,
+               coalesce((SELECT json_agg(json_build_object('edition', q.edition, 'term', q.term)
+                                         ORDER BY q.edition, q.term)
+                         FROM core.topic_query q WHERE q.topic_id = t.topic_id), '[]'::json),
+               (SELECT count(*) FROM agent.delivery d WHERE d.topic_id = t.topic_id),
+               (SELECT max(d.day) FROM agent.delivery d WHERE d.topic_id = t.topic_id)
+        FROM core.topic t ORDER BY t.slug
+        """
+    ).fetchall()
+    keys = ("slug", "name", "active", "entities", "exclusions", "interests", "spec_approved", "queries",
+            "deliveries", "last_delivery_day")
+    return [dict(zip(keys, r)) for r in rows]
