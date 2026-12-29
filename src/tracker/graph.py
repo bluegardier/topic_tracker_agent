@@ -347,13 +347,16 @@ def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loade
         cfg = config.get("configurable", {})
         if not cfg.get("save"):
             return {}
-        from tracker.delivery import save_delivery
+        from tracker.delivery import save_day_run, save_delivery
 
         rw = cfg["conn_rw"]
+        slug = state["topic_spec"].slug
         articles = {s["story_id"]: s["articles"] for s in state["stories"]}
         for update in state["updates"]:
-            save_delivery(rw, state["topic_spec"].slug, state["day"], update, articles[update.story_id],
+            save_delivery(rw, slug, state["day"], update, articles[update.story_id],
                           prompt_version=cfg.get("prompt_version"))
+        save_day_run(rw, slug, state["day"], len(state["stories"]), len(state["updates"]), state["hidden"],
+                     state["errors"], state.get("warnings", []))
         rw.commit()
         log.info("gravadas %d entregas", len(state["updates"]))
         return {}

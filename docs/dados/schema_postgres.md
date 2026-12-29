@@ -33,6 +33,13 @@ estão no próprio banco (`\d+ core.article` no psql).
 - `agent.delivery` (0009): notícia entregue (`StoryUpdate`), uma por (tópico, história, dia); rodar o dia de novo
   substitui. `agent.delivered_fact`: os fatos de cada entrega, com o trecho e o artigo. A linha do tempo do tópico
   (`tracker.story_input.topic_timeline`) sai daqui. `agent_rw` grava e lê; apaga só fatos (para regravar um dia).
+  Desde a 0012: `verified` (false = entrega sem verificação, caminho seguro da novidade) e `source_article_ids`.
+- `agent.job` (0011): fila de tarefas em segundo plano da API (`tracker.jobs`; `queued → running → done/failed`).
+- `agent.feedback` (0011): útil, repetida, irrelevante ou categoria errada sobre uma entrega (`tracker.feedback`).
+- `agent.day_run` (0011): uma linha por tópico e dia rodado: histórias, entregues, ocultas por motivo (`jsonb`), erros
+  e avisos. Gravada pelo `save_day`; é a linha "N ocultas" da página.
+- Schema `agent_graph` (0011): checkpoints do LangGraph (conversas pausadas). Tabelas criadas pelo `setup()` do
+  `PostgresSaver`, rodado pela API como `agent_rw`, que tem `CREATE` só neste schema.
 - `core.article_sighting`: cada item de cada busca, com o que a fonte informou. É a base para medir
   sobreposição entre buscas e fontes e o efeito do dedup.
 

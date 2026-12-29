@@ -223,25 +223,10 @@ def main() -> None:
         elif args.cmd == "report":
             _report(conn, args.slug)
         elif args.cmd == "run":
-            topic = get_topic(conn, args.slug)
-            log.info("coleta: %s", dict(collect(conn, topic, args.since, args.until, args.source or DEFAULT_SOURCES,
-                                                force=args.force)))
-            log.info("transform: %s", transform(conn))
-            log.info("resolve: %s", dict(resolve(conn, args.resolve_limit, topic.topic_id)))
-            log.info("transform: %s", transform(conn))
-            log.info("pages: %s", dict(fetch_pages(conn, args.pages_limit, topic.topic_id)))
-            log.info("transform: %s", transform(conn))
-            if not args.no_embed:
-                from core.http.ratelimit import MultiWindowRateLimiter
-                from tracker import embed
-                from tracker.stories.assign import assign_topic
+            from tracker.pipeline import ingest_topic
 
-                limiter = MultiWindowRateLimiter([(1, 1.0), (50, 60)])
-                embedder = embed.gemini_embedder()
-                for kind in ("title", "title_text"):
-                    log.info("embed %s: %s", kind, dict(embed.embed_articles(conn, embedder, kind=kind,
-                                                                             topic_id=topic.topic_id, limiter=limiter)))
-                log.info("stories: %s", dict(assign_topic(conn, topic.topic_id)))
+            ingest_topic(conn, get_topic(conn, args.slug), args.since, args.until, args.source, force=args.force,
+                         resolve_limit=args.resolve_limit, pages_limit=args.pages_limit, embed=not args.no_embed)
             _report(conn, args.slug)
 
 
