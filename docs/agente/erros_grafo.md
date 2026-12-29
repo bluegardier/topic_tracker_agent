@@ -1,38 +1,52 @@
-# Tratamento de erros nos grafos (plano)
+# Tratamento de erros nos grafos
 
-O que já existe e o que falta para que uma falha não esconda notícia, não duplique entrega e não passe em silêncio.
+Regra: uma falha não esconde notícia em silêncio, não duplica entrega e não passa despercebida.
+Código: `src/tracker/node_errors.py` e os nós de `src/tracker/graph.py`. Testes: `tests/test_graph_errors.py`.
 
-## O que já existe (2026-12-28)
+Analogia: o entregador que volta com o pacote diz se o portão estava fechado (tente mais tarde), se o endereço não
+existe (não adianta voltar) ou se o pacote veio quebrado (refaça o pacote).
 
-- **LLM:** `max_retries=3` e `timeout=60` no `ChatGoogleGenerativeAI` (nova tentativa automática em falha de rede).
-- **Uma história falha, o dia segue:** `process_story` pega qualquer exceção; a história vai para `hidden = "erro"`
-  e a mensagem para `DayState.errors`, que aparece no resumo do dia.
-- **Gravação idempotente:** rodar o mesmo dia de novo substitui a entrega (`agent.delivery`), não duplica.
+## Os quatro tipos (`classify`)
 
-## O problema do que existe
-
-Hoje todo erro vira "erro" do mesmo jeito. Mas há tipos diferentes, e cada um pede uma reação diferente. Uma
-analogia: um entregador que volta com o pacote deveria dizer se o portão estava fechado (tente mais tarde), se o
-endereço não existe (não adianta voltar) ou se o pacote veio quebrado (refaça o pacote).
-
-| Tipo | Exemplo | Reação certa |
+| Tipo | Exemplo | Reação |
 |---|---|---|
-| **Passageiro** | 429 (cota), timeout, 503 | esperar e tentar de novo, com espera crescente; `RetryPolicy` do LangGraph por nó |
-| **Resposta malformada** | o LLM devolve JSON fora do formato (`ValidationError`) | tentar uma vez de novo mostrando o erro ao LLM; se falhar, caminho seguro do nó |
-| **Dado ruim** | história sem artigos, texto vazio | não chamar o LLM; ocultar com motivo próprio |
-| **Permanente** | chave inválida, prompt com lacuna errada (`KeyError`) | parar o dia inteiro: tentar de novo não resolve e esconderia tudo |
-| **Banco** | conexão caiu no `save_day` | nada gravado (a transação desfaz); rodar o dia de novo |
+| **Passageiro** | 429, 5xx, timeout, conexão | `RetryPolicy` do LangGraph no nó: 4 tentativas, espera de 2 s, 4 s, 8 s… até 30 s. Se esgotar: a história vai para "erro" (visível) |
+| **Malformado** | JSON fora do formato, resposta `None` | `ask_structured`: uma nova tentativa mostrando o erro ao LLM; se falhar de novo, o caminho seguro do nó (abaixo) e um aviso |
+| **Permanente** | chave inválida (401/403), modelo inexistente (404), `KeyError` (lacuna errada no prompt) | `PermanentError`: o dia para, `save_day` não roda, `tracker.daily` sai com código 1. Tentar de novo não resolve e esconderia tudo |
+| **Desconhecido** | qualquer outro, inclusive contexto grande demais numa história | só a história falha: `hidden = "erro"` e a mensagem em `errors` |
 
-## O que falta construir
+Classificação pela hierarquia de `langchain_core.exceptions` (`ModelRateLimitError`, `ModelAuthenticationError`…),
+que o `langchain-google-genai` 4.6 já preenche. O `max_retries` do modelo caiu para 1, para não multiplicar com o
+`RetryPolicy` (3 × 4 tentativas).
 
-1. `RetryPolicy` nos nós de LLM (passageiros), com espera crescente e limite.
-2. **Caminho seguro por nó** quando a resposta vem malformada: triagem malformada vira "do tópico, categoria
-   oficial" (mostrar é o lado seguro); novidade malformada vira "update sem fatos"... e aí "reprovado"? Decidir:
-   esconder por falha técnica é o pior erro, então talvez entregar as manchetes cruas com aviso.
-3. **Registro das falhas** numa tabela (`agent.run_error`: dia, história, nó, tipo, mensagem) para reprocessar só o
-   que falhou, em vez de rodar o dia todo de novo.
-4. **Erro permanente para o dia** (não vira "erro" por história).
-5. Testes com LLMs falsos que levantam cada tipo de erro (o padrão de `tests/test_graph.py`).
+## Caminho seguro de cada nó (malformado duas vezes)
 
-Quem faz: pela divisão do projeto, o tratamento de erros do fluxo é do usuário (`CLAUDE.md`). Encaixe no roadmap:
-fim do T2 (itens 1, 2 e 5) e T4 (itens 3 e 4, junto com fila, retry e DLQ).
+| Nó | Caminho seguro | Por quê |
+|---|---|---|
+| triagem | do tópico, categoria `oficial` | mostrar é o lado seguro; esconder é o pior erro |
+| novidade | `raw_delivery`: manchetes cruas, `verified = false`, confiança 0, importância baixa, marcada "sem verificação" | sem fatos conferidos não dá para resumir, mas esconder seria pior |
+| resumo | textos dos próprios fatos (todos com prova), sem passar pelo crítico | o mesmo do resumo seguro do crítico |
+| crítico | aprovado | as regras em código já passaram e os fatos têm prova |
+
+Todo caminho seguro escreve em `warnings`; o resumo do dia mostra a seção "Avisos".
+
+## Dado ruim
+
+`check_input`, antes da triagem: história sem artigos ou sem nenhuma manchete vai para `hidden = "sem_dados"`, sem
+chamar o LLM.
+
+## Grafo de conversa
+
+O nó `draft` tem o mesmo `RetryPolicy`. Ficha malformada (`ValidationError`, `OutputParserException` ou `None`) vira
+pergunta ao usuário, e não reaproveita a ficha antiga.
+
+## Já existia
+
+- Uma história falha, o dia segue (`process_story`).
+- Gravação idempotente: rodar o mesmo dia de novo substitui a entrega (`agent.delivery`), não duplica. Uma história
+  que falhou não apaga a entrega anterior dela.
+
+## Fica para o T4
+
+- Registro das falhas numa tabela (`agent.run_error`: dia, história, nó, tipo, mensagem) para reprocessar só o que
+  falhou, junto com fila, retry e DLQ.

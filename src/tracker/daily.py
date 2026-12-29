@@ -22,6 +22,7 @@ import psycopg
 
 from core.db.settings import DbSettings
 from tracker.graph import MAX_CONCURRENCY, build_day_graph, new_day_state, render_digest
+from tracker.node_errors import PermanentError
 from tracker.topic_spec import load_spec
 
 
@@ -47,7 +48,10 @@ def main() -> None:
         config = {"configurable": {"conn_ro": ro, "conn_rw": rw, "save": args.save},
                   "max_concurrency": args.concurrency, "run_name": f"dia {args.topic} {args.day}"}
         start = time.perf_counter()
-        state = asyncio.run(graph.ainvoke(new_day_state(spec, args.day), config))
+        try:
+            state = asyncio.run(graph.ainvoke(new_day_state(spec, args.day), config))
+        except PermanentError as e:  # chave inválida, modelo inexistente, lacuna errada no prompt: nada foi gravado
+            raise SystemExit(f"dia interrompido, nada gravado: {e}") from None
         elapsed = time.perf_counter() - start
     text = render_digest(state) + f"\n\n({len(state['stories'])} histórias em {elapsed:.1f} s"
     text += ", gravado)" if args.save else ", não gravado)"

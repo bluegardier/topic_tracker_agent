@@ -23,8 +23,10 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import Command, interrupt
+from langchain_core.exceptions import OutputParserException
 from pydantic import ValidationError
 
+from tracker.node_errors import retry_policy
 from tracker.prompts import SYSTEM_PROMPT, TOPIC_SPEC_PROMPT
 from tracker.schemas import TopicSpec
 from tracker.topic_spec import IncompleteSpec, gaps, validation_problems
@@ -54,7 +56,7 @@ def _render(messages: list[AnyMessage]) -> str:
 
 
 def build_conversation_graph(llm=None, taken: Callable[[], set[str]] = set,
-                             saver: Callable[[TopicSpec, str], Any] | None = None, checkpointer=None):
+                             saver: Callable[[TopicSpec, str], Any] | None = None, checkpointer=None, retry=None):
     """`llm`: com `.invoke` devolvendo TopicSpec. `taken`: slugs que já existem. `saver(spec, request)` grava."""
     if llm is None:
         from tracker.graph import base_llm
@@ -70,6 +72,10 @@ def build_conversation_graph(llm=None, taken: Callable[[], set[str]] = set,
             spec = llm.invoke([SystemMessage(SYSTEM_PROMPT), HumanMessage(prompt)])
         except ValidationError as e:  # ficha fora do formato (ex.: pedido vago, entities vazia): vira pergunta
             return {"problems": validation_problems(e)}
+        except OutputParserException:  # resposta que nem é JSON: vira pergunta (não reaproveita a ficha antiga)
+            spec = None
+        if spec is None:
+            return {"problems": ["não consegui montar a ficha com a última resposta; pode reformular?"]}
         return {"draft": spec, "problems": []}
 
     def check(state: ConversationState) -> dict:
@@ -128,7 +134,8 @@ def build_conversation_graph(llm=None, taken: Callable[[], set[str]] = set,
     g = StateGraph(ConversationState)
     for name, fn in [("draft", draft), ("check", check), ("ask", ask), ("propose", propose), ("save", save),
                      ("cancel", cancel), ("give_up", give_up)]:
-        g.add_node(name, fn)
+        # erro passageiro (429, timeout) no LLM: nova tentativa com espera (tracker.node_errors)
+        g.add_node(name, fn, retry_policy=(retry or retry_policy()) if name == "draft" else None)
     g.add_edge(START, "draft")
     g.add_edge("draft", "check")
     g.add_conditional_edges("check", after_check, ["ask", "propose", "give_up"])

@@ -35,7 +35,7 @@ FactStatus = Literal["confirmado", "rumor"]
 Importance = Literal["alta", "media", "baixa"]
 # Por que uma história não foi entregue (vira a linha "N notícias ocultas").
 # reprovado = nenhum fato novo com prova (a conferência de fontes descartou todos); erro = falha técnica na história.
-HiddenReason = Literal["fora_do_topico", "misc", "repeat", "reprovado", "erro"]
+HiddenReason = Literal["fora_do_topico", "misc", "repeat", "reprovado", "erro", "sem_dados"]
 
 
 # ---------------------------------------------------------------- ficha do tópico (grafo de criação)
@@ -202,6 +202,8 @@ class StoryUpdate(BaseModel):
     novelty: Literal["new", "update"]     # repeat nunca é entregue
     importance: Importance
     confidence: float = Field(ge=0, le=1)
+    # False só no caminho seguro de falha técnica da novidade: manchetes cruas, sem fatos conferidos.
+    verified: bool = True
 
 
 # ---------------------------------------------------------------- estado do grafo diário
@@ -218,6 +220,7 @@ class StoryState(TypedDict):
     critique: Critique | None             # preenchido pelo crítico
     rounds: int                           # quantas vezes o crítico já avaliou; para o vaivém não ser infinito
     hidden_reason: HiddenReason | None    # preenchido quando a história sai do caminho (não é entregue)
+    warnings: Annotated[list[str], operator.add]  # caminhos seguros tomados por falha técnica (tracker.node_errors)
 
 
 class DayState(TypedDict):
@@ -233,3 +236,4 @@ class DayState(TypedDict):
     updates: Annotated[list[StoryUpdate], operator.add]
     hidden: Annotated[list[HiddenReason], operator.add]
     errors: Annotated[list[str], operator.add]   # falhas técnicas, uma por história (a história vai para hidden "erro")
+    warnings: Annotated[list[str], operator.add]  # histórias entregues por um caminho seguro (falha técnica)
