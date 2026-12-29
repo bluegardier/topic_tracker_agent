@@ -49,3 +49,6 @@ volumes/
 .DS_Store
 .idea/
 .vscode/
+
+# front (web/): dependências do npm
+node_modules/
