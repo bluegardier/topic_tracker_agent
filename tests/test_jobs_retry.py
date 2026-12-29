@@ -169,3 +169,15 @@ def test_requeue_stale_only_touches_own_kind(conn):
     jobs.claim_next(conn, KIND)
     assert jobs.requeue_stale(conn, KIND) == 1  # o agendador não mexe na tarefa que a API está rodando
     assert jobs.get(conn, boot.job_id).status == "running" and jobs.get(conn, daily.job_id).status == "queued"
+
+
+def test_daily_report_rate_counts_only_rated_deliveries():
+    from tracker.golden.daily_report import END, START, render, update_doc
+
+    items = [{"day": date(2026, 12, 30), "topics": 3, "stories": 50, "delivered": 10, "hidden": 40, "errors": 0,
+              "rated": 5, "repeated": 1, "useful": 4, "irrelevant": 0}]
+    table = render(items)
+    assert "Taxa de repetida: 1/5 = 20% (alvo ≤10%): ACIMA do alvo." in table and "(50% de cobertura)" in table
+    assert "sem feedback ainda" in render([items[0] | {"rated": 0, "repeated": 0, "useful": 0}])
+    doc = f"antes\n{START}\nvelho\n{END}\ndepois"
+    assert update_doc(doc, "novo") == f"antes\n{START}\nnovo\n{END}\ndepois"

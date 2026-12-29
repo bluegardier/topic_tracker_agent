@@ -65,9 +65,12 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   Dívidas aceitas em `docs/roadmap/t2_fechamento.md`.
 - **T3 concluído** (2026-12-29): API `python -m tracker.api` (chave `X-API-Key`, conversa com checkpointer Postgres,
   `202` + fila `agent.job`), front React/Vite em `web/` (servido pela API após `npm run build`), feedback e
-  `tracker.golden.feedback_export`. Fechamento e dívidas em `docs/roadmap/estagios.md`. **Próximo: T4.**
+  `tracker.golden.feedback_export`. Fechamento e dívidas em `docs/roadmap/estagios.md`.
+- **T4 em andamento** (2026-12-29): rodada diária às 7h (`tracker.scheduler`, timer do systemd em `deploy/systemd/`),
+  fila com retry/caixa de falhas, retomada do dia pelo checkpointer, páginas em paralelo (31,5 → 72,2/min). Sem
+  e-mail por enquanto. Duas semanas até 2027-01-12, repetida ≤10% (`docs/roadmap/t4_acompanhamento.md`).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 143 testes (rodar com `LANGSMITH_TRACING=false` enquanto a cota do LangSmith estiver esgotada).
+- 161 testes (rodar com `LANGSMITH_TRACING=false` enquanto a cota do LangSmith estiver esgotada).
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -101,7 +104,9 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/roadmap/t2_fechamento.md` | Ver como o T2 foi validado, os números de cada item e as dívidas aceitas |
 | `docs/api/rotas.md` | Rotas da API, chave, conversa pela web, `202`, erros e papéis no banco |
 | `docs/web/front.md` | Rodar o front (dev e build) e o que cada página faz |
-| `docs/infra/fila_tarefas.md` | Fila `agent.job`, worker, tarefas órfãs e limites até o T4 |
+| `docs/infra/fila_tarefas.md` | Fila `agent.job`: donos por tipo, retry com espera, caixa de falhas, chave única |
+| `docs/infra/agendador.md` | Rodada diária às 7h: o que faz, instalar, ver, parar, rodar à mão |
+| `docs/roadmap/t4_acompanhamento.md` | Critérios do T4, medições e a tabela das duas semanas |
 | `docs/arquitetura/assincrono.md` | Onde assincronia rende (agente, API, páginas) e onde não (Google), cuidados |
 | `docs/arquitetura/visao_geral.md` | Fluxo de dados, componentes, quem escreve cada parte, schemas e roles |
 | `docs/arquitetura/stack.md` | Decisões tomadas (data e motivo) e decisões em aberto |

@@ -211,6 +211,11 @@ checkpointer; I/O assíncrono com limite de taxa.
 **Pronto quando:** duas semanas rodando sozinho com e-mail diário; a taxa de "repetido" abaixo de um alvo definido
 antes; uma queda simulada retomada sem duplicar; páginas por minuto medidas antes e depois (hoje ~27).
 
+**Andamento (2026-12-29):** fila com retry e caixa de falhas, retomada do grafo do dia, páginas em paralelo e
+agendador às 7h prontos. Decisões do usuário: e-mail e alerta ficam para depois (o resultado vai para a página);
+fila continua no Postgres (Redis depois). Duas semanas de 2026-12-30 a 2027-01-12, alvo de repetida ≤10%.
+Acompanhamento em `docs/roadmap/t4_acompanhamento.md`.
+
 ## T5: Memória e perguntas sobre o tópico (nível 4)
 
 **Em uma frase:** o sistema lembra onde o tópico está, aprende com os próprios erros e responde perguntas.

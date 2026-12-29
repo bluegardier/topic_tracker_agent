@@ -46,7 +46,18 @@ pergunta ao usuário, e não reaproveita a ficha antiga.
 - Gravação idempotente: rodar o mesmo dia de novo substitui a entrega (`agent.delivery`), não duplica. Uma história
   que falhou não apaga a entrega anterior dela.
 
-## Fica para o T4
+## T4: registro das falhas e retomada depois de uma queda
 
-- Registro das falhas numa tabela (`agent.run_error`: dia, história, nó, tipo, mensagem) para reprocessar só o que
-  falhou, junto com fila, retry e DLQ.
+- **`agent.run_error`:** cada história que falhou no dia (tipo de `classify`, mensagem, `story_id`). Vem de
+  `DayState.failures` e é gravada pelo `save_day`. Rodar o dia de novo substitui as falhas daquele dia.
+- **Retomada:** `pipeline.run_day` usa o checkpointer Postgres (`tracker.checkpointer`, schema `agent_graph`), com
+  `thread_id = day:{slug}:{dia}`.
+  - Se o processo caiu no meio (checkpoint com `next` pendente), roda de novo com input `None`. Cada história que já
+    tinha terminado está gravada como *pending write* e não chama o LLM de novo.
+  - Se a rodada anterior terminou, o thread é apagado antes de começar. Sem isso, os reducers (`updates:
+    operator.add`) somariam as entregas velhas às novas.
+  - O grafo da história roda sem checkpoint próprio: a unidade de retomada é a história inteira.
+- **Testado:**
+  - `tests/test_day_resume.py`: queda simulada por `BaseException`, que os nós não pegam, com `MemorySaver` e com
+    Postgres;
+  - na rodada real, um `kill -9` (`docs/infra/fila_tarefas.md`).
