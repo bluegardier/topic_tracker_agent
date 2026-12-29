@@ -52,3 +52,6 @@ volumes/
 
 # front (web/): dependências do npm
 node_modules/
+
+# logs da rodada diária (tracker.scheduler)
+logs/

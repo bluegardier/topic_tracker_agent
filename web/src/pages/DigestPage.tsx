@@ -1,7 +1,7 @@
 // Resumo do dia: as notícias de todos os tópicos ativos e a linha "N ocultas (motivos)".
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { api, today } from "../api";
+import { api, lastClosedDay } from "../api";
 import { DeliveryCard } from "../components/DeliveryCard";
 import { ErrorBox, Loading } from "../components/Status";
 import { useLoad } from "../components/useLoad";
@@ -12,7 +12,7 @@ const HIDDEN: Record<string, string> = {
 };
 
 export function DigestPage() {
-  const [day, setDay] = useState(today());
+  const [day, setDay] = useState(lastClosedDay());
   const { data, error, loading } = useLoad(() => api.digest(day), [day]);
   return (
     <section>

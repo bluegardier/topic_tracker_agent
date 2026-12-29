@@ -1,0 +1,11 @@
+# Todo dia às 7h (hora local). Persistent=true: se a máquina estava desligada às 7h, roda assim que a sessão subir.
+[Unit]
+Description=topic_tracker_agent: rodada diária às 7h
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

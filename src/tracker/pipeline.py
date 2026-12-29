@@ -15,7 +15,7 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import psycopg
@@ -151,7 +151,7 @@ def daily_topic(slug: str, run_date: date | None = None, max_days: int = MAX_CAT
     O dia é UTC e fechado: às 7h de Brasília (10h UTC) o "ontem" já terminou, e a coleta dele fica completa.
     """
     settings = settings or DbSettings()
-    run_date = run_date or date.today()
+    run_date = run_date or datetime.now(timezone.utc).date()
     with psycopg.connect(settings.conninfo("ingestor_rw")) as conn:
         topic = get_topic(conn, slug)
         with psycopg.connect(settings.conninfo("agent_rw")) as rw:

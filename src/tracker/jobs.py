@@ -113,12 +113,15 @@ def pending(conn: psycopg.Connection, kinds: list[str] | None = None) -> tuple[i
         {"k": kinds}).fetchone()
 
 
-def requeue_stale(conn: psycopg.Connection) -> int:
-    """Ao subir a API: tarefas "running" são órfãs (só existe um worker). Voltam para a fila, até MAX_ATTEMPTS;
-    depois disso falham, para uma tarefa que derruba a API não entrar em laço."""
-    conn.execute("UPDATE agent.job SET status = 'dead', finished_at = now(), error = 'interrompida demais' "
-                 "WHERE status = 'running' AND attempts >= %s", (MAX_ATTEMPTS,))
-    return conn.execute("UPDATE agent.job SET status = 'queued', step = NULL WHERE status = 'running'").rowcount
+def requeue_stale(conn: psycopg.Connection, kinds: list[str] | None = None) -> int:
+    """Ao subir o dono da fila (a API para `bootstrap_topic`, o agendador para `daily_topic`): tarefas "running"
+    dos `kinds` dele são órfãs (cada tipo tem um worker só). Voltam para a fila, até MAX_ATTEMPTS; depois vão para a
+    caixa de falhas, para uma tarefa que derruba o processo não entrar em laço."""
+    params = {"k": kinds, "max": MAX_ATTEMPTS}
+    mine = "status = 'running' AND (%(k)s::text[] IS NULL OR kind = ANY(%(k)s))"
+    conn.execute(f"UPDATE agent.job SET status = 'dead', finished_at = now(), error = 'interrompida demais' "
+                 f"WHERE {mine} AND attempts >= %(max)s", params)
+    return conn.execute(f"UPDATE agent.job SET status = 'queued', step = NULL WHERE {mine}", params).rowcount
 
 
 def get(conn: psycopg.Connection, job_id: int) -> Job | None:

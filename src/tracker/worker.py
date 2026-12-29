@@ -72,9 +72,9 @@ def run_one(settings: DbSettings, runners: dict[str, Runner], connect=_connect,
         return jobs.get(conn, job.job_id)
 
 
-def requeue(settings: DbSettings, connect=_connect) -> int:
+def requeue(settings: DbSettings, kinds: list[str] | None = None, connect=_connect) -> int:
     with connect(settings) as conn:
-        return jobs.requeue_stale(conn)
+        return jobs.requeue_stale(conn, kinds)
 
 
 def drain(settings: DbSettings, runners: dict[str, Runner], kinds: list[str], deadline: float,
@@ -98,7 +98,7 @@ def drain(settings: DbSettings, runners: dict[str, Runner], kinds: list[str], de
 
 async def worker_loop(settings: DbSettings, runners: dict[str, Runner], kinds: list[str],
                       poll: float = POLL_SECONDS) -> None:
-    n = await asyncio.to_thread(requeue, settings)
+    n = await asyncio.to_thread(requeue, settings, kinds)
     if n:
         log.warning("%d tarefa(s) órfã(s) voltaram para a fila", n)
     while True:

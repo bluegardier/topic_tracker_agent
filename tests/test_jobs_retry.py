@@ -150,3 +150,22 @@ def test_run_one_marks_dead_after_max_attempts(conn):
         statuses.append(run_one(None, boom, lambda s: nullcontext(conn), KIND).status)
         due(conn)
     assert statuses == ["queued", "queued", "dead"]
+
+
+def test_scheduler_enqueues_once_per_active_topic(conn):
+    from tracker.scheduler import enqueue_day
+
+    topic_id(conn)
+    conn.execute("UPDATE core.topic SET active = false WHERE slug <> 't4_fila'")
+    first = enqueue_day(conn, date(2030, 1, 10))
+    assert [j.params for j in first] == [{"slug": "t4_fila", "run_date": "2030-01-10"}]
+    assert enqueue_day(conn, date(2030, 1, 10)) == []  # agendador rodou duas vezes no dia: nada novo
+
+
+def test_requeue_stale_only_touches_own_kind(conn):
+    boot = jobs.enqueue(conn, "bootstrap_topic", params={"slug": "x"})
+    daily = jobs.enqueue_once(conn, "daily_topic", topic_id(conn), {"slug": "t4_fila", "run_date": "2030-01-10"})
+    jobs.claim_next(conn, ["bootstrap_topic"])
+    jobs.claim_next(conn, KIND)
+    assert jobs.requeue_stale(conn, KIND) == 1  # o agendador não mexe na tarefa que a API está rodando
+    assert jobs.get(conn, boot.job_id).status == "running" and jobs.get(conn, daily.job_id).status == "queued"

@@ -1,0 +1,17 @@
+# Rodada diária do topic_tracker_agent (T4). Disparada por tracker-daily.timer; à mão:
+#   systemctl --user start tracker-daily.service
+# Log: journalctl --user -u tracker-daily.service  (e logs/daily_<data>.log no projeto)
+[Unit]
+Description=topic_tracker_agent: rodada diária (coleta, histórias, grafo do dia)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Área de Trabalho/topic_tracker_agent
+Environment=LANGSMITH_TRACING=false
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/.local/bin/uv run python -m tracker.scheduler
+# A rodada tem prazo próprio de 3 h (--hours); isto é só a rede de segurança.
+TimeoutStartSec=4h
+Nice=10

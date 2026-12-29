@@ -128,3 +128,5 @@ export const api = {
 };
 
 export const today = () => new Date().toLocaleDateString("sv-SE"); // AAAA-MM-DD no fuso local
+// O último dia que a rodada das 7h fecha: ontem, em UTC (os dias do sistema são UTC).
+export const lastClosedDay = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
