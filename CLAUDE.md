@@ -57,11 +57,14 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
   corretor `tracker.golden.novelty_score`. `NOVELTY_PROMPT` v1 congelado: holdout 9/9,
   escondidas 0/4 (`docs/agente/novidade.md`).
   Resumo: `SUMMARY_PROMPT` v3 congelado, verificador `tracker.golden.summary_check` (holdout 4/4 sem problema).
-  Grafos do dia e da história prontos (`tracker.graph`, `python -m tracker.daily`); crítico ainda não medido.
+  Grafos do dia e da história prontos (`tracker.graph`, `python -m tracker.daily`).
   Novidade v3 congelada (`fca1c37def0c`): recall de fatos 0,93 dev / 0,83 holdout; PAX East real ainda 3/8. Ficha do tópico no banco (0010,
   `tracker.topic_spec`); grafo de conversa pronto (`tracker.conversation`, 6 voltas, `interrupt`).
+- **T2 concluído** (2026-12-29): erros dos nós (`tracker.node_errors`), crítico medido e mantido (+20% de chamadas),
+  paralelo 4× mais rápido sem 429 (`tracker.golden.day_bench`); novidade por matéria e v4 reprovadas no dev, v3 fica.
+  Dívidas aceitas em `docs/roadmap/t2_fechamento.md`. **Próximo: T3** (página web e API).
 - Fonte oficial: avisos da Steam (Apex, `core.topic_source`, texto completo, `official = true`).
-- 111 testes.
+- 131 testes (rodar com `LANGSMITH_TRACING=false` enquanto a cota do LangSmith estiver esgotada).
 - Código: `db/migrations/`, `src/core/` (genérico), `src/tracker/` (fontes, coleta, transform, relatório).
 - Trilha: **prioridade principal** (decisão de 2026-12-26); lol e market em pausa.
 
@@ -92,6 +95,7 @@ Quando o usuário entregar um estágio (T*): validar contra `BOAS_PRATICAS_GOLDE
 | `docs/visao/mapa_req.md` | Qual item do req.txt cada estágio cobre e o que só este projeto cobre |
 | `docs/roadmap/estagios.md` | Estágios T0–T8: o que construir e estudar, critério de pronto |
 | `docs/roadmap/t2_entregavel.md` | Desenvolver o T2: passos, entrada e saída de cada um, exemplos e critério de pronto |
+| `docs/roadmap/t2_fechamento.md` | Ver como o T2 foi validado, os números de cada item e as dívidas aceitas |
 | `docs/arquitetura/assincrono.md` | Onde assincronia rende (agente, API, páginas) e onde não (Google), cuidados |
 | `docs/arquitetura/visao_geral.md` | Fluxo de dados, componentes, quem escreve cada parte, schemas e roles |
 | `docs/arquitetura/stack.md` | Decisões tomadas (data e motivo) e decisões em aberto |

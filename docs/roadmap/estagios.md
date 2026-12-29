@@ -83,7 +83,9 @@ escolhido na parte de ajuste e confirmado na parte guardada para o fim.
 
 **Docs:** `docs/dedup/camadas.md`, `docs/dedup/golden_pares.md`.
 
-## T2: O workflow de acompanhamento (nível 3) — em andamento
+## T2: O workflow de acompanhamento (nível 3) — concluído (2026-12-29)
+
+Fechamento item a item, com números e dívidas aceitas: `docs/roadmap/t2_fechamento.md`.
 
 **Em uma frase:** todo dia, para cada tópico, descartar o que não interessa e entregar só o que é novidade, com a
 fonte de cada fato.
