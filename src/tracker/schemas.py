@@ -268,3 +268,4 @@ class DayState(TypedDict):
     hidden: Annotated[list[HiddenReason], operator.add]
     errors: Annotated[list[str], operator.add]   # falhas técnicas, uma por história (a história vai para hidden "erro")
     warnings: Annotated[list[str], operator.add]  # histórias entregues por um caminho seguro (falha técnica)
+    failures: Annotated[list[dict], operator.add]  # as mesmas falhas de `errors`, estruturadas (agent.run_error)

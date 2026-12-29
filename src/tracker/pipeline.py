@@ -73,18 +73,40 @@ def ingest_topic(conn: psycopg.Connection, topic: Topic, since: date, until: dat
     return out
 
 
-def run_day(slug: str, day: date, settings: DbSettings, llms=None, config_extra: dict | None = None) -> dict[str, Any]:
-    """Grafo do dia, gravando. Devolve o resumo (histórias, entregues, ocultas, erros)."""
+def run_day(slug: str, day: date, settings: DbSettings, llms=None, config_extra: dict | None = None,
+            checkpointer_factory=None) -> dict[str, Any]:
+    """Grafo do dia, gravando. Devolve o resumo (histórias, entregues, ocultas, erros, retomado).
+
+    Com checkpointer (T4), `thread_id = day:{slug}:{dia}`:
+    - o último checkpoint tem passo pendente (`next`): a rodada anterior caiu no meio, então retoma com input `None`;
+      as histórias que já terminaram não são refeitas;
+    - senão começa do zero, apagando antes o checkpoint de uma rodada completa anterior. Sem isso, os reducers
+      (`updates: operator.add`) somariam as entregas velhas às novas.
+    """
+    return asyncio.run(_run_day(slug, day, settings, llms, config_extra, checkpointer_factory))
+
+
+async def _run_day(slug, day, settings, llms, config_extra, checkpointer_factory) -> dict[str, Any]:
+    from tracker.checkpointer import async_postgres_checkpointer
     from tracker.graph import build_day_graph, new_day_state
     from tracker.topic_spec import load_spec
 
+    factory = checkpointer_factory or (lambda: async_postgres_checkpointer(settings))
+    thread_id = f"day:{slug}:{day.isoformat()}"
     with psycopg.connect(settings.conninfo("agent_ro")) as ro, psycopg.connect(settings.conninfo("agent_rw")) as rw:
         spec = load_spec(ro, slug)
-        config = {"configurable": {"conn_ro": ro, "conn_rw": rw, "save": True}, "run_name": f"dia {slug} {day}",
-                  **(config_extra or {})}
-        state = asyncio.run(build_day_graph(llms).ainvoke(new_day_state(spec, day), config))
+        async with factory() as saver:
+            graph = build_day_graph(llms, checkpointer=saver)
+            config = {"configurable": {"conn_ro": ro, "conn_rw": rw, "save": True, "thread_id": thread_id},
+                      "run_name": f"dia {slug} {day}", **(config_extra or {})}
+            resumed = bool((await graph.aget_state(config)).next)
+            if resumed:
+                log.warning("%s %s: retomando a rodada interrompida", slug, day)
+            else:
+                await saver.adelete_thread(thread_id)
+            state = await graph.ainvoke(None if resumed else new_day_state(spec, day), config)
     return {"historias": len(state["stories"]), "entregues": len(state["updates"]),
-            "ocultas": len(state["hidden"]), "erros": len(state["errors"])}
+            "ocultas": len(state["hidden"]), "erros": len(state["errors"]), "retomado": resumed}
 
 
 def bootstrap_topic(slug: str, days: int = 14, on_step: OnStep = _noop, today: date | None = None,

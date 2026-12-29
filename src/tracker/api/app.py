@@ -39,7 +39,7 @@ def create_app(api_key: str | None = None, settings: DbSettings | None = None, l
     async def lifespan(app: FastAPI):
         pool = None
         if app.state.conversation is None:  # produção: checkpointer Postgres (conversas sobrevivem a reiniciar)
-            from tracker.api.checkpointer import postgres_checkpointer
+            from tracker.checkpointer import postgres_checkpointer
             saver_ckpt, pool = postgres_checkpointer(settings)
             app.state.conversation = _conversation(llm, saver, taken, saver_ckpt)
         task = None

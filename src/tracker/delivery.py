@@ -64,3 +64,14 @@ def save_day_run(conn_rw: psycopg.Connection, topic_slug: str, day: date, storie
         """,
         (topic_id, day, stories, delivered, Jsonb(dict(Counter(hidden))), errors, warnings),
     )
+
+
+def save_run_errors(conn_rw: psycopg.Connection, topic_slug: str, day: date, failures: list[dict]) -> None:
+    """Falhas técnicas das histórias do dia (`agent.run_error`). Rodar o dia de novo substitui as do dia."""
+    (topic_id,) = conn_rw.execute("SELECT topic_id FROM core.topic WHERE slug = %s", (topic_slug,)).fetchone()
+    conn_rw.execute("DELETE FROM agent.run_error WHERE topic_id = %s AND day = %s", (topic_id, day))
+    for f in failures:
+        conn_rw.execute(
+            "INSERT INTO agent.run_error (topic_id, day, story_id, node, kind, message) VALUES (%s, %s, %s, %s, %s, %s)",
+            (topic_id, day, f.get("story_id"), f.get("node"), f["kind"], f["message"]),
+        )

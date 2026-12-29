@@ -152,7 +152,8 @@ def has_data(story: dict) -> bool:
 
 # ---------------------------------------------------------------- grafo da história
 
-def build_story_graph(llms: Llms | None = None, critic: bool = True, retry: RetryPolicy | None = None):
+def build_story_graph(llms: Llms | None = None, critic: bool = True, retry: RetryPolicy | None = None,
+                      checkpointer=None):
     """`critic=False` desliga só o crítico LLM; as regras em código continuam (é a comparação "com × sem crítico").
     `retry`: política de novas tentativas dos nós de LLM (nos testes, sem espera)."""
     llms = llms or default_llms()
@@ -293,7 +294,7 @@ def build_story_graph(llms: Llms | None = None, critic: bool = True, retry: Retr
     g.add_conditional_edges("summarize", after_summarize, ["critique", END])
     g.add_conditional_edges("critique", after_critique, [END, "summarize", "fallback"])
     g.add_edge("fallback", END)
-    return g.compile(name="story")
+    return g.compile(name="story", checkpointer=checkpointer)
 
 
 # ---------------------------------------------------------------- grafo do dia
@@ -312,8 +313,11 @@ def db_loader(spec: TopicSpec, day: date, config: RunnableConfig) -> list[dict]:
 
 
 def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loader = db_loader,
-                    retry: RetryPolicy | None = None):
-    story_graph = build_story_graph(llms, critic, retry)
+                    retry: RetryPolicy | None = None, checkpointer=None):
+    """`checkpointer` (T4): com ele, uma queda no meio do dia retoma do ponto em que parou. Cada história que já
+    terminou fica gravada como *pending write* do checkpoint e não é refeita (`run_day` retoma com input `None`).
+    O grafo da história roda sem checkpoint próprio (`checkpointer=False`): a unidade de retomada é a história."""
+    story_graph = build_story_graph(llms, critic, retry, checkpointer=False if checkpointer is not None else None)
 
     def load_day(state: DayState, config: RunnableConfig) -> dict:
         stories = loader(state["topic_spec"], state["day"], config)
@@ -336,7 +340,8 @@ def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loade
                 raise PermanentError(message) from e
             # passageiro que esgotou as tentativas ou desconhecido: só esta história falha, visível no resumo
             log.exception("história %s falhou", story_id)
-            return {"hidden": ["erro"], "errors": [message]}
+            failure = {"story_id": story_id, "node": getattr(e, "node", None), "kind": classify(e), "message": message}
+            return {"hidden": ["erro"], "errors": [message], "failures": [failure]}
         warnings = [f"história {story_id}: {w}" for w in out.get("warnings", [])]
         if out.get("hidden_reason"):
             return {"hidden": [out["hidden_reason"]], "warnings": warnings}
@@ -347,7 +352,7 @@ def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loade
         cfg = config.get("configurable", {})
         if not cfg.get("save"):
             return {}
-        from tracker.delivery import save_day_run, save_delivery
+        from tracker.delivery import save_day_run, save_delivery, save_run_errors
 
         rw = cfg["conn_rw"]
         slug = state["topic_spec"].slug
@@ -357,6 +362,7 @@ def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loade
                           prompt_version=cfg.get("prompt_version"))
         save_day_run(rw, slug, state["day"], len(state["stories"]), len(state["updates"]), state["hidden"],
                      state["errors"], state.get("warnings", []))
+        save_run_errors(rw, slug, state["day"], state.get("failures", []))
         rw.commit()
         log.info("gravadas %d entregas", len(state["updates"]))
         return {}
@@ -369,11 +375,11 @@ def build_day_graph(llms: Llms | None = None, critic: bool = True, loader: Loade
     g.add_conditional_edges("load_day", fan_out, ["process_story", "save_day"])
     g.add_edge("process_story", "save_day")
     g.add_edge("save_day", END)
-    return g.compile(name="day")
+    return g.compile(name="day", checkpointer=checkpointer)
 
 
 def new_day_state(spec: TopicSpec, day: date) -> DayState:
-    return DayState(topic_spec=spec, day=day, stories=[], updates=[], hidden=[], errors=[], warnings=[])
+    return DayState(topic_spec=spec, day=day, stories=[], updates=[], hidden=[], errors=[], warnings=[], failures=[])
 
 
 HIDDEN_NAMES = {"fora_do_topico": "fora do tópico", "misc": "misc", "repeat": "repetidas",

@@ -126,3 +126,16 @@ def test_feedback_export_builds_candidate_cases(conn):
     assert mine[0]["articles"] and mine[0]["articles"][0].startswith(("gn:", "url:"))
     parsed = tomllib.loads(to_toml(mine))["case"]
     assert parsed[0]["note"] == 'já veio "ontem"' and parsed[1]["golden"] == "triagem"
+
+
+def test_run_errors_are_replaced_when_day_runs_again(conn):
+    from tracker.delivery import save_run_errors
+
+    add_topic(conn, "t4_erros", "Teste T4", [("en", "teste")])
+    day = date(2026, 12, 14)
+    save_run_errors(conn, "t4_erros", day, [{"story_id": 1, "node": None, "kind": "transient", "message": "429"},
+                                            {"story_id": 2, "node": None, "kind": "unknown", "message": "x"}])
+    save_run_errors(conn, "t4_erros", day, [{"story_id": 2, "node": None, "kind": "unknown", "message": "x"}])
+    rows = conn.execute("SELECT r.story_id, r.kind FROM agent.run_error r JOIN core.topic t USING (topic_id) "
+                        "WHERE t.slug = 't4_erros'").fetchall()
+    assert rows == [(2, "unknown")]
