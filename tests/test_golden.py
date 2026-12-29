@@ -215,3 +215,21 @@ def test_volume_cases_are_deterministic_and_facts_fit_in_what_the_workflow_reads
             [key] = sources[f.id]  # cada fato secundário em uma matéria só
             art = by_key[key]
             assert getattr(f, art["language"]) in art["text"][:TEXT_CHARS]
+
+
+def test_merge_per_article_dedupes_facts_and_picks_label():
+    from tracker.golden.novelty_score import merge
+    from tracker.schemas import NewFact, Novelty
+
+    def fact(text, n):
+        return NewFact(text=text, quote="x", source=n, status="confirmado")
+
+    a = Novelty(label="update", new_facts=[fact("Demo jogável na PAX East em abril de 2027", "1")], reason="a")
+    b = Novelty(label="new", new_facts=[fact("Demo jogável na PAX East em abril de 2027.", "2"),
+                                        fact("Multiplayer para quatro jogadores confirmado", "2")], reason="b")
+    c = Novelty(label="repeat", new_facts=[], reason="c")
+    out = merge([a, b, c])
+    assert out.label == "new"
+    assert [f.source for f in out.new_facts] == ["1", "2"]
+    assert merge([c]).label == "repeat"
+    assert merge([a, c]).label == "update"

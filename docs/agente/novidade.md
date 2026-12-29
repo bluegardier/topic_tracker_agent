@@ -164,3 +164,19 @@ Outros achados da série:
 - triagem: rumor do TGA (06/12) saiu como `bastidores` e a especulação de fãs (15/12) como `oficial`; os dois são
   `rumor`. Os fatos vieram com `status = rumor`, então o texto sinalizou certo;
 - importância: entrevista (03/12) saiu `alta`, a regra diz `media`; o crítico aprovou.
+
+## Experimento: extração matéria por matéria (2026-12-29, dev)
+
+`--method llm_por_materia`: o mesmo prompt v3 (`fca1c37def0c`), uma chamada por matéria (até 15), fatos juntados em
+código (`merge`: duplicata por palavras; rótulo `new` se alguma matéria trouxe acontecimento novo).
+
+| Método (dev, 43 casos) | Escondidas | Repetidas entregues | Acurácia | Recall | Fatos previstos | Fora do gabarito |
+|---|---|---|---|---|---|---|
+| `llm` (história inteira) | 0/21 | 2/22 | 0.91 | 64/69 = 0.93 | 81 | 10 |
+| `llm_por_materia` | 0/21 | 4/22 | 0.86 | 69/69 = 1.00 | 136 | 49 |
+
+Leitura: recall vai a 100% (div_01: 7/9 para 9/9), mas cada matéria sozinha não vê as outras nem sabe o que é
+detalhe. Sai ruído (div_01: 46 fatos; a dedup por palavras não junta o mesmo fato dito de outro jeito) e mais
+repetidas entregues (div_02, div_04 ganharam detalhes velhos como fato novo). Custo: N chamadas em vez de 1.
+Não vai para o grafo assim. Próximo passo, se seguir: extrair por matéria e consolidar numa chamada (juntar
+duplicatas, cortar detalhe, decidir o rótulo). Holdout ainda não usado por este método.

@@ -13,11 +13,14 @@ Métricas, da mais importante para a menos:
 A comparação fato a fato (o método achou os fatos principais do ouro?) fica para leitura no relatório; medir isso
 automaticamente precisa de um juiz (LLM ou embedding), que será validado à parte.
 
-Métodos: `sempre_entrega` e `sempre_repeat` são as réguas dos extremos; `llm` usa o NOVELTY_PROMPT.
+Métodos: `sempre_entrega` e `sempre_repeat` são as réguas dos extremos; `llm` usa o NOVELTY_PROMPT com a história
+inteira numa chamada; `llm_por_materia` usa o mesmo prompt numa chamada por matéria e junta os fatos em código
+(experimento contra o recall baixo em histórias com muitas matérias, como a PAX East).
 
 Uso:
   uv run python -m tracker.golden.novelty_score --method sempre_entrega
   uv run python -m tracker.golden.novelty_score --method llm --split dev
+  uv run python -m tracker.golden.novelty_score --method llm_por_materia --split dev
 """
 
 import argparse
@@ -88,15 +91,48 @@ def llm(golden: Golden, case: Case, spec: TopicSpec, story: dict) -> Novelty:
     return base_llm.with_structured_output(Novelty).invoke(messages)
 
 
+def same_fact(a: str, b: str, overlap: float = 0.7) -> bool:
+    """Dois textos de fato dizem o mesmo? Heurística de palavras, só para juntar fatos de matérias diferentes."""
+    wa, wb = _words(a), _words(b)
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= overlap
+
+
+def merge(outs: list[Novelty]) -> Novelty:
+    """Junta as respostas por matéria: fatos sem duplicata; rótulo new se alguma matéria trouxe acontecimento novo."""
+    facts: list[NewFact] = []
+    for out in outs:
+        for f in out.new_facts:
+            if not any(same_fact(f.text, g.text) for g in facts):
+                facts.append(f)
+    with_facts = [o for o in outs if o.new_facts]
+    if not facts:
+        return Novelty(label="repeat", new_facts=[], reason=" | ".join(o.reason for o in outs)[:600])
+    label = "new" if any(o.label == "new" for o in with_facts) else "update"
+    return Novelty(label=label, new_facts=facts, reason=" | ".join(o.reason for o in with_facts)[:600])
+
+
+def llm_per_article(golden: Golden, case: Case, spec: TopicSpec, story: dict) -> Novelty:
+    """Uma chamada do NOVELTY_PROMPT por matéria (com a mesma linha do tempo); `n` da matéria é mantido."""
+    outs = [llm(golden, case, spec, {**story, "articles": [a], "n_articles": 1}) for a in story["articles"]]
+    return merge(outs) if outs else Novelty(label="repeat", new_facts=[], reason="sem matérias")
+
+
 METHODS: dict[str, Callable[[Golden, Case, TopicSpec, dict], Novelty]] = {
     "sempre_entrega": always_deliver, "sempre_repeat": always_repeat, "llm": llm,
+    "llm_por_materia": llm_per_article,
 }
+LLM_METHODS = {"llm", "llm_por_materia"}
 
 
 def prompt_version() -> str:
     from tracker.graph import base_llm
     blob = SYSTEM_PROMPT + NOVELTY_PROMPT + json.dumps(Novelty.model_json_schema(), sort_keys=True) + base_llm.model
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+def cache_path(method: str = "llm") -> Path:
+    suffix = "" if method == "llm" else f"_{method}"
+    return CACHE / f"{prompt_version()}{suffix}.jsonl"
 
 
 def predict(method: str, golden: Golden, cases: list[Case], inputs: dict[str, dict],
@@ -110,11 +146,11 @@ def predict(method: str, golden: Golden, cases: list[Case], inputs: dict[str, di
         except Exception as e:  # erro de um caso não derruba a medição: entra no relatório e é refeito depois
             return {"id": case.id, "error": f"{type(e).__name__}: {e}"[:300]}
 
-    if method != "llm":
+    if method not in LLM_METHODS:
         return {c.id: one(c) for c in cases}
     if not NOVELTY_PROMPT.strip():
         raise SystemExit("NOVELTY_PROMPT está vazio em src/tracker/prompts.py: escreva o prompt antes de medir o llm.")
-    path = CACHE / f"{prompt_version()}.jsonl"
+    path = cache_path(method)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {}
     if path.exists():
@@ -167,7 +203,7 @@ def report(method: str, cases: list[Case], inputs: dict[str, dict], preds: dict[
     def rate(a, b):
         return f"{len(a)}/{len(b)} = {len(a) / len(b) if b else 0:.2f}"
 
-    head = f"llm, prompt {prompt_version()}" if method == "llm" else method
+    head = f"{method}, prompt {prompt_version()}" if method in LLM_METHODS else method
     lines = [
         f"# T2 novidade — método {head} — split {split} — {datetime.now():%Y-%m-%d %H:%M}",
         f"casos: {len(cases)} ({sum(c.synthetic for c in cases)} sintéticos); erros de chamada: {len(errors)}",

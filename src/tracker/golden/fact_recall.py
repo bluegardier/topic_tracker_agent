@@ -28,7 +28,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from tracker.golden.novelty import Case, Fact, load
-from tracker.golden.novelty_score import CACHE as NOVELTY_CACHE
+from tracker.golden.novelty_score import LLM_METHODS, cache_path
 from tracker.golden.novelty_score import prompt_version as novelty_version
 
 CACHE = Path("data/golden/recall_cache")
@@ -152,10 +152,10 @@ def run(pairs: list[tuple[str, list[Fact], list[str]]], workers: int = 4) -> dic
 
 # ---------------------------------------------------------------- medição
 
-def novelty_rows() -> dict[str, dict]:
-    path = NOVELTY_CACHE / f"{novelty_version()}.jsonl"
+def novelty_rows(method: str = "llm") -> dict[str, dict]:
+    path = cache_path(method)
     if not path.exists():
-        raise SystemExit(f"sem cache da novidade em {path}: rode antes o novelty_score --method llm")
+        raise SystemExit(f"sem cache da novidade em {path}: rode antes o novelty_score --method {method}")
     rows = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -164,7 +164,7 @@ def novelty_rows() -> dict[str, dict]:
     return rows
 
 
-def recall_report(cases: list[Case], rows: dict[str, dict], split: str) -> str:
+def recall_report(cases: list[Case], rows: dict[str, dict], split: str, method: str = "llm") -> str:
     deliver = [c for c in cases if c.novelty != "repeat" and c.major_facts and c.id in rows]
     pairs = [(c.id, list(c.facts), [f["text"] for f in rows[c.id]["new_facts"]]) for c in deliver]
     results = run(pairs)
@@ -187,7 +187,7 @@ def recall_report(cases: list[Case], rows: dict[str, dict], split: str) -> str:
         lines_cases += [f"    faltou: {f.text[:140]}" for i, f in majors if not matched.get(i)]
         lines_cases += [f"    fora do gabarito: {t[:140]}" for t in outside]
     lines = [
-        f"# T2 recall de fatos — novidade {novelty_version()}, juiz {judge_version()} — split {split} — "
+        f"# T2 recall de fatos — novidade {method} {novelty_version()}, juiz {judge_version()} — split {split} — "
         f"{datetime.now():%Y-%m-%d %H:%M}",
         f"casos que o ouro entrega, com fatos principais: {len(deliver)}",
         "",
@@ -227,13 +227,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=["dev", "holdout"], default="dev")
     parser.add_argument("--check-judge", action="store_true")
+    parser.add_argument("--method", choices=sorted(LLM_METHODS), default="llm")
     args = parser.parse_args()
     golden = load()
     if args.check_judge:
         text, name = check_judge([c for c in golden.cases if not c.holdout]), "t2_recall_juiz"
     else:
         cases = [c for c in golden.cases if c.holdout == (args.split == "holdout")]
-        text, name = recall_report(cases, novelty_rows(), args.split), f"t2_recall_{args.split}"
+        text = recall_report(cases, novelty_rows(args.method), args.split, args.method)
+        name = f"t2_recall_{args.method}_{args.split}"
     out = Path("saida") / f"{name}_{datetime.now():%Y%m%d_%H%M%S}.txt"
     out.parent.mkdir(exist_ok=True)
     out.write_text(text + "\n", encoding="utf-8")
