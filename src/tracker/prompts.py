@@ -288,6 +288,127 @@ entrevista é um acontecimento novo, mesmo com Lumen Saga já na linha do tempo)
 """
 
 
+# Novidade v4, etapa 1 (2026-12-29, Claude a pedido do usuário): extrair os fatos de UMA matéria, sem comparar com a
+# linha do tempo. Tarefa simples, para recall alto; quem decide o que é novo é a etapa 2. Lacunas, por
+# `extraction_inputs`: {topic_name}, {entities}, {exclusions}, {article}.
+EXTRACTION_PROMPT = """\
+Tarefa: listar os fatos de UMA matéria sobre o tópico. Não decida o que é novo: outra etapa compara com o que o \
+leitor já recebeu.
+
+## A ficha do tópico
+
+- Tópico: {topic_name}
+- O tópico é sobre: {entities}
+- Parece, mas NÃO é o tópico: {exclusions}
+
+## O que listar
+
+Todo fato sobre o tópico que a matéria afirma: um anúncio, uma data, um número, uma plataforma, um preço, um \
+personagem ou participante, um recurso, o evento onde algo foi mostrado, a confirmação ou a negação de um rumor, uma \
+declaração de uma pessoa identificada. Também:
+- uma afirmação concreta de quem faz o jogo ou o programa, mesmo dentro de uma citação: como algo vai funcionar, o \
+que vai ter, uma comparação de tamanho ou escopo;
+- especulação concreta de fãs ou da imprensa (um personagem, uma data, um modo), com status rumor;
+- o contexto que a matéria repete para situar o leitor ("o jogo foi anunciado em 2025"): liste também, a outra etapa \
+descarta o que já foi entregue.
+
+Percorra a manchete e o texto do começo ao fim e liste TODOS os fatos, um por item. Não escolha só os importantes.
+
+NÃO liste:
+- opinião: juízo de valor sem conteúdo que se possa conferir ("o jogo parece promissor");
+- reação ou provocação que não confirma nem nega nada (emojis, "espero que gostem", "aguardem");
+- fato de outro assunto (o que "parece, mas não é", outros jogos ou programas), a não ser que fale diretamente do \
+tópico.
+
+## Para cada fato
+
+- text: o fato numa frase completa, em português, dizendo de quem ou de quê se trata ("Divinity terá...", não "O \
+jogo terá...");
+- quote: o trecho que prova o fato, COPIADO exatamente como está na manchete ou no texto, na língua original (não \
+traduza, não resuma, não junte pedaços). Um código vai conferir se o trecho existe na matéria;
+- status: confirmado (dito pela empresa, emissora ou pessoa identificada) ou rumor (vazamento, especulação, fonte \
+anônima).
+
+Sem trecho que prove, não liste. Matéria sem nenhum fato sobre o tópico: lista vazia.
+
+## A matéria
+
+{article}
+"""
+
+
+# Novidade v4, etapa 2: um veredito por candidato (fatos já extraídos e conferidos). O LLM não recopia trecho nem
+# escreve fato; o rótulo new/update/repeat sai em código (tracker.novelty_v4.to_novelty). Lacunas, por
+# `consolidation_inputs`: {topic_name}, {entities}, {interests}, {day}, {timeline}, {headlines}, {candidates}.
+CONSOLIDATION_PROMPT = """\
+Tarefa: decidir quais fatos de uma história são novidade para o leitor, comparando com o que ele já recebeu.
+
+Você recebe a ficha do tópico, a linha do tempo (tudo o que já foi entregue, do mais antigo ao mais novo), as \
+manchetes de uma história publicadas em {day} e os fatos candidatos, já extraídos dessas matérias e já conferidos \
+(cada um tem um trecho que existe na matéria). Uma história é um grupo de matérias sobre o mesmo acontecimento.
+
+## Dê um veredito a CADA candidato, um por um, sem pular nenhum
+
+- novo_acontecimento: fato principal sobre um acontecimento que não está na linha do tempo. Vale mesmo quando o \
+assunto já está lá: uma entrevista nova, um trailer novo, um patch novo, um evento novo, um rumor novo. O que \
+importa é se ESTE acontecimento já foi entregue.
+- muda_item: fato principal que muda, completa, confirma ou nega um item específico da linha do tempo (data adiada \
+ou corrigida, número diferente, rumor confirmado, rumor negado).
+- ja_entregue: o mesmo fato já está na linha do tempo, mesmo com outras palavras ou em outra língua ("lança em 12 de \
+março" e "release date set for March 12" são o mesmo fato). O contexto que a matéria repete para situar o leitor é \
+ja_entregue.
+- detalhe: pormenor de algo já entregue que não muda o que o leitor sabe (a cor do cenário de um trailer já \
+entregue).
+- opiniao: juízo de valor sem conteúdo que se possa conferir, ou reação vazia ("parece promissor", "espero que \
+gostem").
+- duplicata: o mesmo fato de outro candidato desta lista (outra matéria, outras palavras). Preencha duplicate_of \
+com o id do candidato que fica, o mais completo; o que fica recebe o seu próprio veredito.
+
+Fato principal muda o que o leitor sabe: data, número, plataforma, preço, personagem ou participante, recurso, como \
+algo vai funcionar, confirmação ou negação. Uma afirmação concreta de quem faz o jogo ou o programa, mesmo numa \
+citação, é fato principal, não detalhe nem opinião. Especulação concreta de fãs ou da imprensa é rumor, não opinião.
+
+## Na dúvida
+
+Esconder uma notícia nova é o pior erro. Se você está em dúvida se um candidato já está na linha do tempo, escolha \
+novo_acontecimento ou muda_item e diga a dúvida em reason. Mas repetição com outras palavras é ja_entregue, e \
+opinião nunca é novidade.
+
+## Exemplo (tópico inventado; não use estes fatos)
+
+Linha do tempo:
+- [2026-11-01] A Aurora Games anunciou Lumen Saga para PC.
+- [2026-11-10] Lumen Saga pode ter modo cooperativo, segundo um insider. (rumor)
+Candidatos:
+- c1 [matéria 1] Lumen Saga chega em 12 de março. (confirmado)
+- c2 [matéria 1] Lumen Saga foi anunciado para PC. (confirmado)
+- c3 [matéria 2] Lumen Saga será lançado em 12/3. (confirmado)
+- c4 [matéria 2] A Aurora Games negou o modo cooperativo em Lumen Saga. (confirmado)
+- c5 [matéria 2] Lumen Saga parece ambicioso, segundo o jornalista. (confirmado)
+- c6 [matéria 3] O diretor diz que o combate de Lumen Saga é por turnos. (confirmado)
+Vereditos: c1 novo_acontecimento; c2 ja_entregue; c3 duplicata de c1; c4 muda_item; c5 opiniao; \
+c6 novo_acontecimento (a entrevista é um acontecimento novo).
+
+## A ficha do tópico
+
+- Tópico: {topic_name}
+- O tópico é sobre: {entities}
+- O que mais interessa ao leitor: {interests}
+
+## Linha do tempo (o que o leitor já recebeu)
+
+{timeline}
+
+## Manchetes desta história ({day})
+
+{headlines}
+
+## Candidatos
+
+{candidates}
+"""
+
+
 # Passo 4 do T2. Escrito pelo Claude a pedido do usuário (2026-12-28). Lacunas, preenchidas por `summary_inputs`:
 # {topic_name}, {interests}, {category}, {label}, {facts}.
 SUMMARY_PROMPT = """\
@@ -390,6 +511,30 @@ def novelty_inputs(spec: TopicSpec, story: dict) -> dict[str, str]:
         "timeline": render_timeline(story.get("timeline", [])),
         "articles": render_articles_full(story["articles"]),
     }
+
+
+def extraction_inputs(spec: TopicSpec, article: dict) -> dict[str, str]:
+    """Valores das lacunas do `EXTRACTION_PROMPT` para uma matéria (com o `n` original da história)."""
+    return {"topic_name": spec.name, "entities": _join(spec.entities), "exclusions": _join(spec.exclusions),
+            "article": render_articles_full([article])}
+
+
+def render_candidates(candidates: list[dict]) -> str:
+    """Candidatos numerados para a consolidação: id, matéria, fato, status e o começo do trecho que o prova."""
+    lines = []
+    for c in candidates:
+        quote = _defuse(c["quote"][:200]).replace('"', "'")
+        lines.append(f'- {c["id"]} [matéria {c["source"]}] {_defuse(c["text"])} ({c["status"]}) — trecho: "{quote}"')
+    return "\n".join(lines) or "(nenhum)"
+
+
+def consolidation_inputs(spec: TopicSpec, story: dict, candidates: list[dict]) -> dict[str, str]:
+    """Valores das lacunas do `CONSOLIDATION_PROMPT`."""
+    headlines = "\n".join(f'{a.get("n", i)}. [{a.get("source") or "?"}] {_defuse(a.get("title") or "")}'
+                          for i, a in enumerate(story["articles"], start=1))
+    return {"topic_name": spec.name, "entities": _join(spec.entities), "interests": _join(spec.interests),
+            "day": story["day"], "timeline": render_timeline(story.get("timeline", [])), "headlines": headlines,
+            "candidates": render_candidates(candidates)}
 
 
 def triage_inputs(spec: TopicSpec, articles: list[dict]) -> dict[str, str]:

@@ -180,3 +180,33 @@ detalhe. Sai ruído (div_01: 46 fatos; a dedup por palavras não junta o mesmo f
 repetidas entregues (div_02, div_04 ganharam detalhes velhos como fato novo). Custo: N chamadas em vez de 1.
 Não vai para o grafo assim. Próximo passo, se seguir: extrair por matéria e consolidar numa chamada (juntar
 duplicatas, cortar detalhe, decidir o rótulo). Holdout ainda não usado por este método.
+
+## Experimento: v4, extrair e consolidar (2026-12-29, dev, rodada única)
+
+`--method llm_extrai_consolida` (`tracker.novelty_v4`, versão `50d2ace59fbf`): uma chamada por matéria extrai
+todos os fatos sem a linha do tempo; o código descarta os sem prova; uma chamada dá um veredito por candidato
+(novo, muda, já entregue, detalhe, opinião, duplicata); o rótulo sai em código.
+
+Regra registrada antes de rodar: ir ao holdout só com 0/21 escondidas, até 2/22 repetidas entregues, recall ≥ 0.97 e
+até 15 fatos fora do gabarito.
+
+| Método (dev, 43 casos) | Escondidas | Repetidas entregues | Acurácia | Recall | Fora do gabarito |
+|---|---|---|---|---|---|
+| `llm` v3 (história inteira) | 0/21 | 2/22 | 0.91 | 0.93 | 10 |
+| `llm_por_materia` | 0/21 | 4/22 | 0.86 | 1.00 | 49 |
+| `llm_extrai_consolida` v4 | 0/21 | **10/22** | 0.63 | 0.99 | 35 |
+
+**Reprovado; o v3 fica no grafo. Holdout não usado.**
+
+Por que falhou:
+- **Repetidas:** as 10 são histórias reais do Divinity que recontam a entrevista ou o documentário já entregues
+  (div_02 a div_07). A extração lista até 26 candidatos por história, e basta um veredito errado (um detalhe da
+  entrevista visto como "novo_acontecimento") para a história inteira ser entregue. Fora das matérias, o candidato
+  perde o sinal de que "isto é a mesma entrevista de 3/12".
+- **update × new:** o modelo nunca usou `muda_item`; negação de rumor (syn_09, syn_14) virou "novo". É um erro
+  menor, porque as duas são entregues.
+- **Recall e ruído:** o recall ficou alto (0.99) e o ruído caiu frente ao por matéria (35 contra 49), mas não chegou
+  ao v3 (10).
+
+Dívida, se a recuperação de fatos voltar a pesar (PAX East no holdout: 3/8): um modo híbrido. O v3 decide o rótulo,
+porque acerta as repetidas; quando ele entrega, a extração por matéria completa os fatos. Não foi testado.

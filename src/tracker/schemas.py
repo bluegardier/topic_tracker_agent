@@ -167,6 +167,37 @@ class Novelty(BaseModel):
     reason: str = Field(description="Uma frase explicando a decisão.")
 
 
+# ---------------------------------------------------------------- novidade v4 (extrair por matéria e consolidar)
+
+class Claim(BaseModel):
+    """Um fato de UMA matéria, sem comparar com nada (etapa de extração da novidade v4). O número da matéria vem do
+    código, não do LLM."""
+
+    text: str = Field(description="O fato numa frase completa, em português, dizendo de quem ou de quê se trata.")
+    quote: str = Field(description="Trecho copiado da manchete ou do texto, sem alterar uma palavra, que comprova o fato.")
+    status: FactStatus = Field(description="confirmado (dito pela empresa ou pessoa identificada) ou rumor (vazamento, especulação).")
+
+
+class ArticleClaims(BaseModel):
+    claims: list[Claim] = Field(default_factory=list, description="Todos os fatos sobre o tópico nesta matéria, um por item. Vazio se não houver.")
+
+
+VerdictKind = Literal["novo_acontecimento", "muda_item", "ja_entregue", "detalhe", "opiniao", "duplicata"]
+
+
+class ClaimVerdict(BaseModel):
+    id: str = Field(description='Id do candidato, como "c3".')
+    verdict: VerdictKind = Field(description="O veredito deste candidato.")
+    duplicate_of: str | None = Field(default=None, description='Só para duplicata: o id do candidato que fica, como "c1".')
+
+
+class Consolidation(BaseModel):
+    """Etapa de consolidação da novidade v4: um veredito por candidato. O rótulo new/update/repeat sai em código."""
+
+    verdicts: list[ClaimVerdict] = Field(description="Um veredito para CADA candidato, na ordem da lista.")
+    reason: str = Field(description="Uma frase explicando a decisão, com as dúvidas.")
+
+
 class Summary(BaseModel):
     """O que o LLM escreve no passo de resumo. O resto do `StoryUpdate` já veio dos passos anteriores."""
 

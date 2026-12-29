@@ -28,8 +28,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from tracker.golden.novelty import Case, Fact, load
-from tracker.golden.novelty_score import LLM_METHODS, cache_path
-from tracker.golden.novelty_score import prompt_version as novelty_version
+from tracker.golden.novelty_score import LLM_METHODS, cache_path, method_version
 
 CACHE = Path("data/golden/recall_cache")
 
@@ -187,7 +186,7 @@ def recall_report(cases: list[Case], rows: dict[str, dict], split: str, method: 
         lines_cases += [f"    faltou: {f.text[:140]}" for i, f in majors if not matched.get(i)]
         lines_cases += [f"    fora do gabarito: {t[:140]}" for t in outside]
     lines = [
-        f"# T2 recall de fatos — novidade {method} {novelty_version()}, juiz {judge_version()} — split {split} — "
+        f"# T2 recall de fatos — novidade {method} {method_version(method)}, juiz {judge_version()} — split {split} — "
         f"{datetime.now():%Y-%m-%d %H:%M}",
         f"casos que o ouro entrega, com fatos principais: {len(deliver)}",
         "",

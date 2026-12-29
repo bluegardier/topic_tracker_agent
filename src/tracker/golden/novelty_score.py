@@ -15,12 +15,14 @@ automaticamente precisa de um juiz (LLM ou embedding), que será validado à par
 
 Métodos: `sempre_entrega` e `sempre_repeat` são as réguas dos extremos; `llm` usa o NOVELTY_PROMPT com a história
 inteira numa chamada; `llm_por_materia` usa o mesmo prompt numa chamada por matéria e junta os fatos em código
-(experimento contra o recall baixo em histórias com muitas matérias, como a PAX East).
+(experimento contra o recall baixo em histórias com muitas matérias, como a PAX East); `llm_extrai_consolida` é a
+novidade v4 (`tracker.novelty_v4`: extrai por matéria, confere em código e consolida numa chamada).
 
 Uso:
   uv run python -m tracker.golden.novelty_score --method sempre_entrega
   uv run python -m tracker.golden.novelty_score --method llm --split dev
   uv run python -m tracker.golden.novelty_score --method llm_por_materia --split dev
+  uv run python -m tracker.golden.novelty_score --method llm_extrai_consolida --split dev
 """
 
 import argparse
@@ -41,8 +43,8 @@ from tracker.golden.items import Item, load_real
 from tracker.golden.novelty import NOVELTY, Case, Golden, case_articles, load, story_members, synthetic_items
 from tracker.golden.triage import load_specs
 from tracker.grounding import check_facts, normalize
-from tracker.prompts import NOVELTY_PROMPT, SYSTEM_PROMPT, novelty_inputs
-from tracker.schemas import NewFact, Novelty, TopicSpec
+from tracker.prompts import CONSOLIDATION_PROMPT, EXTRACTION_PROMPT, NOVELTY_PROMPT, SYSTEM_PROMPT, novelty_inputs
+from tracker.schemas import ArticleClaims, Consolidation, NewFact, Novelty, TopicSpec
 from tracker.story_input import MAX_ARTICLES, TEXT_CHARS, trim
 
 CACHE = Path("data/golden/novelty_cache")
@@ -117,11 +119,25 @@ def llm_per_article(golden: Golden, case: Case, spec: TopicSpec, story: dict) ->
     return merge(outs) if outs else Novelty(label="repeat", new_facts=[], reason="sem matérias")
 
 
+def llm_extract_consolidate(golden: Golden, case: Case, spec: TopicSpec, story: dict) -> Novelty:
+    """Novidade v4. O resumo do que aconteceu (candidatos, sem prova, vereditos) vai junto no `reason`."""
+    import asyncio
+
+    from tracker.graph import base_llm
+    from tracker.novelty_v4 import novelty_v4
+    out, info = asyncio.run(novelty_v4(base_llm.with_structured_output(ArticleClaims),
+                                       base_llm.with_structured_output(Consolidation), spec, story))
+    note = (f" [candidatos {info['candidates']}, sem prova {info['dropped']}; "
+            + " ".join(f"{k}={v}" for k, v in info["verdicts"].items()) + "".join(f"; {w}" for w in info["warnings"])
+            + "]")
+    return out.model_copy(update={"reason": out.reason + note})
+
+
 METHODS: dict[str, Callable[[Golden, Case, TopicSpec, dict], Novelty]] = {
     "sempre_entrega": always_deliver, "sempre_repeat": always_repeat, "llm": llm,
-    "llm_por_materia": llm_per_article,
+    "llm_por_materia": llm_per_article, "llm_extrai_consolida": llm_extract_consolidate,
 }
-LLM_METHODS = {"llm", "llm_por_materia"}
+LLM_METHODS = {"llm", "llm_por_materia", "llm_extrai_consolida"}
 
 
 def prompt_version() -> str:
@@ -130,9 +146,19 @@ def prompt_version() -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
+def method_version(method: str = "llm") -> str:
+    """Versão do que o método usa: os prompts, os formatos de saída e o modelo."""
+    if method != "llm_extrai_consolida":
+        return prompt_version()
+    from tracker.graph import base_llm
+    blob = SYSTEM_PROMPT + EXTRACTION_PROMPT + CONSOLIDATION_PROMPT + base_llm.model + "".join(
+        json.dumps(m.model_json_schema(), sort_keys=True) for m in (ArticleClaims, Consolidation))
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
 def cache_path(method: str = "llm") -> Path:
     suffix = "" if method == "llm" else f"_{method}"
-    return CACHE / f"{prompt_version()}{suffix}.jsonl"
+    return CACHE / f"{method_version(method)}{suffix}.jsonl"
 
 
 def predict(method: str, golden: Golden, cases: list[Case], inputs: dict[str, dict],
@@ -203,7 +229,7 @@ def report(method: str, cases: list[Case], inputs: dict[str, dict], preds: dict[
     def rate(a, b):
         return f"{len(a)}/{len(b)} = {len(a) / len(b) if b else 0:.2f}"
 
-    head = f"{method}, prompt {prompt_version()}" if method in LLM_METHODS else method
+    head = f"{method}, prompt {method_version(method)}" if method in LLM_METHODS else method
     lines = [
         f"# T2 novidade — método {head} — split {split} — {datetime.now():%Y-%m-%d %H:%M}",
         f"casos: {len(cases)} ({sum(c.synthetic for c in cases)} sintéticos); erros de chamada: {len(errors)}",
